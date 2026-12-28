@@ -1,0 +1,18 @@
+{
+ "id": "s04",
+ "issues": [
+  "llm-d/llm-d#3130"
+ ],
+ "layer": "L3",
+ "symptom": "S3",
+ "fidelity": "original",
+ "inject": [
+  "kubectl -n llm patch deploy/llm-server --type=json --patch-file inject.yaml"
+ ],
+ "report": "We switched the served model to Llama-3.2-1B-Instruct following a guide, and the pod keeps restarting. Please find the root cause.",
+ "root_cause": "The model is gated on Hugging Face and no HF token secret is configured, so the weight download is rejected (401/403).",
+ "fix": "Create an HF token secret and expose it as HF_TOKEN, or use a non-gated model.",
+ "key_facts": [
+  "The model is gated on Hugging Face and no HF token is provided, so the download is rejected (401/403)."
+ ]
+}

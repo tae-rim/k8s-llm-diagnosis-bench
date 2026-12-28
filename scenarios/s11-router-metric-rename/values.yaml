@@ -1,0 +1,20 @@
+# production-stack chart 0.1.9 + router build of 2026-01-14, fronting vLLM v0.34 (static backend).
+# Only environment adaptations: local relabeled router image (amd64 under Rosetta), node pin,
+# memory/startup settings large enough for emulation, and --log-stats so the router prints engine stats.
+routerSpec:
+  repository: local/lmstack-router
+  tag: 0.1.9.dev11-relabel
+  imagePullPolicy: IfNotPresent
+  nodeSelectorTerms:
+    - matchExpressions:
+        - {key: kubernetes.io/hostname, operator: In, values: [repro-worker]}
+  serviceDiscovery: static
+  staticBackends: "http://llm-server.llm.svc.cluster.local:8000"
+  staticModels: "Qwen/Qwen2.5-0.5B-Instruct"
+  resources:
+    requests: {cpu: 400m, memory: 1500Mi}
+    limits: {memory: 1500Mi}
+  startupProbe: {initialDelaySeconds: 10, periodSeconds: 5, failureThreshold: 60, httpGet: {path: /health}}
+  extraArgs: ["--log-stats", "--log-stats-interval", "30"]
+servingEngineSpec:
+  enableEngine: false

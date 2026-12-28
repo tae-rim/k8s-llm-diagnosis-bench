@@ -1,0 +1,174 @@
+$ kubectl get pod/llm-mn-1 -o yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    leaderworkerset.sigs.k8s.io/size: "2"
+  creationTimestamp: "2026-12-06T06:06:26Z"
+  generateName: llm-mn-
+  generation: 2
+  labels:
+    apps.kubernetes.io/pod-index: "1"
+    controller-revision-hash: llm-mn-86c8f86fc6
+    leaderworkerset.sigs.k8s.io/group-index: "1"
+    leaderworkerset.sigs.k8s.io/group-key: 5baa43d78c238fe7cd93e27d403fc6484e78ac8e
+    leaderworkerset.sigs.k8s.io/name: llm-mn
+    leaderworkerset.sigs.k8s.io/template-revision-hash: 79455f9696
+    leaderworkerset.sigs.k8s.io/worker-index: "0"
+    role: leader
+    statefulset.kubernetes.io/pod-name: llm-mn-1
+  name: llm-mn-1
+  namespace: llm
+  ownerReferences:
+  - apiVersion: apps/v1
+    blockOwnerDeletion: true
+    controller: true
+    kind: StatefulSet
+    name: llm-mn
+    uid: d47c7368-5f9f-4c7e-876a-1e98a46328a3
+  resourceVersion: "11659"
+  uid: 60fc2aa6-cb53-40f5-a528-dfd1b884ac2c
+spec:
+  containers:
+  - args:
+    - |
+      echo "Starting Ray head node for tensor-parallel group (expecting $((LWS_GROUP_SIZE-1)) worker)";
+      i=0; while true; do echo "Waiting for workers to join Ray cluster: 0/$((LWS_GROUP_SIZE-1)) joined (${i}s)"; sleep 30; i=$((i+30)); done
+    command:
+    - sh
+    - -c
+    env:
+    - name: LWS_LEADER_ADDRESS
+      value: llm-mn-1.llm-mn.llm
+    - name: LWS_GROUP_SIZE
+      value: "2"
+    - name: LWS_WORKER_INDEX
+      value: "0"
+    image: vllm/vllm-openai-cpu:v0.34.0-arm64
+    imagePullPolicy: IfNotPresent
+    name: vllm-leader
+    resources:
+      requests:
+        cpu: "6"
+        memory: 1Gi
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: File
+    volumeMounts:
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-8cdxc
+      readOnly: true
+  dnsPolicy: ClusterFirst
+  enableServiceLinks: true
+  hostname: llm-mn-1
+  nodeName: repro-worker
+  preemptionPolicy: PreemptLowerPriority
+  priority: 0
+  restartPolicy: Always
+  schedulerName: default-scheduler
+  securityContext: {}
+  serviceAccount: default
+  serviceAccountName: default
+  subdomain: llm-mn
+  terminationGracePeriodSeconds: 30
+  tolerations:
+  - effect: NoExecute
+    key: node.kubernetes.io/not-ready
+    operator: Exists
+    tolerationSeconds: 300
+  - effect: NoExecute
+    key: node.kubernetes.io/unreachable
+    operator: Exists
+    tolerationSeconds: 300
+  volumes:
+  - name: kube-api-access-8cdxc
+    projected:
+      defaultMode: 420
+      sources:
+      - serviceAccountToken:
+          expirationSeconds: 3607
+          path: token
+      - configMap:
+          items:
+          - key: ca.crt
+            path: ca.crt
+          name: kube-root-ca.crt
+      - downwardAPI:
+          items:
+          - fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+            path: namespace
+status:
+  allocatedResources:
+    cpu: "6"
+    memory: 1Gi
+  conditions:
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-06T06:06:27Z"
+    observedGeneration: 2
+    status: "True"
+    type: PodReadyToStartContainers
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-06T06:06:26Z"
+    observedGeneration: 2
+    status: "True"
+    type: Initialized
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-06T06:06:27Z"
+    observedGeneration: 2
+    status: "True"
+    type: Ready
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-06T06:06:27Z"
+    observedGeneration: 2
+    status: "True"
+    type: ContainersReady
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-06T06:06:26Z"
+    observedGeneration: 2
+    status: "True"
+    type: PodScheduled
+  containerStatuses:
+  - allocatedResources:
+      cpu: "6"
+      memory: 1Gi
+    containerID: containerd://2bfc6b45bedc445bc32c779dd72edf743b24523a9dde0753c2fea5cea8705e38
+    image: docker.io/vllm/vllm-openai-cpu:v0.34.0-arm64
+    imageID: docker.io/library/import-2026-12-06@sha256:0335e84ffe05a9d4f87ead2007b8b4167739047bd7b7e7adf74570293be0f298
+    lastState: {}
+    name: vllm-leader
+    ready: true
+    resources:
+      requests:
+        cpu: "6"
+        memory: 1Gi
+    restartCount: 0
+    started: true
+    state:
+      running:
+        startedAt: "2026-12-06T06:06:27Z"
+    user:
+      linux:
+        gid: 0
+        supplementalGroups:
+        - 0
+        uid: 0
+    volumeMounts:
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-8cdxc
+      readOnly: true
+      recursiveReadOnly: Disabled
+  hostIP: 172.18.0.2
+  hostIPs:
+  - ip: 172.18.0.2
+  observedGeneration: 2
+  phase: Running
+  podIP: 10.244.2.12
+  podIPs:
+  - ip: 10.244.2.12
+  qosClass: Burstable
+  resources:
+    requests:
+      cpu: 5993m
+      memory: 1Gi
+  startTime: "2026-12-06T06:06:26Z"

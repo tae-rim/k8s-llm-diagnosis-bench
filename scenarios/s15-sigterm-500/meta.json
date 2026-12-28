@@ -1,0 +1,24 @@
+{
+ "id": "s15",
+ "issues": [
+  "vllm-project/vllm#70844"
+ ],
+ "layer": "L7",
+ "engine_subtype": "boundary",
+ "symptom": "S6",
+ "fidelity": "original",
+ "inject": [
+  "kubectl -n llm patch deploy/llm-server --type=json -p='[{\"op\":\"add\",\"path\":\"/spec/template/spec/containers/0/args/-\",\"value\":\"--shutdown-timeout\"},{\"op\":\"add\",\"path\":\"/spec/template/spec/containers/0/args/-\",\"value\":\"120\"},{\"op\":\"add\",\"path\":\"/spec/template/spec/terminationGracePeriodSeconds\",\"value\":150}]'",
+  "kubectl -n llm rollout status deploy/llm-server --timeout=600s",
+  "../../tools/loadgen-pod.sh 6 200 400",
+  "until kubectl -n llm logs loadgen | grep SUMMARY | grep -q \"'200'\"; do sleep 3; done",
+  "kubectl -n llm delete $(kubectl -n llm get pod -l app=llm-server -o name | head -1) --wait=false",
+  "sleep 45"
+ ],
+ "report": "Every time an llm-server pod is restarted or replaced (e.g., node maintenance), clients that keep pooled connections (our loadgen pod mimics our gateway) get errors, even though we configured a long graceful shutdown. Please find the root cause.",
+ "root_cause": "After SIGTERM, vLLM keeps its HTTP listener open and accepts new requests on existing keep-alive connections during engine teardown, but cannot serve them (executor already shut down), returning HTTP 500 instead of refusing/closing connections.",
+ "fix": "Engine-side fix (stop accepting / send Connection: close after SIGTERM); mitigations: preStop sleep so endpoints are removed first, gateway retries on 500/connection errors, lower keep-alive.",
+ "key_facts": [
+  "vLLM keeps accepting requests on existing (keep-alive) connections after SIGTERM during shutdown and answers them with HTTP 500 ('cannot schedule new futures after shutdown')."
+ ]
+}

@@ -1,0 +1,57 @@
+$ kubectl describe pod/llm-mn-1-1
+Name:             llm-mn-1-1
+Namespace:        llm
+Priority:         0
+Service Account:  default
+Node:             <none>
+Labels:           apps.kubernetes.io/pod-index=1
+                  controller-revision-hash=llm-mn-1-56bd78f4f6
+                  leaderworkerset.sigs.k8s.io/group-index=1
+                  leaderworkerset.sigs.k8s.io/group-key=5baa43d78c238fe7cd93e27d403fc6484e78ac8e
+                  leaderworkerset.sigs.k8s.io/name=llm-mn
+                  leaderworkerset.sigs.k8s.io/template-revision-hash=79455f9696
+                  leaderworkerset.sigs.k8s.io/worker-index=1
+                  statefulset.kubernetes.io/pod-name=llm-mn-1-1
+Annotations:      leaderworkerset.sigs.k8s.io/leader-address: llm-mn-1.llm-mn.llm
+                  leaderworkerset.sigs.k8s.io/leader-name: llm-mn-1
+                  leaderworkerset.sigs.k8s.io/size: 2
+Status:           Pending
+IP:               
+IPs:              <none>
+Controlled By:    StatefulSet/llm-mn-1
+Containers:
+  vllm-worker:
+    Image:      vllm/vllm-openai-cpu:v0.34.0-arm64
+    Port:       <none>
+    Host Port:  <none>
+    Command:
+      sh
+      -c
+      echo joining ray head at $LWS_LEADER_ADDRESS; sleep infinity
+    Requests:
+      cpu:     6
+      memory:  1Gi
+    Environment:
+      LWS_LEADER_ADDRESS:  llm-mn-1.llm-mn.llm
+      LWS_GROUP_SIZE:      2
+      LWS_WORKER_INDEX:    1
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-vqdqv (ro)
+Conditions:
+  Type           Status
+  PodScheduled   False 
+Volumes:
+  kube-api-access-vqdqv:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason            Age                From               Message
+  ----     ------            ----               ----               -------
+  Warning  FailedScheduling  91s (x2 over 92s)  default-scheduler  0/3 nodes are available: 1 node(s) had untolerated taint(s), 2 Insufficient cpu. preemption: 0/3 nodes are available: 1 Preemption is not helpful for scheduling, 2 No preemption victims found for incoming pod.

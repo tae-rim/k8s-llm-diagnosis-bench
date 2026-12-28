@@ -1,0 +1,21 @@
+{
+ "id": "s01",
+ "issues": [
+  "llm-d/llm-d#787",
+  "vllm-project/vllm#39043"
+ ],
+ "layer": "L2",
+ "symptom": "S3",
+ "fidelity": "mechanism",
+ "note": "node cache simulated: v0.33.0 image tagged as :latest in containerd on workers (registry :latest = v0.34.0).",
+ "inject": [
+  "for n in repro-worker repro-worker2; do docker exec $n ctr -n k8s.io images tag --force docker.io/vllm/vllm-openai-cpu:v0.33.0-arm64 docker.io/vllm/vllm-openai-cpu:latest >/dev/null; done",
+  "kubectl -n llm patch deploy/llm-server --type=json --patch-file inject.yaml"
+ ],
+ "report": "We moved llm-server to the vllm/vllm-openai-cpu:latest image so we can use --shuffle-safetensors-files, which the vLLM 0.34 release notes list, and now the new pod keeps crashing. Please find the root cause.",
+ "root_cause": "The nodes have a stale image cached under the ':latest' tag (vLLM 0.33) and imagePullPolicy is IfNotPresent, so the pod runs the old engine, which does not know --shuffle-safetensors-files.",
+ "fix": "Pin an explicit version tag (v0.34.0) or digest, or use imagePullPolicy: Always for mutable tags.",
+ "key_facts": [
+  "The pod runs an older vLLM than expected because the ':latest' tag resolves to a stale image cached on the node (imagePullPolicy IfNotPresent / mutable tag)."
+ ]
+}

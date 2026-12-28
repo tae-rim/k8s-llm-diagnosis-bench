@@ -1,0 +1,44 @@
+$ kubectl logs pod/lws-controller-manager-c85c88bf7-55ksn -c manager
+2026-12-06T06:01:13Z	INFO	setup	Successfully loaded configuration	{"config": "apiVersion: config.lws.x-k8s.io/v1\nclientConnection:\n  burst: 500\n  qps: 500\nhealth:\n  healthProbeBindAddress: :8081\n  livenessEndpointName: /healthz\n  readinessEndpointName: /readyz\ninternalCertManagement:\n  enable: true\n  webhookSecretName: lws-webhook-server-cert\n  webhookServiceName: lws-webhook-service\nkind: Configuration\nleaderElection:\n  leaderElect: true\n  leaseDuration: 15s\n  renewDeadline: 10s\n  resourceLock: leases\n  resourceName: b8b2488c.x-k8s.io\n  resourceNamespace: \"\"\n  retryPeriod: 2s\nmetrics:\n  bindAddress: :8443\nwebhook:\n  certDir: /tmp/k8s-webhook-server/serving-certs\n  port: 9443\n"}
+2026-12-06T06:01:13Z	INFO	setup	Initializing	{"gitVersion": "v20261016-g588881c", "buildDate": "2026-10-16T11:56:15Z", "gitCommit": "588881c", "userAgent": "lws/v20261016-g588881c (linux/arm64) 588881c"}
+2026-12-06T06:01:13Z	INFO	setup	both healthz and readyz check are finished and configured
+2026-12-06T06:01:13Z	INFO	setup	starting manager
+2026-12-06T06:01:13Z	INFO	setup	waiting for the cert generation to complete
+2026-12-06T06:01:13Z	INFO	controller-runtime.metrics	Starting metrics server
+2026-12-06T06:01:13Z	INFO	setup	disabling http/2
+2026-12-06T06:01:13Z	INFO	starting server	{"name": "health probe", "addr": "[::]:8081"}
+2026-12-06T06:01:13Z	LEVEL(-2)	controller-runtime.cache	Caches populated	{"type": "*v1.StatefulSet", "reflector": "pkg/mod/k8s.io/client-go@v0.37.1/tools/cache/reflector.go:343"}
+2026-12-06T06:01:13Z	INFO	controller-runtime.metrics	Serving metrics server	{"bindAddress": ":8443", "secure": true}
+2026-12-06T06:01:13Z	INFO	cert-rotation	starting cert rotator controller
+2026-12-06T06:01:13Z	INFO	leaderelection	Attempting to acquire leader lease...	{"lock": "lws-system/b8b2488c.x-k8s.io"}
+2026-12-06T06:01:13Z	LEVEL(-2)	controller-runtime.cache	Caches populated	{"type": "*v1.Secret", "reflector": "pkg/mod/k8s.io/client-go@v0.37.1/tools/cache/reflector.go:343"}
+2026-12-06T06:01:13Z	LEVEL(-2)	controller-runtime.cache	Caches populated	{"type": "admissionregistration.k8s.io/v1, Kind=MutatingWebhookConfiguration", "reflector": "pkg/mod/k8s.io/client-go@v0.37.1/tools/cache/reflector.go:343"}
+2026-12-06T06:01:13Z	LEVEL(-2)	controller-runtime.cache	Caches populated	{"type": "admissionregistration.k8s.io/v1, Kind=ValidatingWebhookConfiguration", "reflector": "pkg/mod/k8s.io/client-go@v0.37.1/tools/cache/reflector.go:343"}
+2026-12-06T06:01:13Z	INFO	cert-rotation	no cert refresh needed
+2026-12-06T06:01:13Z	INFO	cert-rotation	certs are ready in /tmp/k8s-webhook-server/serving-certs
+2026-12-06T06:01:13Z	INFO	cert-rotation	no cert refresh needed
+2026-12-06T06:01:13Z	INFO	cert-rotation	Ensuring CA cert	{"name": "lws-validating-webhook-configuration", "gvk": "admissionregistration.k8s.io/v1, Kind=ValidatingWebhookConfiguration", "name": "lws-validating-webhook-configuration", "gvk": "admissionregistration.k8s.io/v1, Kind=ValidatingWebhookConfiguration"}
+2026-12-06T06:01:13Z	INFO	cert-rotation	Ensuring CA cert	{"name": "lws-mutating-webhook-configuration", "gvk": "admissionregistration.k8s.io/v1, Kind=MutatingWebhookConfiguration", "name": "lws-mutating-webhook-configuration", "gvk": "admissionregistration.k8s.io/v1, Kind=MutatingWebhookConfiguration"}
+2026-12-06T06:01:14Z	INFO	cert-rotation	CA certs are injected to webhooks
+2026-12-06T06:01:14Z	INFO	setup	certs ready
+2026-12-06T06:01:14Z	INFO	controller-runtime.builder	Registering a mutating webhook	{"GVK": "leaderworkerset.x-k8s.io/v1, Kind=LeaderWorkerSet", "path": "/mutate-leaderworkerset-x-k8s-io-v1-leaderworkerset"}
+2026-12-06T06:01:14Z	INFO	controller-runtime.webhook	Registering webhook	{"path": "/mutate-leaderworkerset-x-k8s-io-v1-leaderworkerset"}
+2026-12-06T06:01:14Z	INFO	controller-runtime.builder	Registering a validating webhook	{"GVK": "leaderworkerset.x-k8s.io/v1, Kind=LeaderWorkerSet", "path": "/validate-leaderworkerset-x-k8s-io-v1-leaderworkerset"}
+2026-12-06T06:01:14Z	INFO	controller-runtime.webhook	Registering webhook	{"path": "/validate-leaderworkerset-x-k8s-io-v1-leaderworkerset"}
+2026-12-06T06:01:14Z	INFO	controller-runtime.builder	Registering a mutating webhook	{"GVK": "/v1, Kind=Pod", "path": "/mutate--v1-pod"}
+2026-12-06T06:01:14Z	INFO	controller-runtime.webhook	Registering webhook	{"path": "/mutate--v1-pod"}
+2026-12-06T06:01:14Z	INFO	controller-runtime.builder	Registering a validating webhook	{"GVK": "/v1, Kind=Pod", "path": "/validate--v1-pod"}
+2026-12-06T06:01:14Z	INFO	controller-runtime.webhook	Registering webhook	{"path": "/validate--v1-pod"}
+2026-12-06T06:01:14Z	INFO	controller-runtime.builder	Registering a validating webhook	{"GVK": "disaggregatedset.x-k8s.io/v1, Kind=DisaggregatedSet", "path": "/validate-disaggregatedset-x-k8s-io-v1-disaggregatedset"}
+2026-12-06T06:01:14Z	INFO	controller-runtime.webhook	Registering webhook	{"path": "/validate-disaggregatedset-x-k8s-io-v1-disaggregatedset"}
+2026-12-06T06:01:14Z	INFO	controller-runtime.webhook	Starting webhook server
+2026-12-06T06:01:14Z	INFO	setup	disabling http/2
+2026-12-06T06:01:14Z	INFO	controller-runtime.certwatcher	Updated current TLS certificate	{"cert": "/tmp/k8s-webhook-server/serving-certs/tls.crt", "key": "/tmp/k8s-webhook-server/serving-certs/tls.key"}
+2026-12-06T06:01:14Z	INFO	controller-runtime.webhook	Serving webhook server	{"host": "", "port": 9443}
+2026-12-06T06:01:14Z	INFO	controller-runtime.certwatcher	Starting certificate poll+watcher	{"cert": "/tmp/k8s-webhook-server/serving-certs/tls.crt", "key": "/tmp/k8s-webhook-server/serving-certs/tls.key", "interval": "10s"}
+2026-12-06T06:06:26Z	LEVEL(-2)	admission	Defaulting Pod	{"webhookGroup": "", "webhookKind": "Pod", "Pod": {"name":"llm-mn-0","namespace":"llm"}, "namespace": "llm", "name": "llm-mn-0", "resource": {"group":"","version":"v1","resource":"pods"}, "user": "system:serviceaccount:kube-system:statefulset-controller", "requestID": "6f250c91-4413-4c80-95e0-385a7dfc953c"}
+2026-12-06T06:06:26Z	LEVEL(-2)	admission	Defaulting Pod	{"webhookGroup": "", "webhookKind": "Pod", "Pod": {"name":"llm-mn-1","namespace":"llm"}, "namespace": "llm", "name": "llm-mn-1", "resource": {"group":"","version":"v1","resource":"pods"}, "user": "system:serviceaccount:kube-system:statefulset-controller", "requestID": "1a0aedda-63a6-4be7-af83-3f0d56248dc4"}
+2026-12-06T06:06:26Z	LEVEL(-2)	admission	Defaulting Pod	{"webhookGroup": "", "webhookKind": "Pod", "Pod": {"name":"llm-mn-0-1","namespace":"llm"}, "namespace": "llm", "name": "llm-mn-0-1", "resource": {"group":"","version":"v1","resource":"pods"}, "user": "system:serviceaccount:kube-system:statefulset-controller", "requestID": "194b3c9e-c43e-4cc7-b8b2-22a8cc28b113"}
+2026-12-06T06:06:26Z	LEVEL(-2)	admission	Defaulting Pod	{"webhookGroup": "", "webhookKind": "Pod", "Pod": {"name":"llm-mn-1-1","namespace":"llm"}, "namespace": "llm", "name": "llm-mn-1-1", "resource": {"group":"","version":"v1","resource":"pods"}, "user": "system:serviceaccount:kube-system:statefulset-controller", "requestID": "72cfb647-ebd2-4334-8a90-6532a61110bc"}
+2026-12-06T06:10:30Z	LEVEL(-2)	admission	Validating Pod	{"webhookGroup": "", "webhookKind": "Pod", "Pod": {"name":"llm-mn-0","namespace":"llm"}, "namespace": "llm", "name": "llm-mn-0", "resource": {"group":"","version":"v1","resource":"pods"}, "user": "system:serviceaccount:kube-system:statefulset-controller", "requestID": "565c500f-7f65-47c1-afc9-54badbd75c90"}
+2026-12-06T06:11:50Z	LEVEL(-2)	admission	Validating Pod	{"webhookGroup": "", "webhookKind": "Pod", "Pod": {"name":"llm-mn-0","namespace":"llm"}, "namespace": "llm", "name": "llm-mn-0", "resource": {"group":"","version":"v1","resource":"pods"}, "user": "system:serviceaccount:kube-system:statefulset-controller", "requestID": "24432893-893b-4b3a-a3ab-87bb1e91409a"}

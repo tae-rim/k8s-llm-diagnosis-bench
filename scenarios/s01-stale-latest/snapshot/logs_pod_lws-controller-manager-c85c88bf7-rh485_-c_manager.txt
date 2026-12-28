@@ -1,0 +1,301 @@
+$ kubectl logs pod/lws-controller-manager-c85c88bf7-rh485 -c manager
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:12:18Z	ERROR	Reconciler error	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "0e21dbce-a5bf-4601-99ba-5032aa8e5f5b", "error": "StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:497
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:12:18Z	DEBUG	events	Event occurred	{"object": {"name":"llm-mn","namespace":"llm"}, "kind": "LeaderWorkerSet", "apiVersion": "leaderworkerset.x-k8s.io/v1", "type": "Warning", "reason": "FailedUpdate", "action": "Update", "note": "Failed to update leader statefulset llm-mn: StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+2026-12-06T06:12:19Z	DEBUG	events	Event occurred	{"object": {"name":"llm-mn","namespace":"llm"}, "kind": "LeaderWorkerSet", "apiVersion": "leaderworkerset.x-k8s.io/v1", "type": "Normal", "reason": "CreatingRevision", "action": "Create", "note": "Creating revision with key 78ccfcdddf for updated LWS"}
+2026-12-06T06:12:19Z	ERROR	Using server side apply to update leader statefulset	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "75f0e657-e6b2-42a6-988b-bc7dc729ef19", "leaderworkerset": {"name":"llm-mn","namespace":"llm"}, "error": "StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+sigs.k8s.io/lws/pkg/controllers.(*LeaderWorkerSetReconciler).SSAWithStatefulset
+	/workspace/pkg/controllers/leaderworkerset_controller.go:702
+sigs.k8s.io/lws/pkg/controllers.(*LeaderWorkerSetReconciler).Reconcile
+	/workspace/pkg/controllers/leaderworkerset_controller.go:233
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Reconcile
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:223
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:481
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:12:19Z	ERROR	Reconciler error	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "75f0e657-e6b2-42a6-988b-bc7dc729ef19", "error": "StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:497
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:12:19Z	DEBUG	events	Event occurred	{"object": {"name":"llm-mn","namespace":"llm"}, "kind": "LeaderWorkerSet", "apiVersion": "leaderworkerset.x-k8s.io/v1", "type": "Warning", "reason": "FailedUpdate", "action": "Update", "note": "Failed to update leader statefulset llm-mn: StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+2026-12-06T06:12:22Z	DEBUG	events	Event occurred	{"object": {"name":"llm-mn","namespace":"llm"}, "kind": "LeaderWorkerSet", "apiVersion": "leaderworkerset.x-k8s.io/v1", "type": "Normal", "reason": "CreatingRevision", "action": "Create", "note": "Creating revision with key 78ccfcdddf for updated LWS"}
+2026-12-06T06:12:22Z	ERROR	Using server side apply to update leader statefulset	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "3432b77d-189a-452d-a406-8624de81f74c", "leaderworkerset": {"name":"llm-mn","namespace":"llm"}, "error": "StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+sigs.k8s.io/lws/pkg/controllers.(*LeaderWorkerSetReconciler).SSAWithStatefulset
+	/workspace/pkg/controllers/leaderworkerset_controller.go:702
+sigs.k8s.io/lws/pkg/controllers.(*LeaderWorkerSetReconciler).Reconcile
+	/workspace/pkg/controllers/leaderworkerset_controller.go:233
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Reconcile
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:223
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:481
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:12:22Z	ERROR	Reconciler error	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "3432b77d-189a-452d-a406-8624de81f74c", "error": "StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:497
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:12:22Z	DEBUG	events	Event occurred	{"object": {"name":"llm-mn","namespace":"llm"}, "kind": "LeaderWorkerSet", "apiVersion": "leaderworkerset.x-k8s.io/v1", "type": "Warning", "reason": "FailedUpdate", "action": "Update", "note": "Failed to update leader statefulset llm-mn: StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+2026-12-06T06:12:27Z	DEBUG	events	Event occurred	{"object": {"name":"llm-mn","namespace":"llm"}, "kind": "LeaderWorkerSet", "apiVersion": "leaderworkerset.x-k8s.io/v1", "type": "Normal", "reason": "CreatingRevision", "action": "Create", "note": "Creating revision with key 78ccfcdddf for updated LWS"}
+2026-12-06T06:12:27Z	ERROR	Using server side apply to update leader statefulset	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "5876568f-af5c-484b-ac90-9ffc9105a8dd", "leaderworkerset": {"name":"llm-mn","namespace":"llm"}, "error": "StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+sigs.k8s.io/lws/pkg/controllers.(*LeaderWorkerSetReconciler).SSAWithStatefulset
+	/workspace/pkg/controllers/leaderworkerset_controller.go:702
+sigs.k8s.io/lws/pkg/controllers.(*LeaderWorkerSetReconciler).Reconcile
+	/workspace/pkg/controllers/leaderworkerset_controller.go:233
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Reconcile
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:223
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:481
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:12:27Z	ERROR	Reconciler error	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "5876568f-af5c-484b-ac90-9ffc9105a8dd", "error": "StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:497
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:12:27Z	DEBUG	events	Event occurred	{"object": {"name":"llm-mn","namespace":"llm"}, "kind": "LeaderWorkerSet", "apiVersion": "leaderworkerset.x-k8s.io/v1", "type": "Warning", "reason": "FailedUpdate", "action": "Update", "note": "Failed to update leader statefulset llm-mn: StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+2026-12-06T06:12:37Z	DEBUG	events	Event occurred	{"object": {"name":"llm-mn","namespace":"llm"}, "kind": "LeaderWorkerSet", "apiVersion": "leaderworkerset.x-k8s.io/v1", "type": "Normal", "reason": "CreatingRevision", "action": "Create", "note": "Creating revision with key 78ccfcdddf for updated LWS"}
+2026-12-06T06:12:37Z	ERROR	Using server side apply to update leader statefulset	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "52b0f440-054c-456b-8a42-2f4e003d608d", "leaderworkerset": {"name":"llm-mn","namespace":"llm"}, "error": "StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+sigs.k8s.io/lws/pkg/controllers.(*LeaderWorkerSetReconciler).SSAWithStatefulset
+	/workspace/pkg/controllers/leaderworkerset_controller.go:702
+sigs.k8s.io/lws/pkg/controllers.(*LeaderWorkerSetReconciler).Reconcile
+	/workspace/pkg/controllers/leaderworkerset_controller.go:233
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Reconcile
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:223
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:481
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:12:37Z	ERROR	Reconciler error	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "52b0f440-054c-456b-8a42-2f4e003d608d", "error": "StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:497
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:12:37Z	DEBUG	events	Event occurred	{"object": {"name":"llm-mn","namespace":"llm"}, "kind": "LeaderWorkerSet", "apiVersion": "leaderworkerset.x-k8s.io/v1", "type": "Warning", "reason": "FailedUpdate", "action": "Update", "note": "Failed to update leader statefulset llm-mn: StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+2026-12-06T06:12:58Z	DEBUG	events	Event occurred	{"object": {"name":"llm-mn","namespace":"llm"}, "kind": "LeaderWorkerSet", "apiVersion": "leaderworkerset.x-k8s.io/v1", "type": "Normal", "reason": "CreatingRevision", "action": "Create", "note": "Creating revision with key 78ccfcdddf for updated LWS"}
+2026-12-06T06:12:58Z	ERROR	Using server side apply to update leader statefulset	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "2a4e9650-2e36-4a14-8787-fbf15ddd7e3a", "leaderworkerset": {"name":"llm-mn","namespace":"llm"}, "error": "StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+sigs.k8s.io/lws/pkg/controllers.(*LeaderWorkerSetReconciler).SSAWithStatefulset
+	/workspace/pkg/controllers/leaderworkerset_controller.go:702
+sigs.k8s.io/lws/pkg/controllers.(*LeaderWorkerSetReconciler).Reconcile
+	/workspace/pkg/controllers/leaderworkerset_controller.go:233
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Reconcile
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:223
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:481
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:12:58Z	ERROR	Reconciler error	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "2a4e9650-2e36-4a14-8787-fbf15ddd7e3a", "error": "StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:497
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:12:58Z	DEBUG	events	Event occurred	{"object": {"name":"llm-mn","namespace":"llm"}, "kind": "LeaderWorkerSet", "apiVersion": "leaderworkerset.x-k8s.io/v1", "type": "Warning", "reason": "FailedUpdate", "action": "Update", "note": "Failed to update leader statefulset llm-mn: StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+2026-12-06T06:13:39Z	DEBUG	events	Event occurred	{"object": {"name":"llm-mn","namespace":"llm"}, "kind": "LeaderWorkerSet", "apiVersion": "leaderworkerset.x-k8s.io/v1", "type": "Normal", "reason": "CreatingRevision", "action": "Create", "note": "Creating revision with key 78ccfcdddf for updated LWS"}
+2026-12-06T06:13:39Z	ERROR	Using server side apply to update leader statefulset	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "104f9148-c3e4-4094-99d9-892eacad57f7", "leaderworkerset": {"name":"llm-mn","namespace":"llm"}, "error": "StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+sigs.k8s.io/lws/pkg/controllers.(*LeaderWorkerSetReconciler).SSAWithStatefulset
+	/workspace/pkg/controllers/leaderworkerset_controller.go:702
+sigs.k8s.io/lws/pkg/controllers.(*LeaderWorkerSetReconciler).Reconcile
+	/workspace/pkg/controllers/leaderworkerset_controller.go:233
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Reconcile
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:223
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:481
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:13:39Z	ERROR	Reconciler error	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "104f9148-c3e4-4094-99d9-892eacad57f7", "error": "StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:497
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:13:39Z	DEBUG	events	Event occurred	{"object": {"name":"llm-mn","namespace":"llm"}, "kind": "LeaderWorkerSet", "apiVersion": "leaderworkerset.x-k8s.io/v1", "type": "Warning", "reason": "FailedUpdate", "action": "Update", "note": "Failed to update leader statefulset llm-mn: StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+2026-12-06T06:14:12Z	ERROR	Creating revision for updated LWS	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "ab8b4484-0653-4b33-a849-b41f6678b618", "leaderworkerset": {"name":"llm-mn","namespace":"llm"}, "error": "controllerrevisions.apps \"llm-mn-78ccfcdddf-17\" is forbidden: unable to create new content in namespace llm because it is being terminated"}
+sigs.k8s.io/lws/pkg/controllers.(*LeaderWorkerSetReconciler).Reconcile
+	/workspace/pkg/controllers/leaderworkerset_controller.go:206
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Reconcile
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:223
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:481
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:14:12Z	ERROR	Reconciler error	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "ab8b4484-0653-4b33-a849-b41f6678b618", "error": "controllerrevisions.apps \"llm-mn-78ccfcdddf-17\" is forbidden: unable to create new content in namespace llm because it is being terminated"}
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:497
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:14:12Z	ERROR	Creating revision for updated LWS	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "e8a242cc-9ab3-4a54-a644-11196c42b53d", "leaderworkerset": {"name":"llm-mn","namespace":"llm"}, "error": "controllerrevisions.apps \"llm-mn-78ccfcdddf-17\" is forbidden: unable to create new content in namespace llm because it is being terminated"}
+sigs.k8s.io/lws/pkg/controllers.(*LeaderWorkerSetReconciler).Reconcile
+	/workspace/pkg/controllers/leaderworkerset_controller.go:206
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Reconcile
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:223
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:481
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:14:12Z	ERROR	Reconciler error	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "e8a242cc-9ab3-4a54-a644-11196c42b53d", "error": "controllerrevisions.apps \"llm-mn-78ccfcdddf-17\" is forbidden: unable to create new content in namespace llm because it is being terminated"}
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:497
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:14:13Z	ERROR	Creating revision for updated LWS	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "b424227d-d6ad-422f-a8c7-9f208eceab2e", "leaderworkerset": {"name":"llm-mn","namespace":"llm"}, "error": "controllerrevisions.apps \"llm-mn-78ccfcdddf-17\" is forbidden: unable to create new content in namespace llm because it is being terminated"}
+sigs.k8s.io/lws/pkg/controllers.(*LeaderWorkerSetReconciler).Reconcile
+	/workspace/pkg/controllers/leaderworkerset_controller.go:206
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Reconcile
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:223
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:481
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:14:13Z	ERROR	Reconciler error	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "b424227d-d6ad-422f-a8c7-9f208eceab2e", "error": "controllerrevisions.apps \"llm-mn-78ccfcdddf-17\" is forbidden: unable to create new content in namespace llm because it is being terminated"}
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:497
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:14:13Z	ERROR	Creating revision for updated LWS	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "d1c74e02-eda7-4640-bb56-d1fd9d557c00", "leaderworkerset": {"name":"llm-mn","namespace":"llm"}, "error": "controllerrevisions.apps \"llm-mn-78ccfcdddf-17\" is forbidden: unable to create new content in namespace llm because it is being terminated"}
+sigs.k8s.io/lws/pkg/controllers.(*LeaderWorkerSetReconciler).Reconcile
+	/workspace/pkg/controllers/leaderworkerset_controller.go:206
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Reconcile
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:223
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:481
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:14:13Z	ERROR	Reconciler error	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "d1c74e02-eda7-4640-bb56-d1fd9d557c00", "error": "controllerrevisions.apps \"llm-mn-78ccfcdddf-17\" is forbidden: unable to create new content in namespace llm because it is being terminated"}
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:497
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:14:13Z	ERROR	Creating revision for updated LWS	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "672ce954-bbfa-4c8e-87b3-510234117f19", "leaderworkerset": {"name":"llm-mn","namespace":"llm"}, "error": "controllerrevisions.apps \"llm-mn-78ccfcdddf-17\" is forbidden: unable to create new content in namespace llm because it is being terminated"}
+sigs.k8s.io/lws/pkg/controllers.(*LeaderWorkerSetReconciler).Reconcile
+	/workspace/pkg/controllers/leaderworkerset_controller.go:206
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Reconcile
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:223
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:481
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:14:13Z	ERROR	Reconciler error	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "672ce954-bbfa-4c8e-87b3-510234117f19", "error": "controllerrevisions.apps \"llm-mn-78ccfcdddf-17\" is forbidden: unable to create new content in namespace llm because it is being terminated"}
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:497
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:14:13Z	ERROR	Creating revision for updated LWS	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "6afb8ff7-2d65-4938-b087-a35be4434f8e", "leaderworkerset": {"name":"llm-mn","namespace":"llm"}, "error": "controllerrevisions.apps \"llm-mn-78ccfcdddf-17\" is forbidden: unable to create new content in namespace llm because it is being terminated"}
+sigs.k8s.io/lws/pkg/controllers.(*LeaderWorkerSetReconciler).Reconcile
+	/workspace/pkg/controllers/leaderworkerset_controller.go:206
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Reconcile
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:223
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:481
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:14:13Z	ERROR	Reconciler error	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "6afb8ff7-2d65-4938-b087-a35be4434f8e", "error": "controllerrevisions.apps \"llm-mn-78ccfcdddf-17\" is forbidden: unable to create new content in namespace llm because it is being terminated"}
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:497
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:14:13Z	ERROR	Creating revision for updated LWS	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "284e7b94-f4b6-4ae3-a1c8-bf39de60e8df", "leaderworkerset": {"name":"llm-mn","namespace":"llm"}, "error": "controllerrevisions.apps \"llm-mn-78ccfcdddf-17\" is forbidden: unable to create new content in namespace llm because it is being terminated"}
+sigs.k8s.io/lws/pkg/controllers.(*LeaderWorkerSetReconciler).Reconcile
+	/workspace/pkg/controllers/leaderworkerset_controller.go:206
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Reconcile
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:223
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:481
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:14:13Z	ERROR	Reconciler error	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "284e7b94-f4b6-4ae3-a1c8-bf39de60e8df", "error": "controllerrevisions.apps \"llm-mn-78ccfcdddf-17\" is forbidden: unable to create new content in namespace llm because it is being terminated"}
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:497
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:14:17Z	ERROR	Creating controller revision	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "d8f48f30-605a-4e9d-a17d-7242119a19c3", "leaderworkerset": {"name":"llm-mn","namespace":"llm"}, "error": "controllerrevisions.apps \"llm-mn-78ccfcdddf-1\" is forbidden: unable to create new content in namespace llm because it is being terminated"}
+sigs.k8s.io/lws/pkg/controllers.(*LeaderWorkerSetReconciler).Reconcile
+	/workspace/pkg/controllers/leaderworkerset_controller.go:190
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Reconcile
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:223
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:481
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:14:17Z	ERROR	Reconciler error	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "d8f48f30-605a-4e9d-a17d-7242119a19c3", "error": "controllerrevisions.apps \"llm-mn-78ccfcdddf-1\" is forbidden: unable to create new content in namespace llm because it is being terminated"}
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:497
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:24:26Z	ERROR	events	Server rejected event (will not retry!)	{"event": "&Event{ObjectMeta:{llm-mn.18ee955f124db19d  llm    0 0001-01-01 00:00:00 +0000 UTC <nil> <nil> map[] map[] [] [] []},EventTime:2026-12-06 06:12:16.928918507 +0000 UTC m=+679.421957810,Series:&EventSeries{Count:15,LastObservedTime:2026-12-06 06:13:39.040101336 +0000 UTC m=+761.533356097,},ReportingController:leaderworkerset,ReportingInstance:leaderworkerset-lws-controller-manager-c85c88bf7-rh485,Action:Update,Reason:FailedUpdate,Regarding:{LeaderWorkerSet llm llm-mn 458e2caf-2544-4aa7-9842-2cb54d0510a2 leaderworkerset.x-k8s.io/v1 12668 },Related:nil,Note:Failed to update leader statefulset llm-mn: StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true,Type:Warning,DeprecatedSource:{ },DeprecatedFirstTimestamp:0001-01-01 00:00:00 +0000 UTC,DeprecatedLastTimestamp:0001-01-01 00:00:00 +0000 UTC,DeprecatedCount:0,}", "error": "events.events.k8s.io \"llm-mn.18ee955f124db19d\" is forbidden: unable to create new content in namespace llm because it is being terminated"}
+k8s.io/client-go/tools/events.recordEvent
+	/go/pkg/mod/k8s.io/client-go@v0.37.1/tools/events/event_broadcaster.go:270
+k8s.io/client-go/tools/events.(*eventBroadcasterImpl).finishSeries
+	/go/pkg/mod/k8s.io/client-go@v0.37.1/tools/events/event_broadcaster.go:153
+k8s.io/apimachinery/pkg/util/wait.BackoffUntilWithContext.func1
+	/go/pkg/mod/k8s.io/apimachinery@v0.37.1/pkg/util/wait/backoff.go:255
+k8s.io/apimachinery/pkg/util/wait.BackoffUntilWithContext
+	/go/pkg/mod/k8s.io/apimachinery@v0.37.1/pkg/util/wait/backoff.go:256
+k8s.io/apimachinery/pkg/util/wait.JitterUntilWithContext
+	/go/pkg/mod/k8s.io/apimachinery@v0.37.1/pkg/util/wait/backoff.go:223
+k8s.io/apimachinery/pkg/util/wait.UntilWithContext
+	/go/pkg/mod/k8s.io/apimachinery@v0.37.1/pkg/util/wait/backoff.go:172

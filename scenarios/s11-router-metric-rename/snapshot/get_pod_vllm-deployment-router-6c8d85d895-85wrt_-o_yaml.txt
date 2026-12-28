@@ -1,0 +1,227 @@
+$ kubectl get pod/vllm-deployment-router-6c8d85d895-85wrt -o yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  creationTimestamp: "2026-12-06T08:06:45Z"
+  generateName: vllm-deployment-router-6c8d85d895-
+  generation: 1
+  labels:
+    environment: router
+    pod-template-hash: 6c8d85d895
+    release: router
+  name: vllm-deployment-router-6c8d85d895-85wrt
+  namespace: llm
+  ownerReferences:
+  - apiVersion: apps/v1
+    blockOwnerDeletion: true
+    controller: true
+    kind: ReplicaSet
+    name: vllm-deployment-router-6c8d85d895
+    uid: ca4e1681-e1f4-4019-b426-84baaa883b3f
+  resourceVersion: "28820"
+  uid: 69ce7dca-03ff-4b87-b377-ce2addc6b6f9
+spec:
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+        - matchExpressions:
+          - key: kubernetes.io/hostname
+            operator: In
+            values:
+            - repro-worker
+  containers:
+  - args:
+    - --host
+    - 0.0.0.0
+    - --port
+    - "8000"
+    - --service-discovery
+    - static
+    - --static-backends
+    - http://llm-server.llm.svc.cluster.local:8000
+    - --static-models
+    - Qwen/Qwen2.5-0.5B-Instruct
+    - --routing-logic
+    - roundrobin
+    - --engine-stats-interval
+    - "15"
+    - --request-stats-window
+    - "60"
+    - --log-stats
+    - --log-stats-interval
+    - "30"
+    env:
+    - name: PYTHONHASHSEED
+      value: "123"
+    - name: LMCACHE_LOG_LEVEL
+      value: DEBUG
+    image: local/lmstack-router:0.1.9.dev11-relabel
+    imagePullPolicy: IfNotPresent
+    livenessProbe:
+      failureThreshold: 3
+      httpGet:
+        path: /health
+        port: 8000
+        scheme: HTTP
+      initialDelaySeconds: 30
+      periodSeconds: 5
+      successThreshold: 1
+      timeoutSeconds: 1
+    name: router-container
+    ports:
+    - containerPort: 8000
+      name: router-cport
+      protocol: TCP
+    - containerPort: 9000
+      name: lmcache-port
+      protocol: TCP
+    readinessProbe:
+      failureThreshold: 3
+      httpGet:
+        path: /health
+        port: 8000
+        scheme: HTTP
+      initialDelaySeconds: 30
+      periodSeconds: 5
+      successThreshold: 1
+      timeoutSeconds: 1
+    resources:
+      limits:
+        memory: 1500Mi
+      requests:
+        cpu: 400m
+        memory: 1500Mi
+    startupProbe:
+      failureThreshold: 60
+      httpGet:
+        path: /health
+        port: 8000
+        scheme: HTTP
+      initialDelaySeconds: 10
+      periodSeconds: 5
+      successThreshold: 1
+      timeoutSeconds: 1
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: File
+    volumeMounts:
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-v54cj
+      readOnly: true
+  dnsPolicy: ClusterFirst
+  enableServiceLinks: true
+  nodeName: repro-worker
+  preemptionPolicy: PreemptLowerPriority
+  priority: 0
+  restartPolicy: Always
+  schedulerName: default-scheduler
+  securityContext: {}
+  serviceAccount: vllm-router-service-account
+  serviceAccountName: vllm-router-service-account
+  terminationGracePeriodSeconds: 30
+  tolerations:
+  - effect: NoExecute
+    key: node.kubernetes.io/not-ready
+    operator: Exists
+    tolerationSeconds: 300
+  - effect: NoExecute
+    key: node.kubernetes.io/unreachable
+    operator: Exists
+    tolerationSeconds: 300
+  volumes:
+  - name: kube-api-access-v54cj
+    projected:
+      defaultMode: 420
+      sources:
+      - serviceAccountToken:
+          expirationSeconds: 3607
+          path: token
+      - configMap:
+          items:
+          - key: ca.crt
+            path: ca.crt
+          name: kube-root-ca.crt
+      - downwardAPI:
+          items:
+          - fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+            path: namespace
+status:
+  allocatedResources:
+    cpu: 400m
+    memory: 1500Mi
+  conditions:
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-06T08:06:46Z"
+    observedGeneration: 1
+    status: "True"
+    type: PodReadyToStartContainers
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-06T08:06:45Z"
+    observedGeneration: 1
+    status: "True"
+    type: Initialized
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-06T08:07:20Z"
+    observedGeneration: 1
+    status: "True"
+    type: Ready
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-06T08:07:20Z"
+    observedGeneration: 1
+    status: "True"
+    type: ContainersReady
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-06T08:06:45Z"
+    observedGeneration: 1
+    status: "True"
+    type: PodScheduled
+  containerStatuses:
+  - allocatedResources:
+      cpu: 400m
+      memory: 1500Mi
+    containerID: containerd://1eb90976b8197cdac316b836846076a5839c16c4278657e541e20cd08f0c201b
+    image: docker.io/local/lmstack-router:0.1.9.dev11-relabel
+    imageID: docker.io/library/import-2026-12-06@sha256:caf50d61904cf494f3535390f87a883d7d04f313249ab9fbce19aba13c08fe0d
+    lastState: {}
+    name: router-container
+    ready: true
+    resources:
+      limits:
+        memory: 1500Mi
+      requests:
+        cpu: 400m
+        memory: 1500Mi
+    restartCount: 0
+    started: true
+    state:
+      running:
+        startedAt: "2026-12-06T08:06:46Z"
+    user:
+      linux:
+        gid: 0
+        supplementalGroups:
+        - 0
+        uid: 0
+    volumeMounts:
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-v54cj
+      readOnly: true
+      recursiveReadOnly: Disabled
+  hostIP: 172.18.0.2
+  hostIPs:
+  - ip: 172.18.0.2
+  observedGeneration: 1
+  phase: Running
+  podIP: 10.244.2.31
+  podIPs:
+  - ip: 10.244.2.31
+  qosClass: Burstable
+  resources:
+    limits:
+      memory: 1500Mi
+    requests:
+      cpu: 386m
+      memory: 1500Mi
+  startTime: "2026-12-06T08:06:45Z"

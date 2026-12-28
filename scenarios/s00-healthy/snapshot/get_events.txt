@@ -1,0 +1,9 @@
+$ kubectl get events
+LAST SEEN   TYPE      REASON              OBJECT                             MESSAGE
+2m38s       Normal    Scheduled           pod/llm-server-5bb6cfd54b-bb2m4    Successfully assigned llm/llm-server-5bb6cfd54b-bb2m4 to repro-worker
+2m38s       Normal    Pulled              pod/llm-server-5bb6cfd54b-bb2m4    Container image "vllm/vllm-openai-cpu:v0.34.0-arm64" already present on machine and can be accessed by the pod
+2m38s       Normal    Created             pod/llm-server-5bb6cfd54b-bb2m4    Container created
+2m38s       Normal    Started             pod/llm-server-5bb6cfd54b-bb2m4    Container started
+2m38s       Normal    SuccessfulCreate    replicaset/llm-server-5bb6cfd54b   Created pod: llm-server-5bb6cfd54b-bb2m4
+2m38s       Normal    ScalingReplicaSet   deployment/llm-server              Scaled up replica set llm-server-5bb6cfd54b from 0 to 1
+2m8s        Warning   Unhealthy           pod/llm-server-5bb6cfd54b-bb2m4    Readiness probe failed: Get "http://10.244.2.32:8000/health": dial tcp 10.244.2.32:8000: connect: connection refused

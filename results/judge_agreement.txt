@@ -1,0 +1,13 @@
+Author vs LLM judge (claude-sonnet-5-5, effort low, structured output), n=36 answers
+(1 per scenario x condition; model/run sampled at random, seed 2027; author blind to judge labels and condition)
+Root cause (correct/partial/wrong): agreement 94.4%, Cohen's kappa 0.857
+Root cause binary (correct vs not):  agreement 97.2%, Cohen's kappa 0.923
+Fix (correct/partial/wrong/missing): agreement 88.9%, Cohen's kappa 0.683
+Author labels: RC correct 28 / partial 4 / wrong 4; FIX correct 28 / partial 6 / wrong 2
+Disagreements (no, scenario, model, cond, author RC, judge RC, author FIX, judge FIX):
+ 1 s07 haiku symptom wrong wrong partial wrong
+14 s03 sonnet symptom correct correct partial correct
+16 s04 haiku symptom partial partial correct partial
+25 s01 haiku tools correct partial correct correct
+26 s15 sonnet symptom partial wrong partial partial
+32 s01 haiku tools+tax partial partial partial correct

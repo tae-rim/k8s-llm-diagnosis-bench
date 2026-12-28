@@ -1,0 +1,14 @@
+$ kubectl describe service/llm-mn
+Name:                     llm-mn
+Namespace:                llm
+Labels:                   leaderworkerset.sigs.k8s.io/name=llm-mn
+Annotations:              <none>
+Selector:                 leaderworkerset.sigs.k8s.io/name=llm-mn
+Type:                     ClusterIP
+IP Family Policy:         SingleStack
+IP Families:              IPv4
+IP:                       None
+IPs:                      None
+Session Affinity:         None
+Internal Traffic Policy:  Cluster
+Events:                   <none>

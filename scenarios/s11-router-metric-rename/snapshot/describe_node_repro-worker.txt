@@ -1,0 +1,78 @@
+$ kubectl describe node/repro-worker
+Name:               repro-worker
+Roles:              <none>
+Labels:             beta.kubernetes.io/arch=arm64
+                    beta.kubernetes.io/os=linux
+                    kubernetes.io/arch=arm64
+                    kubernetes.io/hostname=repro-worker
+                    kubernetes.io/os=linux
+Annotations:        node.alpha.kubernetes.io/ttl: 0
+                    volumes.kubernetes.io/controller-managed-attach-detach: true
+CreationTimestamp:  Sun, 06 Dec 2026 12:12:50 +0900
+Taints:             <none>
+Unschedulable:      false
+Lease:
+  HolderIdentity:  repro-worker
+  AcquireTime:     <unset>
+  RenewTime:       Sun, 06 Dec 2026 17:10:01 +0900
+Conditions:
+  Type             Status  LastHeartbeatTime                 LastTransitionTime                Reason                       Message
+  ----             ------  -----------------                 ------------------                ------                       -------
+  MemoryPressure   False   Sun, 06 Dec 2026 17:09:32 +0900   Sun, 06 Dec 2026 12:12:50 +0900   KubeletHasSufficientMemory   kubelet has sufficient memory available
+  DiskPressure     False   Sun, 06 Dec 2026 17:09:32 +0900   Sun, 06 Dec 2026 12:12:50 +0900   KubeletHasNoDiskPressure     kubelet has no disk pressure
+  PIDPressure      False   Sun, 06 Dec 2026 17:09:32 +0900   Sun, 06 Dec 2026 12:12:50 +0900   KubeletHasSufficientPID      kubelet has sufficient PID available
+  Ready            True    Sun, 06 Dec 2026 17:09:32 +0900   Sun, 06 Dec 2026 12:13:02 +0900   KubeletReady                 kubelet is posting ready status
+Addresses:
+  InternalIP:  172.18.0.2
+  Hostname:    repro-worker
+Capacity:
+  cpu:                10
+  ephemeral-storage:  485421555712
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  hugepages-32Mi:     0
+  hugepages-64Ki:     0
+  memory:             12234940Ki
+  pods:               110
+Allocatable:
+  cpu:                10
+  ephemeral-storage:  485421555712
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  hugepages-32Mi:     0
+  hugepages-64Ki:     0
+  memory:             12234940Ki
+  pods:               110
+System Info:
+  Machine ID:                 45c3d4b4243345af80614b9506470853
+  System UUID:                45c3d4b4243345af80614b9506470853
+  Boot ID:                    9c95619a-41fc-487a-ab2b-0f4f753273d2
+  Kernel Version:             6.12.76-linuxkit
+  OS Image:                   Debian GNU/Linux 13 (trixie)
+  Operating System:           linux
+  Architecture:               arm64
+  Container Runtime Version:  containerd://2.3.4
+  Kubelet Version:            v1.37.0
+PodCIDR:                      10.244.2.0/24
+PodCIDRs:                     10.244.2.0/24
+ProviderID:                   kind://docker/repro/repro-worker
+Non-terminated Pods:          (5 in total)
+  Namespace                   Name                                       CPU Requests  CPU Limits  Memory Requests  Memory Limits  Age
+  ---------                   ----                                       ------------  ----------  ---------------  -------------  ---
+  kube-system                 kindnet-xb5gk                              100m (1%)     0 (0%)      50Mi (0%)        0 (0%)         4h57m
+  kube-system                 kube-proxy-m5hh7                           0 (0%)        0 (0%)      0 (0%)           0 (0%)         4h57m
+  llm                         llm-server-5bb6cfd54b-mzmjc                2 (20%)       0 (0%)      4Gi (34%)        6Gi (51%)      3m59s
+  llm                         vllm-deployment-router-6c8d85d895-85wrt    400m (4%)     0 (0%)      1500Mi (12%)     1500Mi (12%)   3m18s
+  lws-system                  lws-controller-manager-c85c88bf7-55ksn     1 (10%)       0 (0%)      1Gi (8%)         0 (0%)         130m
+Allocated resources:
+  (Total limits may be over 100 percent, i.e., overcommitted.)
+  Resource           Requests      Limits
+  --------           --------      ------
+  cpu                3500m (35%)   0 (0%)
+  memory             6670Mi (55%)  7644Mi (63%)
+  ephemeral-storage  0 (0%)        0 (0%)
+  hugepages-1Gi      0 (0%)        0 (0%)
+  hugepages-2Mi      0 (0%)        0 (0%)
+  hugepages-32Mi     0 (0%)        0 (0%)
+  hugepages-64Ki     0 (0%)        0 (0%)
+Events:              <none>

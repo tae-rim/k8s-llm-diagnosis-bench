@@ -1,0 +1,23 @@
+{
+ "id": "s09",
+ "issues": [
+  "kubernetes-sigs/lws#1287"
+ ],
+ "layer": "L4",
+ "symptom": "S7",
+ "fidelity": "original",
+ "inject": [
+  "kubectl -n llm scale deploy/llm-server --replicas=0",
+  "kubectl apply -f lws-v1.yaml",
+  "kubectl -n llm wait --for=create pod/llm-mn-0 --timeout=180s",
+  "kubectl -n llm wait --for=condition=Ready pod/llm-mn-0 --timeout=900s",
+  "kubectl apply -f lws-v2.yaml",
+  "sleep 90"
+ ],
+ "report": "We updated the LeaderWorkerSet llm-mn in namespace llm to raise --max-model-len to 4096, but requests longer than 2048 tokens are still rejected and the pods look unchanged. The LWS just says Progressing. Please find the root cause.",
+ "root_cause": "The new pod template sets privileged=true together with allowPrivilegeEscalation=false. LWS admission accepted it, but the API server rejects every update of the child StatefulSet, so the rollout is wedged and pods keep running the old template.",
+ "fix": "Remove the contradictory securityContext (drop privileged or allowPrivilegeEscalation=false) and re-apply; upgrade LWS to a version that surfaces the error in status.",
+ "key_facts": [
+  "The new LWS pod template has an invalid securityContext (privileged=true with allowPrivilegeEscalation=false); the StatefulSet update is rejected, so the rollout is stuck and pods keep the old template."
+ ]
+}

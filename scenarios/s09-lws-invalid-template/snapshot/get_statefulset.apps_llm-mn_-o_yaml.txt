@@ -1,0 +1,112 @@
+$ kubectl get statefulset.apps/llm-mn -o yaml
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"leaderworkerset.x-k8s.io/v1","kind":"LeaderWorkerSet","metadata":{"annotations":{},"name":"llm-mn","namespace":"llm"},"spec":{"leaderWorkerTemplate":{"size":1,"workerTemplate":{"metadata":{"labels":{"app":"llm-mn"}},"spec":{"containers":[{"args":["Qwen/Qwen2.5-0.5B-Instruct","--max-model-len","2048","--port","8000","--enforce-eager"],"env":[{"name":"VLLM_CPU_KVCACHE_SPACE","value":"1"}],"image":"vllm/vllm-openai-cpu:v0.34.0-arm64","imagePullPolicy":"IfNotPresent","name":"vllm","readinessProbe":{"httpGet":{"path":"/health","port":8000},"periodSeconds":5},"resources":{"limits":{"memory":"6Gi"},"requests":{"cpu":"2","memory":"4Gi"}},"volumeMounts":[{"mountPath":"/root/.cache/huggingface","name":"hf-cache"},{"mountPath":"/dev/shm","name":"shm"}]}],"volumes":[{"hostPath":{"path":"/var/hf-cache","type":"DirectoryOrCreate"},"name":"hf-cache"},{"emptyDir":{"medium":"Memory","sizeLimit":"1Gi"},"name":"shm"}]}}},"replicas":1}}
+    leaderworkerset.sigs.k8s.io/replicas: "1"
+  creationTimestamp: "2026-12-06T06:11:50Z"
+  generation: 1
+  labels:
+    leaderworkerset.sigs.k8s.io/name: llm-mn
+    leaderworkerset.sigs.k8s.io/role: leader
+    leaderworkerset.sigs.k8s.io/template-revision-hash: d88bd9684
+  name: llm-mn
+  namespace: llm
+  ownerReferences:
+  - apiVersion: leaderworkerset.x-k8s.io/v1
+    blockOwnerDeletion: true
+    controller: true
+    kind: LeaderWorkerSet
+    name: llm-mn
+    uid: 458e2caf-2544-4aa7-9842-2cb54d0510a2
+  resourceVersion: "12665"
+  uid: 2416db06-d824-4a34-be39-850d750fc16c
+spec:
+  persistentVolumeClaimRetentionPolicy:
+    whenDeleted: Retain
+    whenScaled: Retain
+  podManagementPolicy: Parallel
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      leaderworkerset.sigs.k8s.io/name: llm-mn
+      leaderworkerset.sigs.k8s.io/worker-index: "0"
+  serviceName: llm-mn
+  template:
+    metadata:
+      annotations:
+        leaderworkerset.sigs.k8s.io/size: "1"
+      labels:
+        app: llm-mn
+        leaderworkerset.sigs.k8s.io/name: llm-mn
+        leaderworkerset.sigs.k8s.io/template-revision-hash: d88bd9684
+        leaderworkerset.sigs.k8s.io/worker-index: "0"
+    spec:
+      containers:
+      - args:
+        - Qwen/Qwen2.5-0.5B-Instruct
+        - --max-model-len
+        - "2048"
+        - --port
+        - "8000"
+        - --enforce-eager
+        env:
+        - name: VLLM_CPU_KVCACHE_SPACE
+          value: "1"
+        image: vllm/vllm-openai-cpu:v0.34.0-arm64
+        imagePullPolicy: IfNotPresent
+        name: vllm
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /health
+            port: 8000
+            scheme: HTTP
+          periodSeconds: 5
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          limits:
+            memory: 6Gi
+          requests:
+            cpu: "2"
+            memory: 4Gi
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: /root/.cache/huggingface
+          name: hf-cache
+        - mountPath: /dev/shm
+          name: shm
+      dnsPolicy: ClusterFirst
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      terminationGracePeriodSeconds: 30
+      volumes:
+      - hostPath:
+          path: /var/hf-cache
+          type: DirectoryOrCreate
+        name: hf-cache
+      - emptyDir:
+          medium: Memory
+          sizeLimit: 1Gi
+        name: shm
+  updateStrategy:
+    rollingUpdate:
+      maxUnavailable: 1
+      partition: 0
+    type: RollingUpdate
+status:
+  availableReplicas: 1
+  collisionCount: 0
+  currentReplicas: 1
+  currentRevision: llm-mn-8fcb55df5
+  observedGeneration: 1
+  readyReplicas: 1
+  replicas: 1
+  updateRevision: llm-mn-8fcb55df5
+  updatedReplicas: 1

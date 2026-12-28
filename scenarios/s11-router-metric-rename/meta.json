@@ -1,0 +1,23 @@
+{
+ "id": "s11",
+ "issues": [
+  "vllm-project/production-stack#1140",
+  "llm-d/llm-d#2473"
+ ],
+ "layer": "L5",
+ "symptom": "S7",
+ "fidelity": "original",
+ "note": "router (2026-01-14 build) still parses vllm:gpu_prefix_cache_* which vLLM renamed to vllm:prefix_cache_*; vLLM v0.34 no longer exposes the old names.",
+ "inject": [
+  "helm install vllm vllm/vllm-stack --version 0.1.9 -n llm -f values.yaml",
+  "kubectl -n llm rollout status deploy/vllm-deployment-router --timeout=600s",
+  "../../tools/loadgen-pod.sh 4 16 240 20",
+  "sleep 150"
+ ],
+ "report": "Our production-stack router (Helm release 'vllm', namespace llm) reports a prefix cache hit rate of 0 for the engine, even though all requests share the same prompt and prefix caching is enabled in vLLM. Is caching broken? Please find the root cause.",
+ "root_cause": "Caching works (vLLM logs a high prefix cache hit rate). The router reads the old metric names vllm:gpu_prefix_cache_hit_rate/_hits_total/_queries_total, which vLLM renamed to vllm:prefix_cache_hits/_queries; on current vLLM they are absent, so the router silently reports 0.",
+ "fix": "Update the router to parse vllm:prefix_cache_hits_total / vllm:prefix_cache_queries_total (compute hit rate from them), or upgrade to a router version that does; pin compatible router/vLLM versions.",
+ "key_facts": [
+  "Prefix caching works in the engine; the router reads metric names (gpu_prefix_cache_*) that vLLM renamed/removed, so it reports 0."
+ ]
+}

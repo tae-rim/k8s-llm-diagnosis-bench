@@ -1,0 +1,86 @@
+$ kubectl describe pod/vllm-deployment-router-6c8d85d895-85wrt
+Name:             vllm-deployment-router-6c8d85d895-85wrt
+Namespace:        llm
+Priority:         0
+Service Account:  vllm-router-service-account
+Node:             repro-worker/172.18.0.2
+Start Time:       Sun, 06 Dec 2026 17:06:45 +0900
+Labels:           environment=router
+                  pod-template-hash=6c8d85d895
+                  release=router
+Annotations:      <none>
+Status:           Running
+IP:               10.244.2.31
+IPs:
+  IP:           10.244.2.31
+Controlled By:  ReplicaSet/vllm-deployment-router-6c8d85d895
+Containers:
+  router-container:
+    Container ID:  containerd://1eb90976b8197cdac316b836846076a5839c16c4278657e541e20cd08f0c201b
+    Image:         local/lmstack-router:0.1.9.dev11-relabel
+    Image ID:      docker.io/library/import-2026-12-06@sha256:caf50d61904cf494f3535390f87a883d7d04f313249ab9fbce19aba13c08fe0d
+    Ports:         8000/TCP (router-cport), 9000/TCP (lmcache-port)
+    Host Ports:    0/TCP (router-cport), 0/TCP (lmcache-port)
+    Args:
+      --host
+      0.0.0.0
+      --port
+      8000
+      --service-discovery
+      static
+      --static-backends
+      http://llm-server.llm.svc.cluster.local:8000
+      --static-models
+      Qwen/Qwen2.5-0.5B-Instruct
+      --routing-logic
+      roundrobin
+      --engine-stats-interval
+      15
+      --request-stats-window
+      60
+      --log-stats
+      --log-stats-interval
+      30
+    State:          Running
+      Started:      Sun, 06 Dec 2026 17:06:46 +0900
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      memory:  1500Mi
+    Requests:
+      cpu:      400m
+      memory:   1500Mi
+    Liveness:   http-get http://:8000/health delay=30s timeout=1s period=5s #success=1 #failure=3
+    Readiness:  http-get http://:8000/health delay=30s timeout=1s period=5s #success=1 #failure=3
+    Startup:    http-get http://:8000/health delay=10s timeout=1s period=5s #success=1 #failure=60
+    Environment:
+      PYTHONHASHSEED:     123
+      LMCACHE_LOG_LEVEL:  DEBUG
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-v54cj (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-v54cj:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age                From               Message
+  ----     ------     ----               ----               -------
+  Normal   Scheduled  3m20s              default-scheduler  Successfully assigned llm/vllm-deployment-router-6c8d85d895-85wrt to repro-worker
+  Normal   Pulled     3m19s              kubelet            spec.containers{router-container}: Container image "local/lmstack-router:0.1.9.dev11-relabel" already present on machine and can be accessed by the pod
+  Normal   Created    3m19s              kubelet            spec.containers{router-container}: Container created
+  Normal   Started    3m19s              kubelet            spec.containers{router-container}: Container started
+  Warning  Unhealthy  3m (x2 over 3m5s)  kubelet            spec.containers{router-container}: Startup probe failed: Get "http://10.244.2.31:8000/health": dial tcp 10.244.2.31:8000: connect: connection refused

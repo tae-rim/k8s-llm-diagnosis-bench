@@ -1,0 +1,59 @@
+$ kubectl describe statefulset.apps/llm-mn
+Name:               llm-mn
+Namespace:          llm
+CreationTimestamp:  Sun, 06 Dec 2026 15:11:50 +0900
+Selector:           leaderworkerset.sigs.k8s.io/name=llm-mn,leaderworkerset.sigs.k8s.io/worker-index=0
+Labels:             leaderworkerset.sigs.k8s.io/name=llm-mn
+                    leaderworkerset.sigs.k8s.io/role=leader
+                    leaderworkerset.sigs.k8s.io/template-revision-hash=d88bd9684
+Annotations:        leaderworkerset.sigs.k8s.io/replicas: 1
+Replicas:           1 desired | 1 total
+Update Strategy:    RollingUpdate
+  Partition:        0
+  MaxUnavailable:   1
+Pods Status:        1 Running / 0 Waiting / 0 Succeeded / 0 Failed
+Pod Template:
+  Labels:       app=llm-mn
+                leaderworkerset.sigs.k8s.io/name=llm-mn
+                leaderworkerset.sigs.k8s.io/template-revision-hash=d88bd9684
+                leaderworkerset.sigs.k8s.io/worker-index=0
+  Annotations:  leaderworkerset.sigs.k8s.io/size: 1
+  Containers:
+   vllm:
+    Image:      vllm/vllm-openai-cpu:v0.34.0-arm64
+    Port:       <none>
+    Host Port:  <none>
+    Args:
+      Qwen/Qwen2.5-0.5B-Instruct
+      --max-model-len
+      2048
+      --port
+      8000
+      --enforce-eager
+    Limits:
+      memory:  6Gi
+    Requests:
+      cpu:      2
+      memory:   4Gi
+    Readiness:  http-get http://:8000/health delay=0s timeout=1s period=5s #success=1 #failure=3
+    Environment:
+      VLLM_CPU_KVCACHE_SPACE:  1
+    Mounts:
+      /dev/shm from shm (rw)
+      /root/.cache/huggingface from hf-cache (rw)
+  Volumes:
+   hf-cache:
+    Type:          HostPath (bare host directory volume)
+    Path:          /var/hf-cache
+    HostPathType:  DirectoryOrCreate
+   shm:
+    Type:          EmptyDir (a temporary directory that shares a pod's lifetime)
+    Medium:        Memory
+    SizeLimit:     1Gi
+  Node-Selectors:  <none>
+  Tolerations:     <none>
+Volume Claims:     <none>
+Events:
+  Type    Reason            Age   From                    Message
+  ----    ------            ----  ----                    -------
+  Normal  SuccessfulCreate  2m8s  statefulset-controller  Create Pod llm-mn-0 in StatefulSet llm-mn successful

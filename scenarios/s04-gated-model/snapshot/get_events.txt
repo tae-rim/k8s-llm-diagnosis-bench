@@ -1,0 +1,17 @@
+$ kubectl get events
+LAST SEEN   TYPE      REASON              OBJECT                             MESSAGE
+47s         Normal    ScalingReplicaSet   deployment/llm-server              Scaled up replica set llm-server-5bb6cfd54b from 0 to 1
+47s         Normal    Pulled              pod/llm-server-5bb6cfd54b-lhjqn    Container image "vllm/vllm-openai-cpu:v0.34.0-arm64" already present on machine and can be accessed by the pod
+47s         Normal    Created             pod/llm-server-5bb6cfd54b-lhjqn    Container created
+47s         Normal    Started             pod/llm-server-5bb6cfd54b-lhjqn    Container started
+47s         Normal    SuccessfulCreate    replicaset/llm-server-5bb6cfd54b   Created pod: llm-server-5bb6cfd54b-lhjqn
+47s         Normal    Scheduled           pod/llm-server-5bb6cfd54b-lhjqn    Successfully assigned llm/llm-server-5bb6cfd54b-lhjqn to repro-worker2
+31s         Warning   Unhealthy           pod/llm-server-5bb6cfd54b-lhjqn    Readiness probe failed: Get "http://10.244.1.6:8000/health": dial tcp 10.244.1.6:8000: connect: connection refused
+26s         Normal    Scheduled           pod/llm-server-c5d5b869f-mj2bh     Successfully assigned llm/llm-server-c5d5b869f-mj2bh to repro-worker
+26s         Normal    SuccessfulCreate    replicaset/llm-server-c5d5b869f    Created pod: llm-server-c5d5b869f-mj2bh
+26s         Normal    ScalingReplicaSet   deployment/llm-server              Scaled up replica set llm-server-c5d5b869f from 0 to 1
+12s         Warning   BackOff             pod/llm-server-c5d5b869f-mj2bh     Back-off restarting failed container vllm in pod llm-server-c5d5b869f-mj2bh_llm(23d1df09-eb14-450e-928e-2d1d59722d51)
+1s          Normal    Created             pod/llm-server-c5d5b869f-mj2bh     Container created
+1s          Normal    Started             pod/llm-server-c5d5b869f-mj2bh     Container started
+1s          Warning   Unhealthy           pod/llm-server-c5d5b869f-mj2bh     Readiness probe failed: Get "http://10.244.2.7:8000/health": dial tcp 10.244.2.7:8000: connect: connection refused
+1s          Normal    Pulled              pod/llm-server-c5d5b869f-mj2bh     Container image "vllm/vllm-openai-cpu:v0.34.0-arm64" already present on machine and can be accessed by the pod

@@ -1,0 +1,3 @@
+$ kubectl get configmaps
+NAME               DATA   AGE
+kube-root-ca.crt   1      2m38s

@@ -1,0 +1,110 @@
+$ kubectl get pod/llm-mn-1-1 -o yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    leaderworkerset.sigs.k8s.io/leader-address: llm-mn-1.llm-mn.llm
+    leaderworkerset.sigs.k8s.io/leader-name: llm-mn-1
+    leaderworkerset.sigs.k8s.io/size: "2"
+  creationTimestamp: "2026-12-06T06:06:26Z"
+  generateName: llm-mn-1-
+  generation: 1
+  labels:
+    apps.kubernetes.io/pod-index: "1"
+    controller-revision-hash: llm-mn-1-56bd78f4f6
+    leaderworkerset.sigs.k8s.io/group-index: "1"
+    leaderworkerset.sigs.k8s.io/group-key: 5baa43d78c238fe7cd93e27d403fc6484e78ac8e
+    leaderworkerset.sigs.k8s.io/name: llm-mn
+    leaderworkerset.sigs.k8s.io/template-revision-hash: 79455f9696
+    leaderworkerset.sigs.k8s.io/worker-index: "1"
+    statefulset.kubernetes.io/pod-name: llm-mn-1-1
+  name: llm-mn-1-1
+  namespace: llm
+  ownerReferences:
+  - apiVersion: apps/v1
+    blockOwnerDeletion: true
+    controller: true
+    kind: StatefulSet
+    name: llm-mn-1
+    uid: 1b578196-6230-4af6-9d63-a9de4681e44f
+  resourceVersion: "11482"
+  uid: 52f72d3e-18f4-433f-978a-15c7217874df
+spec:
+  containers:
+  - command:
+    - sh
+    - -c
+    - echo joining ray head at $LWS_LEADER_ADDRESS; sleep infinity
+    env:
+    - name: LWS_LEADER_ADDRESS
+      value: llm-mn-1.llm-mn.llm
+    - name: LWS_GROUP_SIZE
+      value: "2"
+    - name: LWS_WORKER_INDEX
+      value: "1"
+    image: vllm/vllm-openai-cpu:v0.34.0-arm64
+    imagePullPolicy: IfNotPresent
+    name: vllm-worker
+    resources:
+      requests:
+        cpu: "6"
+        memory: 1Gi
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: File
+    volumeMounts:
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-vqdqv
+      readOnly: true
+  dnsPolicy: ClusterFirst
+  enableServiceLinks: true
+  hostname: llm-mn-1-1
+  preemptionPolicy: PreemptLowerPriority
+  priority: 0
+  restartPolicy: Always
+  schedulerName: default-scheduler
+  securityContext: {}
+  serviceAccount: default
+  serviceAccountName: default
+  subdomain: llm-mn
+  terminationGracePeriodSeconds: 30
+  tolerations:
+  - effect: NoExecute
+    key: node.kubernetes.io/not-ready
+    operator: Exists
+    tolerationSeconds: 300
+  - effect: NoExecute
+    key: node.kubernetes.io/unreachable
+    operator: Exists
+    tolerationSeconds: 300
+  volumes:
+  - name: kube-api-access-vqdqv
+    projected:
+      defaultMode: 420
+      sources:
+      - serviceAccountToken:
+          expirationSeconds: 3607
+          path: token
+      - configMap:
+          items:
+          - key: ca.crt
+            path: ca.crt
+          name: kube-root-ca.crt
+      - downwardAPI:
+          items:
+          - fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+            path: namespace
+status:
+  conditions:
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-06T06:06:26Z"
+    message: '0/3 nodes are available: 1 node(s) had untolerated taint(s), 2 Insufficient
+      cpu. preemption: 0/3 nodes are available: 1 Preemption is not helpful for scheduling,
+      2 No preemption victims found for incoming pod.'
+    observedGeneration: 1
+    reason: Unschedulable
+    status: "False"
+    type: PodScheduled
+  phase: Pending
+  qosClass: Burstable

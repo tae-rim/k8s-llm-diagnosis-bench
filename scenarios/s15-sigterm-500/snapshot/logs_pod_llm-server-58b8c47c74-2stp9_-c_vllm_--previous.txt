@@ -1,0 +1,2 @@
+$ kubectl logs pod/llm-server-58b8c47c74-2stp9 -c vllm --previous
+Error from server (BadRequest): previous terminated container "vllm" in pod "llm-server-58b8c47c74-2stp9" not found

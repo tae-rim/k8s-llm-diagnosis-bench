@@ -1,0 +1,20 @@
+{
+ "id": "s13",
+ "issues": [
+  "vllm-project/vllm#7466",
+  "vllm-project/vllm#18577"
+ ],
+ "layer": "L7",
+ "engine_subtype": "boundary",
+ "symptom": "S3",
+ "fidelity": "original",
+ "inject": [
+  "kubectl -n llm patch deploy/llm-server --type=json --patch-file inject.yaml"
+ ],
+ "report": "We cleaned up unused volumes in the llm-server Deployment and now the new pod never becomes Ready. Please find the root cause.",
+ "root_cause": "Without a memory-backed emptyDir at /dev/shm, the container gets the default 64MB /dev/shm, which is too small for vLLM's shared-memory buffers.",
+ "fix": "Mount an emptyDir with medium: Memory (and a sufficient sizeLimit) at /dev/shm.",
+ "key_facts": [
+  "/dev/shm is too small (default 64MB, no memory-backed emptyDir) for vLLM's shared-memory allocation."
+ ]
+}

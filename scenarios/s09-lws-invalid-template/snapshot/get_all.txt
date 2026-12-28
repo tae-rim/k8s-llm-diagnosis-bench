@@ -1,0 +1,16 @@
+$ kubectl get all
+NAME           READY   STATUS    RESTARTS   AGE
+pod/llm-mn-0   1/1     Running   0          2m7s
+
+NAME                 TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)    AGE
+service/llm-mn       ClusterIP   None           <none>        <none>     2m7s
+service/llm-server   ClusterIP   10.96.44.191   <none>        8000/TCP   2m33s
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/llm-server   0/0     0            0           2m33s
+
+NAME                                    DESIRED   CURRENT   READY   AGE
+replicaset.apps/llm-server-5bb6cfd54b   0         0         0       2m33s
+
+NAME                      READY   AGE
+statefulset.apps/llm-mn   1/1     2m7s

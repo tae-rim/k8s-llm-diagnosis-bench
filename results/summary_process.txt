@@ -1,0 +1,24 @@
+## Evidence coverage and outcome x process (11 fault scenarios, tools conditions)
+model      cond         cov  corr&compl  corr&incompl  wrong&incompl  wrong&compl
+haiku-5-5  tools       0.91          25             1              4            3
+haiku-5-5  tools+verify  0.92          26             2              2            3
+haiku-5-5  tools+tax   0.88          24             1              4            4
+sonnet-5-5 tools       0.88          24             0              5            4
+sonnet-5-5 tools+verify  0.98          26             1              0            6
+sonnet-5-5 tools+tax   0.95          29             0              2            2
+opus-5-5   tools       0.95          29             2              1            1
+opus-5-5   tools+verify  0.94          31             1              1            0
+opus-5-5   tools+tax   0.95          31             1              1            0
+
+## Per scenario (all models, tools / tools+tax): coverage, most often missed evidence
+s01  tools: cov 0.56 miss=image/pull policy(8) | tools+verify: cov 0.83 miss=image/pull policy(3) | tools+tax: cov 0.67 miss=image/pull policy(5)
+s03  tools: cov 1.00 miss=- | tools+verify: cov 1.00 miss=- | tools+tax: cov 1.00 miss=-
+s04  tools: cov 1.00 miss=- | tools+verify: cov 1.00 miss=- | tools+tax: cov 1.00 miss=-
+s05  tools: cov 1.00 miss=- | tools+verify: cov 1.00 miss=- | tools+tax: cov 1.00 miss=-
+s07  tools: cov 1.00 miss=- | tools+verify: cov 0.89 miss=OOMKilled(1) | tools+tax: cov 1.00 miss=-
+s08  tools: cov 1.00 miss=- | tools+verify: cov 0.89 miss=workers unschedulable(1) | tools+tax: cov 1.00 miss=-
+s09  tools: cov 1.00 miss=- | tools+verify: cov 1.00 miss=- | tools+tax: cov 0.67 miss=StatefulSet update rejected(3)
+s11  tools: cov 0.94 miss=router reports 0(1) | tools+verify: cov 0.94 miss=router reports 0(1) | tools+tax: cov 1.00 miss=-
+s12  tools: cov 1.00 miss=- | tools+verify: cov 1.00 miss=- | tools+tax: cov 1.00 miss=-
+s13  tools: cov 1.00 miss=- | tools+verify: cov 1.00 miss=- | tools+tax: cov 1.00 miss=-
+s15  tools: cov 0.56 miss=HTTP 500 after shutdown(4) | tools+verify: cov 0.89 miss=HTTP 500 after shutdown(1) | tools+tax: cov 0.89 miss=HTTP 500 after shutdown(1)

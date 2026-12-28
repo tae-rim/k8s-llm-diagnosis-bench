@@ -1,0 +1,84 @@
+$ kubectl describe node/repro-control-plane
+Name:               repro-control-plane
+Roles:              control-plane
+Labels:             beta.kubernetes.io/arch=arm64
+                    beta.kubernetes.io/os=linux
+                    kubernetes.io/arch=arm64
+                    kubernetes.io/hostname=repro-control-plane
+                    kubernetes.io/os=linux
+                    node-role.kubernetes.io/control-plane=
+                    node.kubernetes.io/exclude-from-external-load-balancers=
+Annotations:        node.alpha.kubernetes.io/ttl: 0
+                    volumes.kubernetes.io/controller-managed-attach-detach: true
+CreationTimestamp:  Sun, 06 Dec 2026 12:12:36 +0900
+Taints:             node-role.kubernetes.io/control-plane:NoSchedule
+Unschedulable:      false
+Lease:
+  HolderIdentity:  repro-control-plane
+  AcquireTime:     <unset>
+  RenewTime:       Sun, 06 Dec 2026 17:13:43 +0900
+Conditions:
+  Type             Status  LastHeartbeatTime                 LastTransitionTime                Reason                       Message
+  ----             ------  -----------------                 ------------------                ------                       -------
+  MemoryPressure   False   Sun, 06 Dec 2026 17:10:53 +0900   Sun, 06 Dec 2026 12:12:36 +0900   KubeletHasSufficientMemory   kubelet has sufficient memory available
+  DiskPressure     False   Sun, 06 Dec 2026 17:10:53 +0900   Sun, 06 Dec 2026 12:12:36 +0900   KubeletHasNoDiskPressure     kubelet has no disk pressure
+  PIDPressure      False   Sun, 06 Dec 2026 17:10:53 +0900   Sun, 06 Dec 2026 12:12:36 +0900   KubeletHasSufficientPID      kubelet has sufficient PID available
+  Ready            True    Sun, 06 Dec 2026 17:10:53 +0900   Sun, 06 Dec 2026 13:28:37 +0900   KubeletReady                 kubelet is posting ready status
+Addresses:
+  InternalIP:  172.18.0.3
+  Hostname:    repro-control-plane
+Capacity:
+  cpu:                10
+  ephemeral-storage:  485421555712
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  hugepages-32Mi:     0
+  hugepages-64Ki:     0
+  memory:             12234940Ki
+  pods:               110
+Allocatable:
+  cpu:                10
+  ephemeral-storage:  485421555712
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  hugepages-32Mi:     0
+  hugepages-64Ki:     0
+  memory:             12234940Ki
+  pods:               110
+System Info:
+  Machine ID:                 0185a76411854af89cc587178122dd41
+  System UUID:                0185a76411854af89cc587178122dd41
+  Boot ID:                    9c95619a-41fc-487a-ab2b-0f4f753273d2
+  Kernel Version:             6.12.76-linuxkit
+  OS Image:                   Debian GNU/Linux 13 (trixie)
+  Operating System:           linux
+  Architecture:               arm64
+  Container Runtime Version:  containerd://2.3.4
+  Kubelet Version:            v1.37.0
+PodCIDR:                      10.244.0.0/24
+PodCIDRs:                     10.244.0.0/24
+ProviderID:                   kind://docker/repro/repro-control-plane
+Non-terminated Pods:          (9 in total)
+  Namespace                   Name                                           CPU Requests  CPU Limits  Memory Requests  Memory Limits  Age
+  ---------                   ----                                           ------------  ----------  ---------------  -------------  ---
+  kube-system                 coredns-559f6c778d-6pwr9                       100m (1%)     0 (0%)      70Mi (0%)        170Mi (1%)     5h1m
+  kube-system                 coredns-559f6c778d-llnrl                       100m (1%)     0 (0%)      70Mi (0%)        170Mi (1%)     5h1m
+  kube-system                 etcd-repro-control-plane                       100m (1%)     0 (0%)      100Mi (0%)       0 (0%)         5h1m
+  kube-system                 kindnet-b52h7                                  100m (1%)     0 (0%)      50Mi (0%)        0 (0%)         5h1m
+  kube-system                 kube-apiserver-repro-control-plane             250m (2%)     0 (0%)      0 (0%)           0 (0%)         5h1m
+  kube-system                 kube-controller-manager-repro-control-plane    200m (2%)     0 (0%)      0 (0%)           0 (0%)         5h1m
+  kube-system                 kube-proxy-jplcf                               0 (0%)        0 (0%)      0 (0%)           0 (0%)         5h1m
+  kube-system                 kube-scheduler-repro-control-plane             100m (1%)     0 (0%)      0 (0%)           0 (0%)         5h1m
+  local-path-storage          local-path-provisioner-75f7fc7dc5-g8jr4        0 (0%)        0 (0%)      0 (0%)           0 (0%)         5h1m
+Allocated resources:
+  (Total limits may be over 100 percent, i.e., overcommitted.)
+  Resource           Requests    Limits
+  --------           --------    ------
+  cpu                950m (9%)   0 (0%)
+  memory             290Mi (2%)  340Mi (2%)
+  ephemeral-storage  0 (0%)      0 (0%)
+  hugepages-1Gi      0 (0%)      0 (0%)
+  hugepages-2Mi      0 (0%)      0 (0%)
+  hugepages-32Mi     0 (0%)      0 (0%)
+  hugepages-64Ki     0 (0%)      0 (0%)
+Events:              <none>

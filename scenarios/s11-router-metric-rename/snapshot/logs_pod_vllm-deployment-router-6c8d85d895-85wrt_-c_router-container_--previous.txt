@@ -1,0 +1,2 @@
+$ kubectl logs pod/vllm-deployment-router-6c8d85d895-85wrt -c router-container --previous
+Error from server (BadRequest): previous terminated container "router-container" in pod "vllm-deployment-router-6c8d85d895-85wrt" not found

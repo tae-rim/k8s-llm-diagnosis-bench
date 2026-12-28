@@ -1,0 +1,64 @@
+$ kubectl describe deployment.apps/llm-server
+Name:                   llm-server
+Namespace:              llm
+CreationTimestamp:      Sun, 06 Dec 2026 15:06:00 +0900
+Labels:                 app=llm-server
+Annotations:            deployment.kubernetes.io/revision: 1
+Selector:               app=llm-server
+Replicas:               0 desired | 0 updated | 0 total | 0 available | 0 unavailable
+StrategyType:           RollingUpdate
+MinReadySeconds:        0
+RollingUpdateStrategy:  25% max unavailable, 25% max surge
+Pod Template:
+  Labels:  app=llm-server
+  Containers:
+   vllm:
+    Image:      vllm/vllm-openai-cpu:v0.34.0-arm64
+    Port:       8000/TCP
+    Host Port:  0/TCP
+    Args:
+      Qwen/Qwen2.5-0.5B-Instruct
+      --max-model-len
+      2048
+      --port
+      8000
+      --enforce-eager
+    Limits:
+      memory:  6Gi
+    Requests:
+      cpu:      2
+      memory:   4Gi
+    Readiness:  http-get http://:8000/health delay=0s timeout=1s period=5s #success=1 #failure=3
+    Environment:
+      VLLM_CPU_KVCACHE_SPACE:  1
+    Mounts:
+      /dev/shm from shm (rw)
+      /root/.cache/huggingface from hf-cache (rw)
+      /root/.cache/vllm from vllm-cache (rw)
+  Volumes:
+   hf-cache:
+    Type:          HostPath (bare host directory volume)
+    Path:          /var/hf-cache
+    HostPathType:  DirectoryOrCreate
+   vllm-cache:
+    Type:          HostPath (bare host directory volume)
+    Path:          /var/vllm-cache
+    HostPathType:  DirectoryOrCreate
+   shm:
+    Type:          EmptyDir (a temporary directory that shares a pod's lifetime)
+    Medium:        Memory
+    SizeLimit:     1Gi
+  Node-Selectors:  <none>
+  Tolerations:     <none>
+Conditions:
+  Type           Status  Reason
+  ----           ------  ------
+  Available      True    MinimumReplicasAvailable
+  Progressing    True    NewReplicaSetAvailable
+OldReplicaSets:  <none>
+NewReplicaSet:   llm-server-5bb6cfd54b (0/0 replicas created)
+Events:
+  Type    Reason             Age   From                   Message
+  ----    ------             ----  ----                   -------
+  Normal  ScalingReplicaSet  118s  deployment-controller  Scaled up replica set llm-server-5bb6cfd54b from 0 to 1
+  Normal  ScalingReplicaSet  92s   deployment-controller  Scaled down replica set llm-server-5bb6cfd54b from 1 to 0

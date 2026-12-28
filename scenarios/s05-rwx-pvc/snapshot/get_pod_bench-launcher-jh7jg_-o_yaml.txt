@@ -1,0 +1,99 @@
+$ kubectl get pod/bench-launcher-jh7jg -o yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  creationTimestamp: "2026-12-06T06:04:31Z"
+  finalizers:
+  - batch.kubernetes.io/job-tracking
+  generateName: bench-launcher-
+  generation: 1
+  labels:
+    batch.kubernetes.io/controller-uid: 3e0a512e-8263-4627-88d9-dfdc93c7a3b6
+    batch.kubernetes.io/job-name: bench-launcher
+    controller-uid: 3e0a512e-8263-4627-88d9-dfdc93c7a3b6
+    job-name: bench-launcher
+  name: bench-launcher-jh7jg
+  namespace: llm
+  ownerReferences:
+  - apiVersion: batch/v1
+    blockOwnerDeletion: true
+    controller: true
+    kind: Job
+    name: bench-launcher
+    uid: 3e0a512e-8263-4627-88d9-dfdc93c7a3b6
+  resourceVersion: "11081"
+  uid: 495094c3-12ae-403c-80b9-1086c477c2ba
+spec:
+  containers:
+  - command:
+    - vllm
+    - bench
+    - serve
+    - --base-url
+    - http://llm-server:8000
+    - --model
+    - Qwen/Qwen2.5-0.5B-Instruct
+    - --num-prompts
+    - "20"
+    - --dataset-name
+    - random
+    - --result-dir
+    - /results
+    - --save-result
+    image: vllm/vllm-openai-cpu:v0.34.0-arm64
+    imagePullPolicy: IfNotPresent
+    name: bench
+    resources: {}
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: File
+    volumeMounts:
+    - mountPath: /results
+      name: store
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-5z7wv
+      readOnly: true
+  dnsPolicy: ClusterFirst
+  enableServiceLinks: true
+  preemptionPolicy: PreemptLowerPriority
+  priority: 0
+  restartPolicy: Never
+  schedulerName: default-scheduler
+  securityContext: {}
+  serviceAccount: default
+  serviceAccountName: default
+  terminationGracePeriodSeconds: 30
+  tolerations:
+  - effect: NoExecute
+    key: node.kubernetes.io/not-ready
+    operator: Exists
+    tolerationSeconds: 300
+  - effect: NoExecute
+    key: node.kubernetes.io/unreachable
+    operator: Exists
+    tolerationSeconds: 300
+  volumes:
+  - name: store
+    persistentVolumeClaim:
+      claimName: model-store
+  - name: kube-api-access-5z7wv
+    projected:
+      defaultMode: 420
+      sources:
+      - serviceAccountToken:
+          expirationSeconds: 3607
+          path: token
+      - configMap:
+          items:
+          - key: ca.crt
+            path: ca.crt
+          name: kube-root-ca.crt
+      - downwardAPI:
+          items:
+          - fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+            path: namespace
+status:
+  nominatedNodeName: repro-worker2
+  phase: Pending
+  qosClass: BestEffort

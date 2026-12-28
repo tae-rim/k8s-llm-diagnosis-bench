@@ -1,0 +1,70 @@
+$ kubectl describe deployment.apps/vllm-deployment-router
+Name:                   vllm-deployment-router
+Namespace:              llm
+CreationTimestamp:      Sun, 06 Dec 2026 17:06:45 +0900
+Labels:                 app.kubernetes.io/managed-by=Helm
+                        environment=router
+                        release=router
+Annotations:            deployment.kubernetes.io/revision: 1
+                        meta.helm.sh/release-name: vllm
+                        meta.helm.sh/release-namespace: llm
+Selector:               environment=router,release=router
+Replicas:               1 desired | 1 updated | 1 total | 1 available | 0 unavailable
+StrategyType:           RollingUpdate
+MinReadySeconds:        0
+RollingUpdateStrategy:  0 max unavailable, 100% max surge
+Pod Template:
+  Labels:           environment=router
+                    release=router
+  Service Account:  vllm-router-service-account
+  Containers:
+   router-container:
+    Image:       local/lmstack-router:0.1.9.dev11-relabel
+    Ports:       8000/TCP (router-cport), 9000/TCP (lmcache-port)
+    Host Ports:  0/TCP (router-cport), 0/TCP (lmcache-port)
+    Args:
+      --host
+      0.0.0.0
+      --port
+      8000
+      --service-discovery
+      static
+      --static-backends
+      http://llm-server.llm.svc.cluster.local:8000
+      --static-models
+      Qwen/Qwen2.5-0.5B-Instruct
+      --routing-logic
+      roundrobin
+      --engine-stats-interval
+      15
+      --request-stats-window
+      60
+      --log-stats
+      --log-stats-interval
+      30
+    Limits:
+      memory:  1500Mi
+    Requests:
+      cpu:      400m
+      memory:   1500Mi
+    Liveness:   http-get http://:8000/health delay=30s timeout=1s period=5s #success=1 #failure=3
+    Readiness:  http-get http://:8000/health delay=30s timeout=1s period=5s #success=1 #failure=3
+    Startup:    http-get http://:8000/health delay=10s timeout=1s period=5s #success=1 #failure=60
+    Environment:
+      PYTHONHASHSEED:     123
+      LMCACHE_LOG_LEVEL:  DEBUG
+    Mounts:               <none>
+  Volumes:                <none>
+  Node-Selectors:         <none>
+  Tolerations:            <none>
+Conditions:
+  Type           Status  Reason
+  ----           ------  ------
+  Available      True    MinimumReplicasAvailable
+  Progressing    True    NewReplicaSetAvailable
+OldReplicaSets:  <none>
+NewReplicaSet:   vllm-deployment-router-6c8d85d895 (1/1 replicas created)
+Events:
+  Type    Reason             Age    From                   Message
+  ----    ------             ----   ----                   -------
+  Normal  ScalingReplicaSet  3m19s  deployment-controller  Scaled up replica set vllm-deployment-router-6c8d85d895 from 0 to 1

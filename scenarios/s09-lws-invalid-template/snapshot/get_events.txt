@@ -1,0 +1,40 @@
+$ kubectl get events
+LAST SEEN   TYPE      REASON                     OBJECT                             MESSAGE
+100s        Normal    CreatingRevision           leaderworkerset/llm-mn             Creating revision with key 78ccfcdddf for updated LWS
+100s        Normal    CreatingRevision           leaderworkerset/llm-mn             Creating revision with key 78ccfcdddf for updated LWS
+18s         Normal    CreatingRevision           leaderworkerset/llm-mn             Creating revision with key 78ccfcdddf for updated LWS
+59s         Normal    CreatingRevision           leaderworkerset/llm-mn             Creating revision with key 78ccfcdddf for updated LWS
+79s         Normal    CreatingRevision           leaderworkerset/llm-mn             Creating revision with key 78ccfcdddf for updated LWS
+2m6s        Normal    CreatingRevision           leaderworkerset/llm-mn             Creating revision with key d88bd9684 for a newly created LeaderWorkerSet
+2m6s        Normal    GroupsProgressing          leaderworkerset/llm-mn             Created leader statefulset llm-mn
+2m6s        Normal    GroupsProgressing          leaderworkerset/llm-mn             Replicas are progressing, with 0 groups ready of total 1 groups
+90s         Normal    CreatingRevision           leaderworkerset/llm-mn             Creating revision with key 78ccfcdddf for updated LWS
+99s         Normal    CreatingRevision           leaderworkerset/llm-mn             Creating revision with key 78ccfcdddf for updated LWS
+2m6s        Normal    GroupReplacementAdmitted   leaderworkerset/llm-mn             Leader pod llm-mn-0 admitted for scheduling
+100s        Normal    AllGroupsReady             leaderworkerset/llm-mn             All replicas are ready, with 1 groups ready of total 1 groups
+100s        Normal    CreatingRevision           leaderworkerset/llm-mn             Creating revision with key 78ccfcdddf for updated LWS
+100s        Warning   FailedUpdate               leaderworkerset/llm-mn             Failed to update leader statefulset llm-mn: StatefulSet.apps "llm-mn" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {"Capabilities":null,"Privileged":true,"SELinuxOptions":null,"WindowsOptions":null,"RunAsUser":null,"RunAsGroup":null,"RunAsNonRoot":null,"ReadOnlyRootFilesystem":null,"AllowPrivilegeEscalation":false,"ProcMount":null,"SeccompProfile":null,"AppArmorProfile":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true
+100s        Normal    CreatingRevision           leaderworkerset/llm-mn             Creating revision with key 78ccfcdddf for updated LWS
+100s        Normal    CreatingRevision           leaderworkerset/llm-mn             Creating revision with key 78ccfcdddf for updated LWS
+100s        Normal    CreatingRevision           leaderworkerset/llm-mn             Creating revision with key 78ccfcdddf for updated LWS
+100s        Normal    CreatingRevision           leaderworkerset/llm-mn             Creating revision with key 78ccfcdddf for updated LWS
+95s         Normal    CreatingRevision           leaderworkerset/llm-mn             Creating revision with key 78ccfcdddf for updated LWS
+97s         Normal    CreatingRevision           leaderworkerset/llm-mn             Creating revision with key 78ccfcdddf for updated LWS
+2m6s        Normal    GroupReplacementAdmitted   leaderworkerset/llm-mn             Leader pod llm-mn-0 admitted for scheduling
+99s         Normal    CreatingRevision           leaderworkerset/llm-mn             Creating revision with key 78ccfcdddf for updated LWS
+2m33s       Normal    SuccessfulCreate           replicaset/llm-server-5bb6cfd54b   Created pod: llm-server-5bb6cfd54b-jm7lf
+2m33s       Normal    Pulled                     pod/llm-server-5bb6cfd54b-jm7lf    Container image "vllm/vllm-openai-cpu:v0.34.0-arm64" already present on machine and can be accessed by the pod
+2m33s       Normal    ScalingReplicaSet          deployment/llm-server              Scaled up replica set llm-server-5bb6cfd54b from 0 to 1
+2m33s       Normal    Started                    pod/llm-server-5bb6cfd54b-jm7lf    Container started
+2m33s       Normal    Scheduled                  pod/llm-server-5bb6cfd54b-jm7lf    Successfully assigned llm/llm-server-5bb6cfd54b-jm7lf to repro-worker
+2m33s       Normal    Created                    pod/llm-server-5bb6cfd54b-jm7lf    Container created
+2m12s       Warning   Unhealthy                  pod/llm-server-5bb6cfd54b-jm7lf    Readiness probe failed: Get "http://10.244.2.14:8000/health": dial tcp 10.244.2.14:8000: connect: connection refused
+2m7s        Normal    Scheduled                  pod/llm-mn-0                       Successfully assigned llm/llm-mn-0 to repro-worker2
+2m7s        Normal    Killing                    pod/llm-server-5bb6cfd54b-jm7lf    Stopping container vllm
+2m7s        Normal    SuccessfulDelete           replicaset/llm-server-5bb6cfd54b   Deleted pod: llm-server-5bb6cfd54b-jm7lf
+2m7s        Normal    SuccessfulCreate           statefulset/llm-mn                 Create Pod llm-mn-0 in StatefulSet llm-mn successful
+2m7s        Normal    ScalingReplicaSet          deployment/llm-server              Scaled down replica set llm-server-5bb6cfd54b from 1 to 0
+2m6s        Normal    Pulled                     pod/llm-mn-0                       Container image "vllm/vllm-openai-cpu:v0.34.0-arm64" already present on machine and can be accessed by the pod
+2m6s        Normal    Created                    pod/llm-mn-0                       Container created
+2m6s        Normal    Started                    pod/llm-mn-0                       Container started
+106s        Warning   Unhealthy                  pod/llm-mn-0                       Readiness probe failed: Get "http://10.244.1.12:8000/health": dial tcp 10.244.1.12:8000: connect: connection refused

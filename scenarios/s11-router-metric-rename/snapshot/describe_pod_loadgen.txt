@@ -1,0 +1,65 @@
+$ kubectl describe pod/loadgen
+Name:             loadgen
+Namespace:        llm
+Priority:         0
+Service Account:  default
+Node:             repro-worker2/172.18.0.4
+Start Time:       Sun, 06 Dec 2026 17:07:21 +0900
+Labels:           run=loadgen
+Annotations:      <none>
+Status:           Running
+IP:               10.244.1.20
+IPs:
+  IP:  10.244.1.20
+Containers:
+  loadgen:
+    Container ID:  containerd://eabbc2011a12f241054e566e0d0fd7d775abc84078b147dc7c43281fa733bf82
+    Image:         python:3.12-slim
+    Image ID:      docker.io/library/python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+    Port:          <none>
+    Host Port:     <none>
+    Command:
+      python
+      -u
+      /app/loadgen.py
+    State:          Running
+      Started:      Sun, 06 Dec 2026 17:07:21 +0900
+    Ready:          True
+    Restart Count:  0
+    Environment:
+      THREADS:        4
+      MAX_TOKENS:     16
+      DURATION:       240
+      PROMPT_REPEAT:  20
+    Mounts:
+      /app from app (rw)
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-vflvx (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:
+  app:
+    Type:      ConfigMap (a volume populated by a ConfigMap)
+    Name:      loadgen
+    Optional:  false
+  kube-api-access-vflvx:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   BestEffort
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type    Reason     Age    From               Message
+  ----    ------     ----   ----               -------
+  Normal  Scheduled  2m44s  default-scheduler  Successfully assigned llm/loadgen to repro-worker2
+  Normal  Pulled     2m44s  kubelet            spec.containers{loadgen}: Container image "python:3.12-slim" already present on machine and can be accessed by the pod
+  Normal  Created    2m44s  kubelet            spec.containers{loadgen}: Container created
+  Normal  Started    2m44s  kubelet            spec.containers{loadgen}: Container started

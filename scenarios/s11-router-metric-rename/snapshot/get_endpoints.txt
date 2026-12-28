@@ -1,0 +1,4 @@
+$ kubectl get endpoints
+NAME                        ADDRESSTYPE   PORTS       ENDPOINTS     AGE
+llm-server-6nmxd            IPv4          8000        10.244.2.30   3m58s
+vllm-router-service-m5jrj   IPv4          9000,8000   10.244.2.31   3m17s

@@ -1,0 +1,33 @@
+$ kubectl get events
+LAST SEEN   TYPE      REASON                     OBJECT                             MESSAGE
+90s         Normal    CreatingRevision           leaderworkerset/llm-mn             Creating revision with key 79455f9696 for a newly created LeaderWorkerSet
+90s         Normal    GroupsProgressing          leaderworkerset/llm-mn             Created worker statefulset for leader pod llm-mn-1
+90s         Normal    GroupReplacementAdmitted   leaderworkerset/llm-mn             Leader pod llm-mn-1 admitted for scheduling
+90s         Normal    GroupsProgressing          leaderworkerset/llm-mn             Created worker statefulset for leader pod llm-mn-0
+90s         Normal    GroupReplacementAdmitted   leaderworkerset/llm-mn             Leader pod llm-mn-0 admitted for scheduling
+90s         Normal    GroupsProgressing          leaderworkerset/llm-mn             Replicas are progressing, with 0 groups ready of total 2 groups
+90s         Normal    GroupsProgressing          leaderworkerset/llm-mn             Created leader statefulset llm-mn
+117s        Normal    Scheduled                  pod/llm-server-5bb6cfd54b-np4fl    Successfully assigned llm/llm-server-5bb6cfd54b-np4fl to repro-worker
+117s        Normal    SuccessfulCreate           replicaset/llm-server-5bb6cfd54b   Created pod: llm-server-5bb6cfd54b-np4fl
+117s        Normal    ScalingReplicaSet          deployment/llm-server              Scaled up replica set llm-server-5bb6cfd54b from 0 to 1
+116s        Normal    Pulled                     pod/llm-server-5bb6cfd54b-np4fl    Container image "vllm/vllm-openai-cpu:v0.34.0-arm64" already present on machine and can be accessed by the pod
+116s        Normal    Created                    pod/llm-server-5bb6cfd54b-np4fl    Container created
+116s        Normal    Started                    pod/llm-server-5bb6cfd54b-np4fl    Container started
+96s         Warning   Unhealthy                  pod/llm-server-5bb6cfd54b-np4fl    Readiness probe failed: Get "http://10.244.2.11:8000/health": dial tcp 10.244.2.11:8000: connect: connection refused
+91s         Normal    SuccessfulDelete           replicaset/llm-server-5bb6cfd54b   Deleted pod: llm-server-5bb6cfd54b-np4fl
+91s         Normal    SuccessfulCreate           statefulset/llm-mn                 Create Pod llm-mn-0 in StatefulSet llm-mn successful
+91s         Normal    SuccessfulCreate           statefulset/llm-mn                 Create Pod llm-mn-1 in StatefulSet llm-mn successful
+91s         Normal    Killing                    pod/llm-server-5bb6cfd54b-np4fl    Stopping container vllm
+91s         Normal    SuccessfulCreate           statefulset/llm-mn-1               Create Pod llm-mn-1-1 in StatefulSet llm-mn-1 successful
+91s         Normal    SuccessfulCreate           statefulset/llm-mn-0               Create Pod llm-mn-0-1 in StatefulSet llm-mn-0 successful
+91s         Normal    Scheduled                  pod/llm-mn-0                       Successfully assigned llm/llm-mn-0 to repro-worker2
+91s         Normal    Scheduled                  pod/llm-mn-1                       Successfully assigned llm/llm-mn-1 to repro-worker
+91s         Normal    ScalingReplicaSet          deployment/llm-server              Scaled down replica set llm-server-5bb6cfd54b from 1 to 0
+90s         Warning   FailedScheduling           pod/llm-mn-1-1                     0/3 nodes are available: 1 node(s) had untolerated taint(s), 2 Insufficient cpu. preemption: 0/3 nodes are available: 1 Preemption is not helpful for scheduling, 2 No preemption victims found for incoming pod.
+90s         Warning   FailedScheduling           pod/llm-mn-0-1                     0/3 nodes are available: 1 node(s) had untolerated taint(s), 2 Insufficient cpu. preemption: 0/3 nodes are available: 1 Preemption is not helpful for scheduling, 2 No preemption victims found for incoming pod.
+90s         Normal    Pulled                     pod/llm-mn-0                       Container image "vllm/vllm-openai-cpu:v0.34.0-arm64" already present on machine and can be accessed by the pod
+90s         Normal    Created                    pod/llm-mn-0                       Container created
+90s         Normal    Started                    pod/llm-mn-0                       Container started
+90s         Normal    Started                    pod/llm-mn-1                       Container started
+90s         Normal    Created                    pod/llm-mn-1                       Container created
+90s         Normal    Pulled                     pod/llm-mn-1                       Container image "vllm/vllm-openai-cpu:v0.34.0-arm64" already present on machine and can be accessed by the pod

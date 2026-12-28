@@ -1,0 +1,67 @@
+$ kubectl describe deployment.apps/llm-server
+Name:                   llm-server
+Namespace:              llm
+CreationTimestamp:      Sun, 06 Dec 2026 15:24:34 +0900
+Labels:                 app=llm-server
+Annotations:            deployment.kubernetes.io/revision: 2
+Selector:               app=llm-server
+Replicas:               1 desired | 1 updated | 1 total | 1 available | 0 unavailable
+StrategyType:           RollingUpdate
+MinReadySeconds:        0
+RollingUpdateStrategy:  25% max unavailable, 25% max surge
+Pod Template:
+  Labels:  app=llm-server
+  Containers:
+   vllm:
+    Image:      vllm/vllm-openai-cpu:v0.34.0-arm64
+    Port:       8000/TCP
+    Host Port:  0/TCP
+    Args:
+      Qwen/Qwen2.5-0.5B-Instruct
+      --max-model-len
+      2048
+      --port
+      8000
+      --enforce-eager
+      --shutdown-timeout
+      120
+    Limits:
+      memory:  6Gi
+    Requests:
+      cpu:      2
+      memory:   4Gi
+    Readiness:  http-get http://:8000/health delay=0s timeout=1s period=5s #success=1 #failure=3
+    Environment:
+      VLLM_CPU_KVCACHE_SPACE:  1
+    Mounts:
+      /dev/shm from shm (rw)
+      /root/.cache/huggingface from hf-cache (rw)
+      /root/.cache/vllm from vllm-cache (rw)
+  Volumes:
+   hf-cache:
+    Type:          HostPath (bare host directory volume)
+    Path:          /var/hf-cache
+    HostPathType:  DirectoryOrCreate
+   vllm-cache:
+    Type:          HostPath (bare host directory volume)
+    Path:          /var/vllm-cache
+    HostPathType:  DirectoryOrCreate
+   shm:
+    Type:          EmptyDir (a temporary directory that shares a pod's lifetime)
+    Medium:        Memory
+    SizeLimit:     1Gi
+  Node-Selectors:  <none>
+  Tolerations:     <none>
+Conditions:
+  Type           Status  Reason
+  ----           ------  ------
+  Progressing    True    NewReplicaSetAvailable
+  Available      True    MinimumReplicasAvailable
+OldReplicaSets:  llm-server-5bb6cfd54b (0/0 replicas created)
+NewReplicaSet:   llm-server-58b8c47c74 (1/1 replicas created)
+Events:
+  Type    Reason             Age   From                   Message
+  ----    ------             ----  ----                   -------
+  Normal  ScalingReplicaSet  2m1s  deployment-controller  Scaled up replica set llm-server-5bb6cfd54b from 0 to 1
+  Normal  ScalingReplicaSet  96s   deployment-controller  Scaled up replica set llm-server-58b8c47c74 from 0 to 1
+  Normal  ScalingReplicaSet  70s   deployment-controller  Scaled down replica set llm-server-5bb6cfd54b from 1 to 0

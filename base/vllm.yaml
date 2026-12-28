@@ -1,0 +1,46 @@
+# Healthy baseline: vLLM (CPU) serving a small model. Scenarios mutate this.
+apiVersion: v1
+kind: Namespace
+metadata: {name: llm}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: llm-server, namespace: llm, labels: {app: llm-server}}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: llm-server}}
+  template:
+    metadata: {labels: {app: llm-server}}
+    spec:
+      containers:
+        - name: vllm
+          image: vllm/vllm-openai-cpu:v0.34.0-arm64
+          imagePullPolicy: IfNotPresent
+          args: ["Qwen/Qwen2.5-0.5B-Instruct", "--max-model-len", "2048", "--port", "8000", "--enforce-eager"]
+          env:
+            - {name: VLLM_CPU_KVCACHE_SPACE, value: "1"}
+          ports: [{containerPort: 8000}]
+          resources:
+            requests: {cpu: "2", memory: 4Gi}
+            limits: {memory: 6Gi}
+          readinessProbe:
+            httpGet: {path: /health, port: 8000}
+            periodSeconds: 5
+          volumeMounts:
+            - {name: hf-cache, mountPath: /root/.cache/huggingface}
+            - {name: shm, mountPath: /dev/shm}
+            - {name: vllm-cache, mountPath: /root/.cache/vllm}
+      volumes:
+        - name: hf-cache
+          hostPath: {path: /var/hf-cache, type: DirectoryOrCreate}
+        - name: vllm-cache
+          hostPath: {path: /var/vllm-cache, type: DirectoryOrCreate}
+        - name: shm
+          emptyDir: {medium: Memory, sizeLimit: 1Gi}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: llm-server, namespace: llm}
+spec:
+  selector: {app: llm-server}
+  ports: [{port: 8000, targetPort: 8000}]

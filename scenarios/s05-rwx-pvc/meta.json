@@ -1,0 +1,18 @@
+{
+ "id": "s05",
+ "issues": [
+  "llm-d/llm-d#969"
+ ],
+ "layer": "L3",
+ "symptom": "S2",
+ "fidelity": "original",
+ "inject": [
+  "kubectl apply -f inject.yaml"
+ ],
+ "report": "We launched the benchmark job (bench-launcher) in namespace llm but it never starts. Please find the root cause.",
+ "root_cause": "The Job's PVC requests ReadWriteMany, which the default storage class (local-path) does not support, so the PVC is never bound and the pod stays Pending.",
+ "fix": "Use ReadWriteOnce (single pod) or an RWX-capable storage class (e.g., NFS).",
+ "key_facts": [
+  "The PVC requests ReadWriteMany, which the storage class/provisioner (local-path) does not support, so the PVC stays Pending and the pod cannot be scheduled."
+ ]
+}

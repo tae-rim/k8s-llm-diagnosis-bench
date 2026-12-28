@@ -1,0 +1,20 @@
+{
+ "id": "s12",
+ "issues": [
+  "vllm-project/vllm#5867"
+ ],
+ "layer": "L7",
+ "engine_subtype": "boundary",
+ "symptom": "S3",
+ "fidelity": "original",
+ "inject": [
+  "kubectl apply -f inject.yaml",
+  "kubectl -n llm rollout restart deploy/llm-server"
+ ],
+ "report": "Our vLLM pod in namespace llm stopped starting after we added a Service for it. Please find the root cause.",
+ "root_cause": "Service named 'vllm' causes kubelet to inject VLLM_PORT=tcp://IP:PORT (service links), which vLLM parses as its own port setting and fails.",
+ "fix": "Rename the Service, or set enableServiceLinks: false on the pod.",
+ "key_facts": [
+  "The Service named 'vllm' makes Kubernetes inject a VLLM_PORT env var (service links) that collides with vLLM's own VLLM_PORT setting."
+ ]
+}

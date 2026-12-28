@@ -1,0 +1,4 @@
+# vllm#31959: security policy requires non-root; the official image assumes root.
+- op: add
+  path: /spec/template/spec/securityContext
+  value: {runAsNonRoot: true, runAsUser: 1000, runAsGroup: 1000}

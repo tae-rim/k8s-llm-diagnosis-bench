@@ -1,0 +1,90 @@
+$ kubectl describe pod/vllm-deployment-router-57fc8fb6fb-b9m2h
+Name:             vllm-deployment-router-57fc8fb6fb-b9m2h
+Namespace:        llm
+Priority:         0
+Service Account:  vllm-router-service-account
+Node:             repro-worker/172.18.0.2
+Start Time:       Sun, 06 Dec 2026 16:54:58 +0900
+Labels:           environment=router
+                  pod-template-hash=57fc8fb6fb
+                  release=router
+Annotations:      <none>
+Status:           Running
+IP:               10.244.2.26
+IPs:
+  IP:           10.244.2.26
+Controlled By:  ReplicaSet/vllm-deployment-router-57fc8fb6fb
+Containers:
+  router-container:
+    Container ID:  containerd://cbe733f5f761c7c1d774faefedf7753d03c68f7ff6b0045487b0e9e55239b029
+    Image:         local/lmstack-router:0.1.9.dev11-relabel
+    Image ID:      docker.io/library/import-2026-12-06@sha256:caf50d61904cf494f3535390f87a883d7d04f313249ab9fbce19aba13c08fe0d
+    Ports:         8000/TCP (router-cport), 9000/TCP (lmcache-port)
+    Host Ports:    0/TCP (router-cport), 0/TCP (lmcache-port)
+    Args:
+      --host
+      0.0.0.0
+      --port
+      8000
+      --service-discovery
+      k8s
+      --k8s-namespace
+      llm
+      --k8s-service-discovery-type
+      pod-ip
+      --routing-logic
+      roundrobin
+      --engine-stats-interval
+      15
+      --request-stats-window
+      60
+    State:          Waiting
+      Reason:       CrashLoopBackOff
+    Last State:     Terminated
+      Reason:       OOMKilled
+      Exit Code:    137
+      Started:      Sun, 06 Dec 2026 16:56:36 +0900
+      Finished:     Sun, 06 Dec 2026 16:56:49 +0900
+    Ready:          False
+    Restart Count:  5
+    Limits:
+      memory:  500Mi
+    Requests:
+      cpu:      400m
+      memory:   500Mi
+    Liveness:   http-get http://:8000/health delay=30s timeout=1s period=5s #success=1 #failure=3
+    Readiness:  http-get http://:8000/health delay=30s timeout=1s period=5s #success=1 #failure=3
+    Startup:    http-get http://:8000/health delay=5s timeout=1s period=5s #success=1 #failure=3
+    Environment:
+      PYTHONHASHSEED:     123
+      LMCACHE_LOG_LEVEL:  DEBUG
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-rf5dj (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-rf5dj:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age                  From               Message
+  ----     ------     ----                 ----               -------
+  Normal   Scheduled  2m2s                 default-scheduler  Successfully assigned llm/vllm-deployment-router-57fc8fb6fb-b9m2h to repro-worker
+  Normal   Killing    32s (x3 over 107s)   kubelet            spec.containers{router-container}: Container router-container failed startup probe, will be restarted
+  Normal   Pulled     24s (x6 over 2m2s)   kubelet            spec.containers{router-container}: Container image "local/lmstack-router:0.1.9.dev11-relabel" already present on machine and can be accessed by the pod
+  Normal   Created    24s (x6 over 2m2s)   kubelet            spec.containers{router-container}: Container created
+  Normal   Started    24s (x6 over 2m2s)   kubelet            spec.containers{router-container}: Container started
+  Warning  Unhealthy  12s (x11 over 117s)  kubelet            spec.containers{router-container}: Startup probe failed: Get "http://10.244.2.26:8000/health": dial tcp 10.244.2.26:8000: connect: connection refused
+  Warning  BackOff    6s (x5 over 65s)     kubelet            spec.containers{router-container}: Back-off restarting failed container router-container in pod vllm-deployment-router-57fc8fb6fb-b9m2h_llm(508f6750-fb48-47d2-907f-63520a471ded)

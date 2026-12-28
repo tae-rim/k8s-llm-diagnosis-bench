@@ -1,0 +1,5 @@
+$ kubectl get pods -o wide
+NAME                                      READY   STATUS    RESTARTS   AGE     IP            NODE            NOMINATED NODE   READINESS GATES
+llm-server-5bb6cfd54b-mzmjc               1/1     Running   0          3m58s   10.244.2.30   repro-worker    <none>           <none>
+loadgen                                   1/1     Running   0          2m41s   10.244.1.20   repro-worker2   <none>           <none>
+vllm-deployment-router-6c8d85d895-85wrt   1/1     Running   0          3m17s   10.244.2.31   repro-worker    <none>           <none>

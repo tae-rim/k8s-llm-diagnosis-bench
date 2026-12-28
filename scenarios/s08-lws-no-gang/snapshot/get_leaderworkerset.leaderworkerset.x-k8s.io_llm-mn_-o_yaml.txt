@@ -1,0 +1,83 @@
+$ kubectl get leaderworkerset.leaderworkerset.x-k8s.io/llm-mn -o yaml
+apiVersion: leaderworkerset.x-k8s.io/v1
+kind: LeaderWorkerSet
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"leaderworkerset.x-k8s.io/v1","kind":"LeaderWorkerSet","metadata":{"annotations":{},"name":"llm-mn","namespace":"llm"},"spec":{"leaderWorkerTemplate":{"leaderTemplate":{"metadata":{"labels":{"role":"leader"}},"spec":{"containers":[{"args":["echo \"Starting Ray head node for tensor-parallel group (expecting $((LWS_GROUP_SIZE-1)) worker)\";\ni=0; while true; do echo \"Waiting for workers to join Ray cluster: 0/$((LWS_GROUP_SIZE-1)) joined (${i}s)\"; sleep 30; i=$((i+30)); done\n"],"command":["sh","-c"],"image":"vllm/vllm-openai-cpu:v0.34.0-arm64","imagePullPolicy":"IfNotPresent","name":"vllm-leader","resources":{"requests":{"cpu":"6","memory":"1Gi"}}}]}},"size":2,"workerTemplate":{"spec":{"containers":[{"command":["sh","-c","echo joining ray head at $LWS_LEADER_ADDRESS; sleep infinity"],"image":"vllm/vllm-openai-cpu:v0.34.0-arm64","imagePullPolicy":"IfNotPresent","name":"vllm-worker","resources":{"requests":{"cpu":"6","memory":"1Gi"}}}]}}},"replicas":2}}
+  creationTimestamp: "2026-12-06T06:06:26Z"
+  generation: 1
+  name: llm-mn
+  namespace: llm
+  resourceVersion: "11477"
+  uid: 68113a66-2e9d-4b74-8b61-3a28b2ae93d6
+spec:
+  groupIdentity: Ordinal
+  groupReplacementPolicy: PostTermination
+  leaderWorkerTemplate:
+    leaderTemplate:
+      metadata:
+        labels:
+          role: leader
+      spec:
+        containers:
+        - args:
+          - |
+            echo "Starting Ray head node for tensor-parallel group (expecting $((LWS_GROUP_SIZE-1)) worker)";
+            i=0; while true; do echo "Waiting for workers to join Ray cluster: 0/$((LWS_GROUP_SIZE-1)) joined (${i}s)"; sleep 30; i=$((i+30)); done
+          command:
+          - sh
+          - -c
+          image: vllm/vllm-openai-cpu:v0.34.0-arm64
+          imagePullPolicy: IfNotPresent
+          name: vllm-leader
+          resources:
+            requests:
+              cpu: "6"
+              memory: 1Gi
+    restartPolicy: RecreateGroupOnPodRestart
+    size: 2
+    workerTemplate:
+      metadata: {}
+      spec:
+        containers:
+        - command:
+          - sh
+          - -c
+          - echo joining ray head at $LWS_LEADER_ADDRESS; sleep infinity
+          image: vllm/vllm-openai-cpu:v0.34.0-arm64
+          imagePullPolicy: IfNotPresent
+          name: vllm-worker
+          resources:
+            requests:
+              cpu: "6"
+              memory: 1Gi
+  networkConfig:
+    subdomainPolicy: Shared
+  podTerminationPolicy: Sequential
+  replicas: 2
+  rolloutStrategy:
+    rollingUpdateConfiguration:
+      maxSurge: 0
+      maxUnavailable: 1
+      partition: 0
+    type: RollingUpdate
+  startupPolicy: LeaderCreated
+status:
+  conditions:
+  - lastTransitionTime: "2026-12-06T06:06:26Z"
+    message: Replicas are progressing
+    observedGeneration: 1
+    reason: GroupsProgressing
+    status: "True"
+    type: Progressing
+  - lastTransitionTime: "2026-12-06T06:06:26Z"
+    message: No replica has exhausted its restart budget
+    observedGeneration: 1
+    reason: AsExpected
+    status: "False"
+    type: Degraded
+  hpaPodSelector: leaderworkerset.sigs.k8s.io/name=llm-mn,leaderworkerset.sigs.k8s.io/worker-index=0
+  observedGeneration: 1
+  replicas: 2
+  updatedReplicas: 2

@@ -1,0 +1,8 @@
+# vllm#5867: a Service named "vllm" makes kubelet inject VLLM_PORT=tcp://<ip>:8000
+# (Docker-link style env vars), which collides with vLLM's own VLLM_PORT setting.
+apiVersion: v1
+kind: Service
+metadata: {name: vllm, namespace: llm}
+spec:
+  selector: {app: llm-server}
+  ports: [{port: 8000, targetPort: 8000}]

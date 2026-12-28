@@ -1,0 +1,4 @@
+$ kubectl logs pod/llm-server-c5d5b869f-mj2bh -c vllm
+W1206 06:00:52.704000 1 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1206 06:00:52.704000 1 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1206 06:00:52.704000 1 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead

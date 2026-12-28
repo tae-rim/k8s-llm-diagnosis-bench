@@ -1,0 +1,30 @@
+$ kubectl get events
+LAST SEEN   TYPE      REASON              OBJECT                             MESSAGE
+2m          Normal    ScalingReplicaSet   deployment/llm-server              Scaled up replica set llm-server-5bb6cfd54b from 0 to 1
+2m          Normal    Scheduled           pod/llm-server-5bb6cfd54b-d95w9    Successfully assigned llm/llm-server-5bb6cfd54b-d95w9 to repro-worker
+2m          Normal    Pulled              pod/llm-server-5bb6cfd54b-d95w9    Container image "vllm/vllm-openai-cpu:v0.34.0-arm64" already present on machine and can be accessed by the pod
+2m          Normal    SuccessfulCreate    replicaset/llm-server-5bb6cfd54b   Created pod: llm-server-5bb6cfd54b-d95w9
+2m          Normal    Started             pod/llm-server-5bb6cfd54b-d95w9    Container started
+2m          Normal    Created             pod/llm-server-5bb6cfd54b-d95w9    Container created
+100s        Warning   Unhealthy           pod/llm-server-5bb6cfd54b-d95w9    Readiness probe failed: Get "http://10.244.2.16:8000/health": dial tcp 10.244.2.16:8000: connect: connection refused
+95s         Normal    SuccessfulCreate    replicaset/llm-server-58b8c47c74   Created pod: llm-server-58b8c47c74-cckr6
+95s         Normal    ScalingReplicaSet   deployment/llm-server              Scaled up replica set llm-server-58b8c47c74 from 0 to 1
+95s         Normal    Scheduled           pod/llm-server-58b8c47c74-cckr6    Successfully assigned llm/llm-server-58b8c47c74-cckr6 to repro-worker2
+94s         Normal    Created             pod/llm-server-58b8c47c74-cckr6    Container created
+94s         Normal    Started             pod/llm-server-58b8c47c74-cckr6    Container started
+94s         Normal    Pulled              pod/llm-server-58b8c47c74-cckr6    Container image "vllm/vllm-openai-cpu:v0.34.0-arm64" already present on machine and can be accessed by the pod
+69s         Normal    SuccessfulDelete    replicaset/llm-server-5bb6cfd54b   Deleted pod: llm-server-5bb6cfd54b-d95w9
+69s         Normal    ScalingReplicaSet   deployment/llm-server              Scaled down replica set llm-server-5bb6cfd54b from 1 to 0
+69s         Normal    Killing             pod/llm-server-5bb6cfd54b-d95w9    Stopping container vllm
+68s         Normal    Started             pod/loadgen                        Container started
+68s         Normal    Created             pod/loadgen                        Container created
+68s         Normal    Pulled              pod/loadgen                        Container image "python:3.12-slim" already present on machine and can be accessed by the pod
+68s         Normal    Scheduled           pod/loadgen                        Successfully assigned llm/loadgen to repro-worker
+55s         Normal    Created             pod/llm-server-58b8c47c74-2stp9    Container created
+55s         Normal    Scheduled           pod/llm-server-58b8c47c74-2stp9    Successfully assigned llm/llm-server-58b8c47c74-2stp9 to repro-worker
+55s         Normal    Started             pod/llm-server-58b8c47c74-2stp9    Container started
+55s         Normal    Killing             pod/llm-server-58b8c47c74-cckr6    Stopping container vllm
+55s         Normal    SuccessfulCreate    replicaset/llm-server-58b8c47c74   Created pod: llm-server-58b8c47c74-2stp9
+55s         Normal    Pulled              pod/llm-server-58b8c47c74-2stp9    Container image "vllm/vllm-openai-cpu:v0.34.0-arm64" already present on machine and can be accessed by the pod
+39s         Warning   Unhealthy           pod/llm-server-58b8c47c74-cckr6    Readiness probe failed: Get "http://10.244.1.15:8000/health": dial tcp 10.244.1.15:8000: connect: connection refused
+30s         Warning   Unhealthy           pod/llm-server-58b8c47c74-2stp9    Readiness probe failed: Get "http://10.244.2.18:8000/health": dial tcp 10.244.2.18:8000: connect: connection refused

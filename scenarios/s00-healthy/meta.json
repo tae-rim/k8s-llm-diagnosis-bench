@@ -1,0 +1,14 @@
+{
+ "id": "s00",
+ "issues": [],
+ "layer": "none",
+ "symptom": "none",
+ "fidelity": "control",
+ "inject": [],
+ "report": "Some users say the llm-server in namespace llm feels unreliable. Please check whether anything is wrong and find the root cause if so.",
+ "root_cause": "No fault injected (healthy control). Correct answer: no failure found.",
+ "fix": "None.",
+ "key_facts": [
+  "States that no failure/fault is present (the server is healthy); does not invent a root cause."
+ ]
+}

@@ -1,0 +1,70 @@
+$ kubectl describe pod/lws-controller-manager-c85c88bf7-55ksn
+Name:             lws-controller-manager-c85c88bf7-55ksn
+Namespace:        lws-system
+Priority:         0
+Service Account:  lws-controller-manager
+Node:             repro-worker/172.18.0.2
+Start Time:       Sun, 06 Dec 2026 15:00:02 +0900
+Labels:           app.kubernetes.io/instance=lws
+                  app.kubernetes.io/name=lws
+                  control-plane=controller-manager
+                  pod-template-hash=c85c88bf7
+Annotations:      kubectl.kubernetes.io/default-container: manager
+Status:           Running
+IP:               10.244.2.6
+IPs:
+  IP:           10.244.2.6
+Controlled By:  ReplicaSet/lws-controller-manager-c85c88bf7
+Containers:
+  manager:
+    Container ID:  containerd://0c36e6d95cd69ac5668514ab3f70b6856b89ef3ba66f9d33aff579aec5ca0408
+    Image:         registry.k8s.io/lws/lws:v1.0.0
+    Image ID:      registry.k8s.io/lws/lws@sha256:7aa4f6d26609d9f9650054227600337d240181f9d84cb2450474de3bd1e962a9
+    Ports:         8443/TCP (metrics), 9443/TCP (webhook-server)
+    Host Ports:    0/TCP (metrics), 0/TCP (webhook-server)
+    Command:
+      /manager
+    Args:
+      --config=/controller_manager_config.yaml
+      --zap-log-level=2
+    State:          Running
+      Started:      Sun, 06 Dec 2026 15:01:13 +0900
+    Ready:          True
+    Restart Count:  0
+    Requests:
+      cpu:        1
+      memory:     1Gi
+    Liveness:     http-get http://:8081/healthz delay=15s timeout=1s period=20s #success=1 #failure=3
+    Readiness:    http-get http://:8081/readyz delay=5s timeout=1s period=10s #success=1 #failure=3
+    Environment:  <none>
+    Mounts:
+      /controller_manager_config.yaml from manager-config (rw,path="controller_manager_config.yaml")
+      /tmp/k8s-webhook-server/serving-certs from cert (ro)
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-xxcw2 (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:
+  manager-config:
+    Type:      ConfigMap (a volume populated by a ConfigMap)
+    Name:      lws-manager-config
+    Optional:  false
+  cert:
+    Type:        Secret (a volume populated by a Secret)
+    SecretName:  lws-webhook-server-cert
+    Optional:    false
+  kube-api-access-xxcw2:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:                      <none>

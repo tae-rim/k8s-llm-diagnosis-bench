@@ -1,0 +1,133 @@
+$ kubectl get replicaset.apps/vllm-deployment-router-57fc8fb6fb -o yaml
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  annotations:
+    deployment.kubernetes.io/desired-replicas: "1"
+    deployment.kubernetes.io/max-replicas: "2"
+    deployment.kubernetes.io/revision: "1"
+    meta.helm.sh/release-name: vllm
+    meta.helm.sh/release-namespace: llm
+  creationTimestamp: "2026-12-06T07:54:58Z"
+  generation: 1
+  labels:
+    environment: router
+    pod-template-hash: 57fc8fb6fb
+    release: router
+  name: vllm-deployment-router-57fc8fb6fb
+  namespace: llm
+  ownerReferences:
+  - apiVersion: apps/v1
+    blockOwnerDeletion: true
+    controller: true
+    kind: Deployment
+    name: vllm-deployment-router
+    uid: 82ce09ef-9d23-4234-932f-e8144dbec550
+  resourceVersion: "26738"
+  uid: 876a5687-4019-413a-a804-a94e0e9c937b
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      environment: router
+      pod-template-hash: 57fc8fb6fb
+      release: router
+  template:
+    metadata:
+      labels:
+        environment: router
+        pod-template-hash: 57fc8fb6fb
+        release: router
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: kubernetes.io/hostname
+                operator: In
+                values:
+                - repro-worker
+      containers:
+      - args:
+        - --host
+        - 0.0.0.0
+        - --port
+        - "8000"
+        - --service-discovery
+        - k8s
+        - --k8s-namespace
+        - llm
+        - --k8s-service-discovery-type
+        - pod-ip
+        - --routing-logic
+        - roundrobin
+        - --engine-stats-interval
+        - "15"
+        - --request-stats-window
+        - "60"
+        env:
+        - name: PYTHONHASHSEED
+          value: "123"
+        - name: LMCACHE_LOG_LEVEL
+          value: DEBUG
+        image: local/lmstack-router:0.1.9.dev11-relabel
+        imagePullPolicy: IfNotPresent
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /health
+            port: 8000
+            scheme: HTTP
+          initialDelaySeconds: 30
+          periodSeconds: 5
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: router-container
+        ports:
+        - containerPort: 8000
+          name: router-cport
+          protocol: TCP
+        - containerPort: 9000
+          name: lmcache-port
+          protocol: TCP
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /health
+            port: 8000
+            scheme: HTTP
+          initialDelaySeconds: 30
+          periodSeconds: 5
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          limits:
+            memory: 500Mi
+          requests:
+            cpu: 400m
+            memory: 500Mi
+        startupProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /health
+            port: 8000
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          successThreshold: 1
+          timeoutSeconds: 1
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+      dnsPolicy: ClusterFirst
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      serviceAccount: vllm-router-service-account
+      serviceAccountName: vllm-router-service-account
+      terminationGracePeriodSeconds: 30
+status:
+  fullyLabeledReplicas: 1
+  observedGeneration: 1
+  replicas: 1
+  terminatingReplicas: 0

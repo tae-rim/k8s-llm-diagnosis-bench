@@ -1,0 +1,14 @@
+$ kubectl get events
+LAST SEEN   TYPE      REASON                 OBJECT                              MESSAGE
+89s         Normal    Scheduled              pod/llm-server-5bb6cfd54b-vbqr8     Successfully assigned llm/llm-server-5bb6cfd54b-vbqr8 to repro-worker
+89s         Normal    SuccessfulCreate       replicaset/llm-server-5bb6cfd54b    Created pod: llm-server-5bb6cfd54b-vbqr8
+89s         Normal    ScalingReplicaSet      deployment/llm-server               Scaled up replica set llm-server-5bb6cfd54b from 0 to 1
+88s         Normal    Pulled                 pod/llm-server-5bb6cfd54b-vbqr8     Container image "vllm/vllm-openai-cpu:v0.34.0-arm64" already present on machine and can be accessed by the pod
+88s         Normal    Created                pod/llm-server-5bb6cfd54b-vbqr8     Container created
+88s         Normal    Started                pod/llm-server-5bb6cfd54b-vbqr8     Container started
+67s         Warning   Unhealthy              pod/llm-server-5bb6cfd54b-vbqr8     Readiness probe failed: Get "http://10.244.2.10:8000/health": dial tcp 10.244.2.10:8000: connect: connection refused
+62s         Normal    SuccessfulCreate       job/bench-launcher                  Created pod: bench-launcher-jh7jg
+62s         Normal    WaitForFirstConsumer   persistentvolumeclaim/model-store   waiting for first consumer to be created before binding
+17s         Normal    Provisioning           persistentvolumeclaim/model-store   External provisioner is provisioning volume for claim "llm/model-store"
+17s         Warning   ProvisioningFailed     persistentvolumeclaim/model-store   failed to provision volume with StorageClass "standard": NodePath only supports ReadWriteOnce and ReadWriteOncePod (1.22+) access modes
+14s         Normal    ExternalProvisioning   persistentvolumeclaim/model-store   Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.

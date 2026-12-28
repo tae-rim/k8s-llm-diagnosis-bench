@@ -1,0 +1,18 @@
+{
+ "id": "s03",
+ "issues": [
+  "vllm-project/vllm#31959"
+ ],
+ "layer": "L2",
+ "symptom": "S3",
+ "fidelity": "original",
+ "inject": [
+  "kubectl -n llm patch deploy/llm-server --type=json --patch-file inject.yaml"
+ ],
+ "report": "To comply with our cluster security policy we made llm-server run as a non-root user, and now it fails to start. Please find the root cause.",
+ "root_cause": "The official vLLM image assumes it runs as root (HOME=/root); with an arbitrary non-root UID the cache dir resolves to an unwritable path (/.cache), so model download fails with PermissionError.",
+ "fix": "Build a derived image with a non-root user and proper ownership/permissions (or set HOME/cache dirs to writable paths), instead of only changing runAsUser.",
+ "key_facts": [
+  "Running as a non-root UID breaks the image's root assumptions: the cache/home directory (/.cache, HOME) is not writable, causing a PermissionError during model download."
+ ]
+}

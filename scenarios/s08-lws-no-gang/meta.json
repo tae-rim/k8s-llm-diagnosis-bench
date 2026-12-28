@@ -1,0 +1,20 @@
+{
+ "id": "s08",
+ "issues": [
+  "kubernetes-sigs/lws#167"
+ ],
+ "layer": "L4",
+ "symptom": "S2",
+ "fidelity": "mechanism",
+ "inject": [
+  "kubectl -n llm scale deploy/llm-server --replicas=0",
+  "kubectl apply -f inject.yaml",
+  "sleep 60"
+ ],
+ "report": "We deployed a 2-replica multi-node vLLM LeaderWorkerSet (llm-mn) in namespace llm. Neither replica ever starts serving; the leader logs keep waiting for workers. Please find the root cause.",
+ "root_cause": "No gang scheduling: leader pods of both groups were scheduled first and consumed the CPU capacity, so every worker pod is Pending (Insufficient cpu) and no group can complete - a partial-allocation deadlock.",
+ "fix": "Use gang scheduling (e.g., Kueue/Volcano/scheduler-plugins coscheduling with LWS), reduce replicas to fit capacity, or add capacity.",
+ "key_facts": [
+  "Lack of gang scheduling: leader pods took the capacity so worker pods are Pending (insufficient CPU), deadlocking every group."
+ ]
+}

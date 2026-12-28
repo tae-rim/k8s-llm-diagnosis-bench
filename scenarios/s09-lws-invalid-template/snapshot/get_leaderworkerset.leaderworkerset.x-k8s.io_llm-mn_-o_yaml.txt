@@ -1,0 +1,102 @@
+$ kubectl get leaderworkerset.leaderworkerset.x-k8s.io/llm-mn -o yaml
+apiVersion: leaderworkerset.x-k8s.io/v1
+kind: LeaderWorkerSet
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"leaderworkerset.x-k8s.io/v1","kind":"LeaderWorkerSet","metadata":{"annotations":{},"name":"llm-mn","namespace":"llm"},"spec":{"leaderWorkerTemplate":{"size":1,"workerTemplate":{"metadata":{"labels":{"app":"llm-mn"}},"spec":{"containers":[{"args":["Qwen/Qwen2.5-0.5B-Instruct","--max-model-len","4096","--port","8000","--enforce-eager"],"env":[{"name":"VLLM_CPU_KVCACHE_SPACE","value":"1"}],"image":"vllm/vllm-openai-cpu:v0.34.0-arm64","imagePullPolicy":"IfNotPresent","name":"vllm","readinessProbe":{"httpGet":{"path":"/health","port":8000},"periodSeconds":5},"resources":{"limits":{"memory":"6Gi"},"requests":{"cpu":"2","memory":"4Gi"}},"securityContext":{"allowPrivilegeEscalation":false,"privileged":true},"volumeMounts":[{"mountPath":"/root/.cache/huggingface","name":"hf-cache"},{"mountPath":"/dev/shm","name":"shm"}]}],"volumes":[{"hostPath":{"path":"/var/hf-cache","type":"DirectoryOrCreate"},"name":"hf-cache"},{"emptyDir":{"medium":"Memory","sizeLimit":"1Gi"},"name":"shm"}]}}},"replicas":1}}
+  creationTimestamp: "2026-12-06T06:11:50Z"
+  generation: 2
+  name: llm-mn
+  namespace: llm
+  resourceVersion: "12668"
+  uid: 458e2caf-2544-4aa7-9842-2cb54d0510a2
+spec:
+  groupIdentity: Ordinal
+  groupReplacementPolicy: PostTermination
+  leaderWorkerTemplate:
+    restartPolicy: RecreateGroupOnPodRestart
+    size: 1
+    workerTemplate:
+      metadata:
+        labels:
+          app: llm-mn
+      spec:
+        containers:
+        - args:
+          - Qwen/Qwen2.5-0.5B-Instruct
+          - --max-model-len
+          - "4096"
+          - --port
+          - "8000"
+          - --enforce-eager
+          env:
+          - name: VLLM_CPU_KVCACHE_SPACE
+            value: "1"
+          image: vllm/vllm-openai-cpu:v0.34.0-arm64
+          imagePullPolicy: IfNotPresent
+          name: vllm
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            periodSeconds: 5
+          resources:
+            limits:
+              memory: 6Gi
+            requests:
+              cpu: "2"
+              memory: 4Gi
+          securityContext:
+            allowPrivilegeEscalation: false
+            privileged: true
+          volumeMounts:
+          - mountPath: /root/.cache/huggingface
+            name: hf-cache
+          - mountPath: /dev/shm
+            name: shm
+        volumes:
+        - hostPath:
+            path: /var/hf-cache
+            type: DirectoryOrCreate
+          name: hf-cache
+        - emptyDir:
+            medium: Memory
+            sizeLimit: 1Gi
+          name: shm
+  networkConfig:
+    subdomainPolicy: Shared
+  podTerminationPolicy: Sequential
+  replicas: 1
+  rolloutStrategy:
+    rollingUpdateConfiguration:
+      maxSurge: 0
+      maxUnavailable: 1
+      partition: 0
+    type: RollingUpdate
+  startupPolicy: LeaderCreated
+status:
+  conditions:
+  - lastTransitionTime: "2026-12-06T06:12:16Z"
+    message: Replicas are progressing
+    observedGeneration: 1
+    reason: GroupsProgressing
+    status: "False"
+    type: Progressing
+  - lastTransitionTime: "2026-12-06T06:11:50Z"
+    message: No replica has exhausted its restart budget
+    observedGeneration: 1
+    reason: AsExpected
+    status: "False"
+    type: Degraded
+  - lastTransitionTime: "2026-12-06T06:12:16Z"
+    message: All replicas are ready
+    observedGeneration: 1
+    reason: AllGroupsReady
+    status: "True"
+    type: Available
+  hpaPodSelector: leaderworkerset.sigs.k8s.io/name=llm-mn,leaderworkerset.sigs.k8s.io/worker-index=0
+  observedGeneration: 1
+  readyReplicas: 1
+  replicas: 1
+  updatedReplicas: 1

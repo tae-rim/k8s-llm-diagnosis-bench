@@ -1,0 +1,33 @@
+$ kubectl get service/llm-mn -o yaml
+apiVersion: v1
+kind: Service
+metadata:
+  creationTimestamp: "2026-12-06T06:11:50Z"
+  labels:
+    leaderworkerset.sigs.k8s.io/name: llm-mn
+  name: llm-mn
+  namespace: llm
+  ownerReferences:
+  - apiVersion: leaderworkerset.x-k8s.io/v1
+    blockOwnerDeletion: true
+    controller: true
+    kind: LeaderWorkerSet
+    name: llm-mn
+    uid: 458e2caf-2544-4aa7-9842-2cb54d0510a2
+  resourceVersion: "12569"
+  uid: 378b57f6-755e-4c7f-95df-b17e722a147c
+spec:
+  clusterIP: None
+  clusterIPs:
+  - None
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+  - IPv4
+  ipFamilyPolicy: SingleStack
+  publishNotReadyAddresses: true
+  selector:
+    leaderworkerset.sigs.k8s.io/name: llm-mn
+  sessionAffinity: None
+  type: ClusterIP
+status:
+  loadBalancer: {}

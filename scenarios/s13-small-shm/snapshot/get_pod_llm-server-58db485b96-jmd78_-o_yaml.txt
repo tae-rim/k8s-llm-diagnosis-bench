@@ -1,0 +1,203 @@
+$ kubectl get pod/llm-server-58db485b96-jmd78 -o yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  creationTimestamp: "2026-12-06T06:01:29Z"
+  generateName: llm-server-58db485b96-
+  generation: 1
+  labels:
+    app: llm-server
+    pod-template-hash: 58db485b96
+  name: llm-server-58db485b96-jmd78
+  namespace: llm
+  ownerReferences:
+  - apiVersion: apps/v1
+    blockOwnerDeletion: true
+    controller: true
+    kind: ReplicaSet
+    name: llm-server-58db485b96
+    uid: 8144ebe5-16f5-449e-9e53-1cb3382d7cb1
+  resourceVersion: "10551"
+  uid: 339a1551-5f68-4661-8848-47f1c20ecfe0
+spec:
+  containers:
+  - args:
+    - Qwen/Qwen2.5-0.5B-Instruct
+    - --max-model-len
+    - "2048"
+    - --port
+    - "8000"
+    - --enforce-eager
+    env:
+    - name: VLLM_CPU_KVCACHE_SPACE
+      value: "1"
+    image: vllm/vllm-openai-cpu:v0.34.0-arm64
+    imagePullPolicy: IfNotPresent
+    name: vllm
+    ports:
+    - containerPort: 8000
+      protocol: TCP
+    readinessProbe:
+      failureThreshold: 3
+      httpGet:
+        path: /health
+        port: 8000
+        scheme: HTTP
+      periodSeconds: 5
+      successThreshold: 1
+      timeoutSeconds: 1
+    resources:
+      limits:
+        memory: 6Gi
+      requests:
+        cpu: "2"
+        memory: 4Gi
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: File
+    volumeMounts:
+    - mountPath: /root/.cache/huggingface
+      name: hf-cache
+    - mountPath: /root/.cache/vllm
+      name: vllm-cache
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-bdhzv
+      readOnly: true
+  dnsPolicy: ClusterFirst
+  enableServiceLinks: true
+  nodeName: repro-worker2
+  preemptionPolicy: PreemptLowerPriority
+  priority: 0
+  restartPolicy: Always
+  schedulerName: default-scheduler
+  securityContext: {}
+  serviceAccount: default
+  serviceAccountName: default
+  terminationGracePeriodSeconds: 30
+  tolerations:
+  - effect: NoExecute
+    key: node.kubernetes.io/not-ready
+    operator: Exists
+    tolerationSeconds: 300
+  - effect: NoExecute
+    key: node.kubernetes.io/unreachable
+    operator: Exists
+    tolerationSeconds: 300
+  volumes:
+  - hostPath:
+      path: /var/hf-cache
+      type: DirectoryOrCreate
+    name: hf-cache
+  - hostPath:
+      path: /var/vllm-cache
+      type: DirectoryOrCreate
+    name: vllm-cache
+  - name: kube-api-access-bdhzv
+    projected:
+      defaultMode: 420
+      sources:
+      - serviceAccountToken:
+          expirationSeconds: 3607
+          path: token
+      - configMap:
+          items:
+          - key: ca.crt
+            path: ca.crt
+          name: kube-root-ca.crt
+      - downwardAPI:
+          items:
+          - fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+            path: namespace
+status:
+  allocatedResources:
+    cpu: "2"
+    memory: 4Gi
+  conditions:
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-06T06:01:30Z"
+    observedGeneration: 1
+    status: "True"
+    type: PodReadyToStartContainers
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-06T06:01:29Z"
+    observedGeneration: 1
+    status: "True"
+    type: Initialized
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-06T06:01:29Z"
+    message: 'containers with unready status: [vllm]'
+    observedGeneration: 1
+    reason: ContainersNotReady
+    status: "False"
+    type: Ready
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-06T06:01:29Z"
+    message: 'containers with unready status: [vllm]'
+    observedGeneration: 1
+    reason: ContainersNotReady
+    status: "False"
+    type: ContainersReady
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-06T06:01:29Z"
+    observedGeneration: 1
+    status: "True"
+    type: PodScheduled
+  containerStatuses:
+  - allocatedResources:
+      cpu: "2"
+      memory: 4Gi
+    containerID: containerd://607dd634387875f41b9173f8bec90084be7aa5fd54d0aa5010e40e4fbda471e8
+    image: docker.io/vllm/vllm-openai-cpu:v0.34.0-arm64
+    imageID: docker.io/library/import-2026-12-06@sha256:0335e84ffe05a9d4f87ead2007b8b4167739047bd7b7e7adf74570293be0f298
+    lastState:
+      terminated:
+        containerID: containerd://8b757246aec7222f08120cb60714b64efc8a933876f66744a803e76187c1f18a
+        exitCode: 1
+        finishedAt: "2026-12-06T06:02:00Z"
+        reason: Error
+        startedAt: "2026-12-06T06:01:46Z"
+    name: vllm
+    ready: false
+    resources:
+      limits:
+        memory: 6Gi
+      requests:
+        cpu: "2"
+        memory: 4Gi
+    restartCount: 2
+    started: true
+    state:
+      running:
+        startedAt: "2026-12-06T06:02:12Z"
+    user:
+      linux:
+        gid: 0
+        supplementalGroups:
+        - 0
+        uid: 0
+    volumeMounts:
+    - mountPath: /root/.cache/huggingface
+      name: hf-cache
+    - mountPath: /root/.cache/vllm
+      name: vllm-cache
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-bdhzv
+      readOnly: true
+      recursiveReadOnly: Disabled
+  hostIP: 172.18.0.4
+  hostIPs:
+  - ip: 172.18.0.4
+  observedGeneration: 1
+  phase: Running
+  podIP: 10.244.1.7
+  podIPs:
+  - ip: 10.244.1.7
+  qosClass: Burstable
+  resources:
+    limits:
+      memory: 6Gi
+    requests:
+      cpu: 1999m
+      memory: 4Gi
+  startTime: "2026-12-06T06:01:29Z"

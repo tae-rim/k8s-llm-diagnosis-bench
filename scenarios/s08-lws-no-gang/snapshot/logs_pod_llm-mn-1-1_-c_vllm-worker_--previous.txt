@@ -1,0 +1,1 @@
+$ kubectl logs pod/llm-mn-1-1 -c vllm-worker --previous

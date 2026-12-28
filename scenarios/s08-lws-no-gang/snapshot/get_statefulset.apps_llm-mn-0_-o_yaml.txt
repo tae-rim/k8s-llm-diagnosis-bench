@@ -1,0 +1,86 @@
+$ kubectl get statefulset.apps/llm-mn-0 -o yaml
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"leaderworkerset.x-k8s.io/v1","kind":"LeaderWorkerSet","metadata":{"annotations":{},"name":"llm-mn","namespace":"llm"},"spec":{"leaderWorkerTemplate":{"leaderTemplate":{"metadata":{"labels":{"role":"leader"}},"spec":{"containers":[{"args":["echo \"Starting Ray head node for tensor-parallel group (expecting $((LWS_GROUP_SIZE-1)) worker)\";\ni=0; while true; do echo \"Waiting for workers to join Ray cluster: 0/$((LWS_GROUP_SIZE-1)) joined (${i}s)\"; sleep 30; i=$((i+30)); done\n"],"command":["sh","-c"],"image":"vllm/vllm-openai-cpu:v0.34.0-arm64","imagePullPolicy":"IfNotPresent","name":"vllm-leader","resources":{"requests":{"cpu":"6","memory":"1Gi"}}}]}},"size":2,"workerTemplate":{"spec":{"containers":[{"command":["sh","-c","echo joining ray head at $LWS_LEADER_ADDRESS; sleep infinity"],"image":"vllm/vllm-openai-cpu:v0.34.0-arm64","imagePullPolicy":"IfNotPresent","name":"vllm-worker","resources":{"requests":{"cpu":"6","memory":"1Gi"}}}]}}},"replicas":2}}
+  creationTimestamp: "2026-12-06T06:06:26Z"
+  generation: 1
+  labels:
+    leaderworkerset.sigs.k8s.io/group-index: "0"
+    leaderworkerset.sigs.k8s.io/group-key: 24905400658cd454bf11434cea67ce49809811f5
+    leaderworkerset.sigs.k8s.io/name: llm-mn
+    leaderworkerset.sigs.k8s.io/role: worker
+    leaderworkerset.sigs.k8s.io/template-revision-hash: 79455f9696
+  name: llm-mn-0
+  namespace: llm
+  ownerReferences:
+  - apiVersion: v1
+    blockOwnerDeletion: true
+    controller: true
+    kind: Pod
+    name: llm-mn-0
+    uid: 2077d094-7d1a-42d8-b288-e1794f52ca73
+  resourceVersion: "11478"
+  uid: 09837a33-08fc-4afa-8306-a712257b6804
+spec:
+  ordinals:
+    start: 1
+  persistentVolumeClaimRetentionPolicy:
+    whenDeleted: Retain
+    whenScaled: Retain
+  podManagementPolicy: Parallel
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      leaderworkerset.sigs.k8s.io/group-index: "0"
+      leaderworkerset.sigs.k8s.io/group-key: 24905400658cd454bf11434cea67ce49809811f5
+      leaderworkerset.sigs.k8s.io/name: llm-mn
+  serviceName: llm-mn
+  template:
+    metadata:
+      annotations:
+        leaderworkerset.sigs.k8s.io/leader-address: llm-mn-0.llm-mn.llm
+        leaderworkerset.sigs.k8s.io/leader-name: llm-mn-0
+        leaderworkerset.sigs.k8s.io/size: "2"
+      labels:
+        leaderworkerset.sigs.k8s.io/group-index: "0"
+        leaderworkerset.sigs.k8s.io/group-key: 24905400658cd454bf11434cea67ce49809811f5
+        leaderworkerset.sigs.k8s.io/name: llm-mn
+        leaderworkerset.sigs.k8s.io/template-revision-hash: 79455f9696
+    spec:
+      containers:
+      - command:
+        - sh
+        - -c
+        - echo joining ray head at $LWS_LEADER_ADDRESS; sleep infinity
+        image: vllm/vllm-openai-cpu:v0.34.0-arm64
+        imagePullPolicy: IfNotPresent
+        name: vllm-worker
+        resources:
+          requests:
+            cpu: "6"
+            memory: 1Gi
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+      dnsPolicy: ClusterFirst
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      terminationGracePeriodSeconds: 30
+  updateStrategy:
+    rollingUpdate:
+      maxUnavailable: 1
+      partition: 0
+    type: RollingUpdate
+status:
+  availableReplicas: 0
+  collisionCount: 0
+  currentReplicas: 1
+  currentRevision: llm-mn-0-dbc567f8f
+  observedGeneration: 1
+  replicas: 1
+  updateRevision: llm-mn-0-dbc567f8f
+  updatedReplicas: 1

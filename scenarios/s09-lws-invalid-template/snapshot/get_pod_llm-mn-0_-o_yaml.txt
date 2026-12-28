@@ -1,0 +1,207 @@
+$ kubectl get pod/llm-mn-0 -o yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    leaderworkerset.sigs.k8s.io/size: "1"
+  creationTimestamp: "2026-12-06T06:11:50Z"
+  generateName: llm-mn-
+  generation: 2
+  labels:
+    app: llm-mn
+    apps.kubernetes.io/pod-index: "0"
+    controller-revision-hash: llm-mn-8fcb55df5
+    leaderworkerset.sigs.k8s.io/group-index: "0"
+    leaderworkerset.sigs.k8s.io/group-key: 24905400658cd454bf11434cea67ce49809811f5
+    leaderworkerset.sigs.k8s.io/name: llm-mn
+    leaderworkerset.sigs.k8s.io/template-revision-hash: d88bd9684
+    leaderworkerset.sigs.k8s.io/worker-index: "0"
+    statefulset.kubernetes.io/pod-name: llm-mn-0
+  name: llm-mn-0
+  namespace: llm
+  ownerReferences:
+  - apiVersion: apps/v1
+    blockOwnerDeletion: true
+    controller: true
+    kind: StatefulSet
+    name: llm-mn
+    uid: 2416db06-d824-4a34-be39-850d750fc16c
+  resourceVersion: "12664"
+  uid: 14ee2d7e-d467-4377-837c-2fd646ae2bbb
+spec:
+  containers:
+  - args:
+    - Qwen/Qwen2.5-0.5B-Instruct
+    - --max-model-len
+    - "2048"
+    - --port
+    - "8000"
+    - --enforce-eager
+    env:
+    - name: LWS_LEADER_ADDRESS
+      value: llm-mn-0.llm-mn.llm
+    - name: LWS_GROUP_SIZE
+      value: "1"
+    - name: LWS_WORKER_INDEX
+      value: "0"
+    - name: VLLM_CPU_KVCACHE_SPACE
+      value: "1"
+    image: vllm/vllm-openai-cpu:v0.34.0-arm64
+    imagePullPolicy: IfNotPresent
+    name: vllm
+    readinessProbe:
+      failureThreshold: 3
+      httpGet:
+        path: /health
+        port: 8000
+        scheme: HTTP
+      periodSeconds: 5
+      successThreshold: 1
+      timeoutSeconds: 1
+    resources:
+      limits:
+        memory: 6Gi
+      requests:
+        cpu: "2"
+        memory: 4Gi
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: File
+    volumeMounts:
+    - mountPath: /root/.cache/huggingface
+      name: hf-cache
+    - mountPath: /dev/shm
+      name: shm
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-j9flk
+      readOnly: true
+  dnsPolicy: ClusterFirst
+  enableServiceLinks: true
+  hostname: llm-mn-0
+  nodeName: repro-worker2
+  preemptionPolicy: PreemptLowerPriority
+  priority: 0
+  restartPolicy: Always
+  schedulerName: default-scheduler
+  securityContext: {}
+  serviceAccount: default
+  serviceAccountName: default
+  subdomain: llm-mn
+  terminationGracePeriodSeconds: 30
+  tolerations:
+  - effect: NoExecute
+    key: node.kubernetes.io/not-ready
+    operator: Exists
+    tolerationSeconds: 300
+  - effect: NoExecute
+    key: node.kubernetes.io/unreachable
+    operator: Exists
+    tolerationSeconds: 300
+  volumes:
+  - hostPath:
+      path: /var/hf-cache
+      type: DirectoryOrCreate
+    name: hf-cache
+  - emptyDir:
+      medium: Memory
+      sizeLimit: 1Gi
+    name: shm
+  - name: kube-api-access-j9flk
+    projected:
+      defaultMode: 420
+      sources:
+      - serviceAccountToken:
+          expirationSeconds: 3607
+          path: token
+      - configMap:
+          items:
+          - key: ca.crt
+            path: ca.crt
+          name: kube-root-ca.crt
+      - downwardAPI:
+          items:
+          - fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+            path: namespace
+status:
+  allocatedResources:
+    cpu: "2"
+    memory: 4Gi
+  conditions:
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-06T06:11:51Z"
+    observedGeneration: 2
+    status: "True"
+    type: PodReadyToStartContainers
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-06T06:11:50Z"
+    observedGeneration: 2
+    status: "True"
+    type: Initialized
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-06T06:12:16Z"
+    observedGeneration: 2
+    status: "True"
+    type: Ready
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-06T06:12:16Z"
+    observedGeneration: 2
+    status: "True"
+    type: ContainersReady
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-06T06:11:50Z"
+    observedGeneration: 2
+    status: "True"
+    type: PodScheduled
+  containerStatuses:
+  - allocatedResources:
+      cpu: "2"
+      memory: 4Gi
+    containerID: containerd://9512f35f8f632aebfbd737cbbfa9151aba7e477e19b4c6b15dc141e76efb8d4c
+    image: docker.io/vllm/vllm-openai-cpu:v0.34.0-arm64
+    imageID: docker.io/library/import-2026-12-06@sha256:0335e84ffe05a9d4f87ead2007b8b4167739047bd7b7e7adf74570293be0f298
+    lastState: {}
+    name: vllm
+    ready: true
+    resources:
+      limits:
+        memory: 6Gi
+      requests:
+        cpu: "2"
+        memory: 4Gi
+    restartCount: 0
+    started: true
+    state:
+      running:
+        startedAt: "2026-12-06T06:11:51Z"
+    user:
+      linux:
+        gid: 0
+        supplementalGroups:
+        - 0
+        uid: 0
+    volumeMounts:
+    - mountPath: /root/.cache/huggingface
+      name: hf-cache
+    - mountPath: /dev/shm
+      name: shm
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-j9flk
+      readOnly: true
+      recursiveReadOnly: Disabled
+  hostIP: 172.18.0.4
+  hostIPs:
+  - ip: 172.18.0.4
+  observedGeneration: 2
+  phase: Running
+  podIP: 10.244.1.12
+  podIPs:
+  - ip: 10.244.1.12
+  qosClass: Burstable
+  resources:
+    limits:
+      memory: 6Gi
+    requests:
+      cpu: 1999m
+      memory: 4Gi
+  startTime: "2026-12-06T06:11:50Z"

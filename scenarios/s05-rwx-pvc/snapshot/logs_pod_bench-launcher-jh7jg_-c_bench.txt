@@ -1,0 +1,1 @@
+$ kubectl logs pod/bench-launcher-jh7jg -c bench

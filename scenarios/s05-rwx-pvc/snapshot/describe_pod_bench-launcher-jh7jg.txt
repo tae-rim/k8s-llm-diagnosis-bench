@@ -1,0 +1,56 @@
+$ kubectl describe pod/bench-launcher-jh7jg
+Name:               bench-launcher-jh7jg
+Namespace:          llm
+Priority:           0
+Service Account:    default
+Node:               <none>
+Labels:             batch.kubernetes.io/controller-uid=3e0a512e-8263-4627-88d9-dfdc93c7a3b6
+                    batch.kubernetes.io/job-name=bench-launcher
+                    controller-uid=3e0a512e-8263-4627-88d9-dfdc93c7a3b6
+                    job-name=bench-launcher
+Annotations:        <none>
+Status:             Pending
+IP:                 
+IPs:                <none>
+Controlled By:      Job/bench-launcher
+NominatedNodeName:  repro-worker2
+Containers:
+  bench:
+    Image:      vllm/vllm-openai-cpu:v0.34.0-arm64
+    Port:       <none>
+    Host Port:  <none>
+    Command:
+      vllm
+      bench
+      serve
+      --base-url
+      http://llm-server:8000
+      --model
+      Qwen/Qwen2.5-0.5B-Instruct
+      --num-prompts
+      20
+      --dataset-name
+      random
+      --result-dir
+      /results
+      --save-result
+    Environment:  <none>
+    Mounts:
+      /results from store (rw)
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-5z7wv (ro)
+Volumes:
+  store:
+    Type:       PersistentVolumeClaim (a reference to a PersistentVolumeClaim in the same namespace)
+    ClaimName:  model-store
+    ReadOnly:   false
+  kube-api-access-5z7wv:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   BestEffort
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:                      <none>

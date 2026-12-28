@@ -1,0 +1,139 @@
+$ kubectl logs pod/vllm-deployment-router-6c8d85d895-85wrt -c router-container
+[1m[2026-12-06 08:07:05,207] DEBUG:[0m ======A default silent WAV file has been stored in memory within py application process==== [3m(utils.py:31:vllm_router.utils)[0m
+[32;20m[2026-12-06 08:07:06,857] INFO:[0m Scraping metrics from 1 serving engine(s) [3m(engine_stats.py:146:vllm_router.stats.engine_stats)[0m
+[32;20m[2026-12-06 08:07:06,860] INFO:[0m Initializing round-robin routing logic [3m(routing_logic.py:527:vllm_router.routers.routing_logic)[0m
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+[32;20m[2026-12-06 08:07:07,014] INFO:[0m aiohttp ClientSession instantiated. Id 140731698023264 [3m(aiohttp_client.py:33:vllm_router.aiohttp_client)[0m
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     10.244.2.1:39136 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:50146 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:50158 - "GET /health HTTP/1.1" 200 OK
+[32;20m[2026-12-06 08:07:21,954] INFO:[0m Scraping metrics from 1 serving engine(s) [3m(engine_stats.py:146:vllm_router.stats.engine_stats)[0m
+INFO:     10.244.2.1:58772 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:58782 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:58788 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:58792 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:38188 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:38202 - "GET /health HTTP/1.1" 200 OK
+[32;20m[2026-12-06 08:07:36,862] INFO:[0m 
+==================================================
+Server: http://llm-server.llm.svc.cluster.local:8000
+Models:
+  - Qwen/Qwen2.5-0.5B-Instruct
+ Engine Stats: Running Requests: 0.0, Queued Requests: 0.0, GPU Cache Hit Rate: 0.00
+ Request Stats: No stats available
+--------------------------------------------------
+==================================================
+ [3m(log_stats.py:115:vllm_router.stats.log_stats)[0m
+[32;20m[2026-12-06 08:07:36,986] INFO:[0m Scraping metrics from 1 serving engine(s) [3m(engine_stats.py:146:vllm_router.stats.engine_stats)[0m
+INFO:     10.244.2.1:38212 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:38220 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:40978 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:40994 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:41006 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:41020 - "GET /health HTTP/1.1" 200 OK
+[32;20m[2026-12-06 08:07:52,046] INFO:[0m Scraping metrics from 1 serving engine(s) [3m(engine_stats.py:146:vllm_router.stats.engine_stats)[0m
+INFO:     10.244.2.1:47728 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:47730 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:47734 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:47740 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:32792 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:32808 - "GET /health HTTP/1.1" 200 OK
+[32;20m[2026-12-06 08:08:06,862] INFO:[0m 
+==================================================
+Server: http://llm-server.llm.svc.cluster.local:8000
+Models:
+  - Qwen/Qwen2.5-0.5B-Instruct
+ Engine Stats: Running Requests: 4.0, Queued Requests: 0.0, GPU Cache Hit Rate: 0.00
+ Request Stats: No stats available
+--------------------------------------------------
+==================================================
+ [3m(log_stats.py:115:vllm_router.stats.log_stats)[0m
+[32;20m[2026-12-06 08:08:07,094] INFO:[0m Scraping metrics from 1 serving engine(s) [3m(engine_stats.py:146:vllm_router.stats.engine_stats)[0m
+INFO:     10.244.2.1:32810 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:32824 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:59868 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:59884 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:59890 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:59900 - "GET /health HTTP/1.1" 200 OK
+[32;20m[2026-12-06 08:08:22,145] INFO:[0m Scraping metrics from 1 serving engine(s) [3m(engine_stats.py:146:vllm_router.stats.engine_stats)[0m
+INFO:     10.244.2.1:57704 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:57710 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:57726 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:57730 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:55094 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:55104 - "GET /health HTTP/1.1" 200 OK
+[32;20m[2026-12-06 08:08:36,863] INFO:[0m 
+==================================================
+Server: http://llm-server.llm.svc.cluster.local:8000
+Models:
+  - Qwen/Qwen2.5-0.5B-Instruct
+ Engine Stats: Running Requests: 1.0, Queued Requests: 3.0, GPU Cache Hit Rate: 0.00
+ Request Stats: No stats available
+--------------------------------------------------
+==================================================
+ [3m(log_stats.py:115:vllm_router.stats.log_stats)[0m
+[32;20m[2026-12-06 08:08:37,189] INFO:[0m Scraping metrics from 1 serving engine(s) [3m(engine_stats.py:146:vllm_router.stats.engine_stats)[0m
+INFO:     10.244.2.1:55110 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:55114 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:58082 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:58086 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:58094 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:58096 - "GET /health HTTP/1.1" 200 OK
+[32;20m[2026-12-06 08:08:52,242] INFO:[0m Scraping metrics from 1 serving engine(s) [3m(engine_stats.py:146:vllm_router.stats.engine_stats)[0m
+INFO:     10.244.2.1:53124 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:53132 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:53142 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:53152 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:60386 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:60396 - "GET /health HTTP/1.1" 200 OK
+[32;20m[2026-12-06 08:09:06,863] INFO:[0m 
+==================================================
+Server: http://llm-server.llm.svc.cluster.local:8000
+Models:
+  - Qwen/Qwen2.5-0.5B-Instruct
+ Engine Stats: Running Requests: 4.0, Queued Requests: 0.0, GPU Cache Hit Rate: 0.00
+ Request Stats: No stats available
+--------------------------------------------------
+==================================================
+ [3m(log_stats.py:115:vllm_router.stats.log_stats)[0m
+[32;20m[2026-12-06 08:09:07,285] INFO:[0m Scraping metrics from 1 serving engine(s) [3m(engine_stats.py:146:vllm_router.stats.engine_stats)[0m
+INFO:     10.244.2.1:60400 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:60416 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:37428 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:37442 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:37448 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:37450 - "GET /health HTTP/1.1" 200 OK
+[32;20m[2026-12-06 08:09:22,329] INFO:[0m Scraping metrics from 1 serving engine(s) [3m(engine_stats.py:146:vllm_router.stats.engine_stats)[0m
+INFO:     10.244.2.1:35830 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:35842 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:35848 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:35850 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:41244 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:41256 - "GET /health HTTP/1.1" 200 OK
+[32;20m[2026-12-06 08:09:36,865] INFO:[0m 
+==================================================
+Server: http://llm-server.llm.svc.cluster.local:8000
+Models:
+  - Qwen/Qwen2.5-0.5B-Instruct
+ Engine Stats: Running Requests: 1.0, Queued Requests: 3.0, GPU Cache Hit Rate: 0.00
+ Request Stats: No stats available
+--------------------------------------------------
+==================================================
+ [3m(log_stats.py:115:vllm_router.stats.log_stats)[0m
+[32;20m[2026-12-06 08:09:37,386] INFO:[0m Scraping metrics from 1 serving engine(s) [3m(engine_stats.py:146:vllm_router.stats.engine_stats)[0m
+INFO:     10.244.2.1:41264 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:41280 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:43472 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:43478 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:43490 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:43502 - "GET /health HTTP/1.1" 200 OK
+[32;20m[2026-12-06 08:09:52,446] INFO:[0m Scraping metrics from 1 serving engine(s) [3m(engine_stats.py:146:vllm_router.stats.engine_stats)[0m
+INFO:     10.244.2.1:36564 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:36570 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:36580 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:36588 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:59954 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.2.1:59956 - "GET /health HTTP/1.1" 200 OK

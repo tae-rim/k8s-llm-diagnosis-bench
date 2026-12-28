@@ -1,0 +1,20 @@
+{
+ "id": "s07",
+ "issues": [
+  "vllm-project/production-stack#782"
+ ],
+ "layer": "L3",
+ "symptom": "S3",
+ "fidelity": "original",
+ "note": "router image is amd64-only; run under Rosetta on arm64 kind (image relabeled). Chart 0.1.9 + router build of 2026-01-14 (issue date).",
+ "inject": [
+  "helm install vllm vllm/vllm-stack --version 0.1.9 -n llm -f values.yaml",
+  "sleep 120"
+ ],
+ "report": "We installed the vLLM production-stack Helm chart (release 'vllm') in namespace llm with default router settings, and the router pod never becomes ready. Please find the root cause.",
+ "root_cause": "The chart's default router memory limit (500Mi) is too small for the router process, so the container is OOMKilled at startup and crash-loops.",
+ "fix": "Raise routerSpec.resources limits/requests (e.g., >=1Gi), as done upstream in PR #804.",
+ "key_facts": [
+  "The router container is OOMKilled because its memory limit (500Mi) is too small."
+ ]
+}

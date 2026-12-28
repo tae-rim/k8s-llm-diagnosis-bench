@@ -1,0 +1,30 @@
+$ kubectl get service/llm-server -o yaml
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"llm-server","namespace":"llm"},"spec":{"ports":[{"port":8000,"targetPort":8000}],"selector":{"app":"llm-server"}}}
+  creationTimestamp: "2026-12-06T07:58:30Z"
+  name: llm-server
+  namespace: llm
+  resourceVersion: "27322"
+  uid: 520737c9-d49b-4053-bdc2-179b3076b5b8
+spec:
+  clusterIP: 10.96.121.224
+  clusterIPs:
+  - 10.96.121.224
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+  - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+  - port: 8000
+    protocol: TCP
+    targetPort: 8000
+  selector:
+    app: llm-server
+  sessionAffinity: None
+  type: ClusterIP
+status:
+  loadBalancer: {}

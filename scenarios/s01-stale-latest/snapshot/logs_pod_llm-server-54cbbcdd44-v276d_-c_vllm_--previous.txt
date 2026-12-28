@@ -1,0 +1,9 @@
+$ kubectl logs pod/llm-server-54cbbcdd44-v276d -c vllm --previous
+W1206 07:59:33.009000 1 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1206 07:59:33.010000 1 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1206 07:59:33.010000 1 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1206 07:59:38.159000 1 torch/_library/triton.py:53] Triton not available, find_triton_kernels = []
+usage: vllm [-h] [-v]
+            {chat,complete,serve,launch,bench,collect-env,download-kernels,preload,run-batch,snapshot}
+            ...
+vllm: error: unrecognized arguments: --shuffle-safetensors-files

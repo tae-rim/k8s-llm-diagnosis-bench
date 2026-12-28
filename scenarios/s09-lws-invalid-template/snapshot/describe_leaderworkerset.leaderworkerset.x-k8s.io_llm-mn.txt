@@ -1,0 +1,126 @@
+$ kubectl describe leaderworkerset.leaderworkerset.x-k8s.io/llm-mn
+Name:         llm-mn
+Namespace:    llm
+Labels:       <none>
+Annotations:  <none>
+API Version:  leaderworkerset.x-k8s.io/v1
+Kind:         LeaderWorkerSet
+Metadata:
+  Creation Timestamp:  2026-12-06T06:11:50Z
+  Generation:          2
+  Resource Version:    12668
+  UID:                 458e2caf-2544-4aa7-9842-2cb54d0510a2
+Spec:
+  Group Identity:            Ordinal
+  Group Replacement Policy:  PostTermination
+  Leader Worker Template:
+    Restart Policy:  RecreateGroupOnPodRestart
+    Size:            1
+    Worker Template:
+      Metadata:
+        Labels:
+          App:  llm-mn
+      Spec:
+        Containers:
+          Args:
+            Qwen/Qwen2.5-0.5B-Instruct
+            --max-model-len
+            4096
+            --port
+            8000
+            --enforce-eager
+          Env:
+            Name:             VLLM_CPU_KVCACHE_SPACE
+            Value:            1
+          Image:              vllm/vllm-openai-cpu:v0.34.0-arm64
+          Image Pull Policy:  IfNotPresent
+          Name:               vllm
+          Readiness Probe:
+            Http Get:
+              Path:          /health
+              Port:          8000
+            Period Seconds:  5
+          Resources:
+            Limits:
+              Memory:  6Gi
+            Requests:
+              Cpu:     2
+              Memory:  4Gi
+          Security Context:
+            Allow Privilege Escalation:  false
+            Privileged:                  true
+          Volume Mounts:
+            Mount Path:  /root/.cache/huggingface
+            Name:        hf-cache
+            Mount Path:  /dev/shm
+            Name:        shm
+        Volumes:
+          Host Path:
+            Path:  /var/hf-cache
+            Type:  DirectoryOrCreate
+          Name:    hf-cache
+          Empty Dir:
+            Medium:      Memory
+            Size Limit:  1Gi
+          Name:          shm
+  Network Config:
+    Subdomain Policy:      Shared
+  Pod Termination Policy:  Sequential
+  Replicas:                1
+  Rollout Strategy:
+    Rolling Update Configuration:
+      Max Surge:        0
+      Max Unavailable:  1
+      Partition:        0
+    Type:               RollingUpdate
+  Startup Policy:       LeaderCreated
+Status:
+  Conditions:
+    Last Transition Time:  2026-12-06T06:12:16Z
+    Message:               Replicas are progressing
+    Observed Generation:   1
+    Reason:                GroupsProgressing
+    Status:                False
+    Type:                  Progressing
+    Last Transition Time:  2026-12-06T06:11:50Z
+    Message:               No replica has exhausted its restart budget
+    Observed Generation:   1
+    Reason:                AsExpected
+    Status:                False
+    Type:                  Degraded
+    Last Transition Time:  2026-12-06T06:12:16Z
+    Message:               All replicas are ready
+    Observed Generation:   1
+    Reason:                AllGroupsReady
+    Status:                True
+    Type:                  Available
+  Hpa Pod Selector:        leaderworkerset.sigs.k8s.io/name=llm-mn,leaderworkerset.sigs.k8s.io/worker-index=0
+  Observed Generation:     1
+  Ready Replicas:          1
+  Replicas:                1
+  Updated Replicas:        1
+Events:
+  Type     Reason                    Age                  From             Message
+  ----     ------                    ----                 ----             -------
+  Normal   CreatingRevision          2m7s                 leaderworkerset  Creating revision with key d88bd9684 for a newly created LeaderWorkerSet
+  Normal   GroupsProgressing         2m7s                 leaderworkerset  Created leader statefulset llm-mn
+  Normal   GroupsProgressing         2m7s                 leaderworkerset  Replicas are progressing, with 0 groups ready of total 1 groups
+  Normal   GroupReplacementAdmitted  2m7s                 leaderworkerset  Leader pod llm-mn-0 admitted for scheduling
+  Normal   GroupReplacementAdmitted  2m7s                 leaderworkerset  Leader pod llm-mn-0 admitted for scheduling
+  Normal   AllGroupsReady            102s                 leaderworkerset  All replicas are ready, with 1 groups ready of total 1 groups
+  Normal   CreatingRevision          101s                 leaderworkerset  Creating revision with key 78ccfcdddf for updated LWS
+  Warning  FailedUpdate              101s (x2 over 101s)  leaderworkerset  Failed to update leader statefulset llm-mn: StatefulSet.apps "llm-mn" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {"Capabilities":null,"Privileged":true,"SELinuxOptions":null,"WindowsOptions":null,"RunAsUser":null,"RunAsGroup":null,"RunAsNonRoot":null,"ReadOnlyRootFilesystem":null,"AllowPrivilegeEscalation":false,"ProcMount":null,"SeccompProfile":null,"AppArmorProfile":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true
+  Normal   CreatingRevision          101s                 leaderworkerset  Creating revision with key 78ccfcdddf for updated LWS
+  Normal   CreatingRevision          101s                 leaderworkerset  Creating revision with key 78ccfcdddf for updated LWS
+  Normal   CreatingRevision          101s                 leaderworkerset  Creating revision with key 78ccfcdddf for updated LWS
+  Normal   CreatingRevision          101s                 leaderworkerset  Creating revision with key 78ccfcdddf for updated LWS
+  Normal   CreatingRevision          101s                 leaderworkerset  Creating revision with key 78ccfcdddf for updated LWS
+  Normal   CreatingRevision          101s                 leaderworkerset  Creating revision with key 78ccfcdddf for updated LWS
+  Normal   CreatingRevision          100s                 leaderworkerset  Creating revision with key 78ccfcdddf for updated LWS
+  Normal   CreatingRevision          100s                 leaderworkerset  Creating revision with key 78ccfcdddf for updated LWS
+  Normal   CreatingRevision          98s                  leaderworkerset  Creating revision with key 78ccfcdddf for updated LWS
+  Normal   CreatingRevision          96s                  leaderworkerset  Creating revision with key 78ccfcdddf for updated LWS
+  Normal   CreatingRevision          91s                  leaderworkerset  Creating revision with key 78ccfcdddf for updated LWS
+  Normal   CreatingRevision          80s                  leaderworkerset  Creating revision with key 78ccfcdddf for updated LWS
+  Normal   CreatingRevision          60s                  leaderworkerset  Creating revision with key 78ccfcdddf for updated LWS
+  Normal   CreatingRevision          19s                  leaderworkerset  Creating revision with key 78ccfcdddf for updated LWS

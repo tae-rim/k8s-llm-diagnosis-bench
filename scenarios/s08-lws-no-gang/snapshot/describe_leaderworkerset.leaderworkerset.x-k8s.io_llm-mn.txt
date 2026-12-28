@@ -1,0 +1,92 @@
+$ kubectl describe leaderworkerset.leaderworkerset.x-k8s.io/llm-mn
+Name:         llm-mn
+Namespace:    llm
+Labels:       <none>
+Annotations:  <none>
+API Version:  leaderworkerset.x-k8s.io/v1
+Kind:         LeaderWorkerSet
+Metadata:
+  Creation Timestamp:  2026-12-06T06:06:26Z
+  Generation:          1
+  Resource Version:    11477
+  UID:                 68113a66-2e9d-4b74-8b61-3a28b2ae93d6
+Spec:
+  Group Identity:            Ordinal
+  Group Replacement Policy:  PostTermination
+  Leader Worker Template:
+    Leader Template:
+      Metadata:
+        Labels:
+          Role:  leader
+      Spec:
+        Containers:
+          Args:
+            echo "Starting Ray head node for tensor-parallel group (expecting $((LWS_GROUP_SIZE-1)) worker)";
+i=0; while true; do echo "Waiting for workers to join Ray cluster: 0/$((LWS_GROUP_SIZE-1)) joined (${i}s)"; sleep 30; i=$((i+30)); done
+
+          Command:
+            sh
+            -c
+          Image:              vllm/vllm-openai-cpu:v0.34.0-arm64
+          Image Pull Policy:  IfNotPresent
+          Name:               vllm-leader
+          Resources:
+            Requests:
+              Cpu:     6
+              Memory:  1Gi
+    Restart Policy:    RecreateGroupOnPodRestart
+    Size:              2
+    Worker Template:
+      Metadata:
+      Spec:
+        Containers:
+          Command:
+            sh
+            -c
+            echo joining ray head at $LWS_LEADER_ADDRESS; sleep infinity
+          Image:              vllm/vllm-openai-cpu:v0.34.0-arm64
+          Image Pull Policy:  IfNotPresent
+          Name:               vllm-worker
+          Resources:
+            Requests:
+              Cpu:     6
+              Memory:  1Gi
+  Network Config:
+    Subdomain Policy:      Shared
+  Pod Termination Policy:  Sequential
+  Replicas:                2
+  Rollout Strategy:
+    Rolling Update Configuration:
+      Max Surge:        0
+      Max Unavailable:  1
+      Partition:        0
+    Type:               RollingUpdate
+  Startup Policy:       LeaderCreated
+Status:
+  Conditions:
+    Last Transition Time:  2026-12-06T06:06:26Z
+    Message:               Replicas are progressing
+    Observed Generation:   1
+    Reason:                GroupsProgressing
+    Status:                True
+    Type:                  Progressing
+    Last Transition Time:  2026-12-06T06:06:26Z
+    Message:               No replica has exhausted its restart budget
+    Observed Generation:   1
+    Reason:                AsExpected
+    Status:                False
+    Type:                  Degraded
+  Hpa Pod Selector:        leaderworkerset.sigs.k8s.io/name=llm-mn,leaderworkerset.sigs.k8s.io/worker-index=0
+  Observed Generation:     1
+  Replicas:                2
+  Updated Replicas:        2
+Events:
+  Type    Reason                    Age   From             Message
+  ----    ------                    ----  ----             -------
+  Normal  CreatingRevision          92s   leaderworkerset  Creating revision with key 79455f9696 for a newly created LeaderWorkerSet
+  Normal  GroupsProgressing         92s   leaderworkerset  Created leader statefulset llm-mn
+  Normal  GroupsProgressing         92s   leaderworkerset  Replicas are progressing, with 0 groups ready of total 2 groups
+  Normal  GroupReplacementAdmitted  92s   leaderworkerset  Leader pod llm-mn-0 admitted for scheduling
+  Normal  GroupsProgressing         92s   leaderworkerset  Created worker statefulset for leader pod llm-mn-0
+  Normal  GroupReplacementAdmitted  92s   leaderworkerset  Leader pod llm-mn-1 admitted for scheduling
+  Normal  GroupsProgressing         92s   leaderworkerset  Created worker statefulset for leader pod llm-mn-1

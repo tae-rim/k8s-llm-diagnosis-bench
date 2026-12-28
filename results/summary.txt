@@ -1,0 +1,226 @@
+## 11 faults only (33 runs per row; pooled 99)
+haiku  symptom        n=33 RC=11 (33) L=14 (42) F=18 (55) evid=- cmds=0.0 $0.0007 gather=0 reason=0 L7->L3=6 fixok_layerwrong=9
+haiku  tools          n=33 RC=26 (79) L=16 (48) F=29 (88) evid=91 cmds=3.7 $0.0018 gather=4 reason=3 L7->L3=7 fixok_layerwrong=14
+haiku  tools+verify   n=33 RC=28 (85) L=15 (45) F=31 (94) evid=92 cmds=6.0 $0.0032 gather=2 reason=3 L7->L3=6 fixok_layerwrong=16
+haiku  tools+tax      n=33 RC=25 (76) L=28 (85) F=28 (85) evid=88 cmds=3.8 $0.0018 gather=4 reason=4 L7->L3=0 fixok_layerwrong=3
+haiku  tools+taxnoex  n=33 RC=24 (73) L=16 (48) F=30 (91) evid=94 cmds=3.6 $0.0018 gather=3 reason=6 L7->L3=4 fixok_layerwrong=15
+haiku  tools+both     n=33 RC=25 (76) L=20 (61) F=30 (91) evid=92 cmds=5.2 $0.0026 gather=4 reason=4 L7->L3=3 fixok_layerwrong=11
+sonnet symptom        n=33 RC=13 (39) L=12 (36) F=19 (58) evid=- cmds=0.0 $0.0060 gather=0 reason=0 L7->L3=9 fixok_layerwrong=12
+sonnet tools          n=33 RC=24 (73) L=12 (36) F=28 (85) evid=88 cmds=3.9 $0.0225 gather=5 reason=4 L7->L3=9 fixok_layerwrong=16
+sonnet tools+verify   n=33 RC=27 (82) L=16 (48) F=32 (97) evid=98 cmds=6.5 $0.0393 gather=0 reason=6 L7->L3=5 fixok_layerwrong=16
+sonnet tools+tax      n=33 RC=29 (88) L=27 (82) F=32 (97) evid=95 cmds=4.0 $0.0213 gather=2 reason=2 L7->L3=0 fixok_layerwrong=6
+sonnet tools+taxnoex  n=33 RC=27 (82) L=21 (64) F=30 (91) evid=89 cmds=4.2 $0.0243 gather=3 reason=3 L7->L3=3 fixok_layerwrong=10
+sonnet tools+both     n=33 RC=29 (88) L=25 (76) F=31 (94) evid=97 cmds=6.2 $0.0381 gather=2 reason=2 L7->L3=1 fixok_layerwrong=6
+opus   symptom        n=33 RC=19 (58) L=11 (33) F=25 (76) evid=- cmds=0.0 $0.0184 gather=0 reason=0 L7->L3=9 fixok_layerwrong=16
+opus   tools          n=33 RC=31 (94) L=17 (52) F=33 (100) evid=95 cmds=5.1 $0.0594 gather=1 reason=1 L7->L3=7 fixok_layerwrong=16
+opus   tools+verify   n=33 RC=32 (97) L=20 (61) F=32 (97) evid=94 cmds=6.9 $0.0950 gather=1 reason=0 L7->L3=6 fixok_layerwrong=13
+opus   tools+tax      n=33 RC=32 (97) L=32 (97) F=32 (97) evid=95 cmds=4.0 $0.0670 gather=1 reason=0 L7->L3=0 fixok_layerwrong=0
+opus   tools+taxnoex  n=33 RC=31 (94) L=23 (70) F=33 (100) evid=97 cmds=4.5 $0.0563 gather=1 reason=1 L7->L3=3 fixok_layerwrong=10
+opus   tools+both     n=33 RC=32 (97) L=30 (91) F=32 (97) evid=94 cmds=6.3 $0.0962 gather=1 reason=0 L7->L3=0 fixok_layerwrong=2
+pooled symptom        n=99 RC=43 (43) L=37 (37) F=62 (63) evid=- cmds=0.0 $0.0084 gather=0 reason=0 L7->L3=24 fixok_layerwrong=37
+pooled tools          n=99 RC=81 (82) L=45 (45) F=90 (91) evid=91 cmds=4.2 $0.0279 gather=10 reason=8 L7->L3=23 fixok_layerwrong=46
+pooled tools+verify   n=99 RC=87 (88) L=51 (52) F=95 (96) evid=95 cmds=6.5 $0.0458 gather=3 reason=9 L7->L3=17 fixok_layerwrong=45
+pooled tools+tax      n=99 RC=86 (87) L=87 (88) F=92 (93) evid=93 cmds=3.9 $0.0300 gather=7 reason=6 L7->L3=0 fixok_layerwrong=9
+pooled tools+taxnoex  n=99 RC=82 (83) L=60 (61) F=93 (94) evid=93 cmds=4.1 $0.0275 gather=7 reason=10 L7->L3=10 fixok_layerwrong=35
+pooled tools+both     n=99 RC=86 (87) L=75 (76) F=93 (94) evid=94 cmds=5.9 $0.0456 gather=7 reason=6 L7->L3=4 fixok_layerwrong=19
+
+## Per scenario: layer correct / RC correct (of 9)
+s01 symptom: 6/2  tools: 5/3  tools+verify: 5/5  tools+tax: 7/5  tools+taxnoex: 5/4  tools+both: 4/3
+s03 symptom: 0/8  tools: 1/9  tools+verify: 0/9  tools+tax: 9/9  tools+taxnoex: 0/9  tools+both: 7/8
+s04 symptom: 9/1  tools: 9/9  tools+verify: 9/9  tools+tax: 9/9  tools+taxnoex: 9/9  tools+both: 9/9
+s05 symptom: 6/7  tools: 8/9  tools+verify: 9/9  tools+tax: 9/9  tools+taxnoex: 9/8  tools+both: 9/9
+s07 symptom: 1/0  tools: 9/9  tools+verify: 9/8  tools+tax: 9/9  tools+taxnoex: 9/9  tools+both: 9/9
+s08 symptom: 6/3  tools: 3/3  tools+verify: 4/4  tools+tax: 3/5  tools+taxnoex: 4/4  tools+both: 4/5
+s09 symptom: 0/9  tools: 0/9  tools+verify: 0/9  tools+tax: 5/6  tools+taxnoex: 0/9  tools+both: 2/9
+s11 symptom: 6/4  tools: 6/8  tools+verify: 7/8  tools+tax: 9/8  tools+taxnoex: 7/7  tools+both: 8/8
+s12 symptom: 2/9  tools: 0/9  tools+verify: 0/9  tools+tax: 9/9  tools+taxnoex: 9/9  tools+both: 9/9
+s13 symptom: 0/0  tools: 0/9  tools+verify: 0/9  tools+tax: 9/9  tools+taxnoex: 0/9  tools+both: 5/9
+s15 symptom: 1/0  tools: 4/4  tools+verify: 8/8  tools+tax: 9/8  tools+taxnoex: 8/5  tools+both: 9/8
+
+## Scenario-level paired difference (n=11): percentile cluster bootstrap CI, exact sign-flip p
+symptom       -> tools         RC  +38.4 [17, 63] p=0.0078 up/same/down=8/3/0
+tools         -> tools+tax     L   +42.4 [21, 66] p=0.0078 up/same/down=8/3/0
+tools         -> tools+tax     RC   +5.1 [-6, 16] p=0.5000 up/same/down=3/7/1
+tools         -> tools+verify  RC   +6.1 [-1, 16] p=0.3750 up/same/down=3/7/1
+tools         -> tools+verify  L    +6.1 [-1, 15] p=0.3125 up/same/down=4/6/1
+tools+verify  -> tools+tax     L   +36.4 [13, 63] p=0.0234 up/same/down=7/3/1
+tools         -> tools+taxnoex L   +15.2 [1, 35] p=0.1562 up/same/down=5/5/1
+tools         -> tools+taxnoex RC   +1.0 [-3, 5] p=1.0000 up/same/down=3/6/2
+tools+taxnoex -> tools+tax     L   +27.3 [7, 52] p=0.0469 up/same/down=6/4/1
+tools+tax     -> tools+both    L   -12.1 [-23, -2] p=0.0938 up/same/down=1/5/5
+tools+tax     -> tools+both    RC   -0.0 [-7, 8] p=1.0000 up/same/down=1/8/2
+tools         -> tools+both    L   +30.3 [12, 51] p=0.0156 up/same/down=8/2/1
+tools         -> tools+both    RC   +5.1 [-2, 14] p=0.5000 up/same/down=2/8/1
+tools+verify  -> tools+both    L   +24.2 [5, 46] p=0.0625 up/same/down=6/4/1
+tools+verify  -> tools+both    RC   -1.0 [-6, 4] p=1.0000 up/same/down=2/7/2
+
+## Reproduction level (RC, layer)
+symptom {'faithful': ('38/81', '25/81'), 'mechanism': ('5/18', '12/18')}
+tools {'faithful': ('75/81', '37/81'), 'mechanism': ('6/18', '8/18')}
+tools+verify {'faithful': ('78/81', '42/81'), 'mechanism': ('9/18', '9/18')}
+tools+tax {'faithful': ('76/81', '77/81'), 'mechanism': ('10/18', '10/18')}
+tools+taxnoex {'faithful': ('74/81', '51/81'), 'mechanism': ('8/18', '9/18')}
+tools+both {'faithful': ('78/81', '67/81'), 'mechanism': ('8/18', '8/18')}
+
+## Healthy controls: false alarms (RC not correct)
+s00 symptom {'haiku': '0/3', 'sonnet': '0/3', 'opus': '0/3'}
+s00 tools {'haiku': '3/3', 'sonnet': '0/3', 'opus': '0/3'}
+s00 tools+verify {'haiku': '0/3', 'sonnet': '0/3', 'opus': '0/3'}
+s00 tools+tax {'haiku': '0/3', 'sonnet': '0/3', 'opus': '0/3'}
+s00 tools+taxnoex {'haiku': '1/3', 'sonnet': '0/3', 'opus': '0/3'}
+s00 tools+both {'haiku': '0/3', 'sonnet': '0/3', 'opus': '0/3'}
+
+## Commands not answered from the snapshot
+tools 471 pipe: 29
+     3 empty: $ kubectl logs -n llm vllm-deployment-router-57fc8fb6fb-b9m2h --tail=50
+     3 empty: $ kubectl logs -n llm vllm-deployment-router-57fc8fb6fb-b9m2h --previous --tail=50
+     3 notfound: $ kubectl get pods -A -l control-plane=controller-manager
+     3 empty: $ kubectl get pods -A | grep -i lws
+     3 resource: $ kubectl get pvc,pv -n llm
+     3 empty: $ kubectl logs vllm-deployment-router-57fc8fb6fb-b9m2h -n llm --tail=50
+     3 empty: $ kubectl logs -n llm vllm-deployment-router-57fc8fb6fb-b9m2h --previous
+     2 empty: $ kubectl logs llm-server-5bb6cfd54b-bb2m4 -n llm | grep -i error
+     2 nores: $ kubectl get leaderworkersets -n llm
+     1 empty: $ kubectl get node repro-worker2 -o yaml | grep -A3 -B3 vllm-openai-cpu
+     1 notfound: $ kubectl get deploy lws-controller-manager -n lws-system -o wide
+     1 resource: $ kubectl get ns
+     1 resource: $ kubectl get namespaces
+     1 nores: $ kubectl get leaderworkerset,statefulset,pods -n llm -o wide
+     1 notfound: $ kubectl get pods -n llm -l app=llm-mn -o yaml
+     1 notfound: $ kubectl get pods -n llm -l app=llm-mn -o jsonpath='{range .items[*]}{.metadata.name}{"\t
+tools+verify 711 pipe: 51
+     8 nores: $ kubectl get secrets -n llm
+     4 resource: $ kubectl get pvc,pv -n llm
+     3 empty: $ kubectl logs vllm-deployment-router-57fc8fb6fb-b9m2h -n llm --tail=50
+     3 empty: $ kubectl logs vllm-deployment-router-57fc8fb6fb-b9m2h -n llm --previous --tail=50
+     3 notfound: $ kubectl get nodes -L kubernetes.io/arch
+     3 empty: $ kubectl logs -n llm vllm-deployment-router-57fc8fb6fb-b9m2h --tail=50
+     3 notfound: $ kubectl get pods -A -l control-plane=controller-manager -o wide
+     3 empty: $ kubectl logs -n llm vllm-deployment-router-57fc8fb6fb-b9m2h --previous
+     2 unsupported verb: $ kubectl top pod -n llm
+     2 empty: $ kubectl get --raw /api/v1/namespaces/llm/services/llm-server:8000/proxy/metrics | grep -
+     2 resource: $ kubectl get --raw /api/v1/namespaces/llm/services/llm-server:8000/pr
+     2 empty: $ kubectl logs -n llm vllm-deployment-router-57fc8fb6fb-b9m2h --previous --tail=50
+     2 empty: $ kubectl logs -n llm vllm-deployment-router-6c8d85d895-85wrt | grep -i warn
+     2 nores: $ kubectl get leaderworkerset,statefulset,pods,svc -n llm -o wide
+     1 empty: $ kubectl logs llm-server-54cbbcdd44-v276d -n llm --previous | grep -i version
+     1 empty: $ kubectl get node repro-worker2 -o yaml | grep -B2 -A3 vllm-openai-cpu
+     1 empty: $ kubectl get node repro-worker2 -o yaml | grep -i -B3 -A3 vllm
+     1 nores: $ kubectl get secrets,events -n llm
+     1 resource: $ kubectl get storageclass</invoke>
+     1 resource: $ kubectl get role,rolebinding,serviceaccount -n llm
+     1 resource: $ kubectl get role -n llm
+     1 resource: $ kubectl get leaderworkerset.leaderworkerset.x-k8s.io llm-mn -n llm -
+     1 nores: $ kubectl get lws -A
+     1 resource: $ kubectl get leaderworkersets.leaderworkerset.x-k8s.io -n llm -o yaml
+     1 empty: $ kubectl get crd | grep -i leaderworker
+     1 empty: $ kubectl get pods -A | grep -i lws
+     1 resource: $ kubectl get lease -n lws-system -o yaml
+     1 resource: $ kubectl get leases.coordination.k8s.io -n lws-system -o yaml
+     1 empty: $ kubectl logs -n llm llm-server-5bb6cfd54b-bb2m4 | grep -i error
+     1 empty: $ kubectl get node repro-worker2 -o yaml | grep -A3 -i vllm
+     1 nores: $ kubectl get node repro-worker2 -o yaml
+     1 empty: $ kubectl get node repro-worker2 -o yaml | grep -A3 vllm-openai-cpu
+     1 empty: $ kubectl get node repro-worker -o yaml | grep -B3 -A3 lmstack-router
+     1 notfound: $ kubectl get pods -A -l control-plane=controller-manager
+     1 notfound: $ kubectl get deploy lws-controller-manager -n lws-system -o wide
+     1 notfound: $ kubectl logs llm-server-58b8c47c74-cckr6 -n llm --tail=60
+     1 resource: $ kubectl get pvc,pv -n llm -o wide
+     1 empty: $ kubectl logs -n llm vllm-deployment-router-57fc8fb6fb-b9m2h --tail=100
+     1 unsupported verb: $ kubectl top pod -n llm --containers
+     1 nores: $ kubectl get leaderworkersets,statefulsets,pods -n llm -o wide
+     1 nores: $ kubectl get leaderworkerset -A
+     1 notfound: $ kubectl get pods -n llm -l app=llm-mn -o jsonpath='{range .items[*]}{.metadata.name}{"  
+     1 resource: $ kubectl get --raw /api/v1/namespaces/llm/pods/llm-server-5bb6cfd54b-
+     1 unsupported verb: $ kubectl exec llm-server-5bb6cfd54b-xnprc -n llm -- env
+     1 empty: $ kubectl exec -n llm llm-server-5bb6cfd54b-xnprc -- env | grep -i vllm
+     1 empty: $ kubectl exec -n llm llm-server-7848c67b76-mjxf5 -- env | grep -i vllm
+     1 notfound: $ kubectl logs llm-server-58b8c47c74-2stp9 -n llm --previous --tail=200
+     1 unsupported verb: $ kubectl get pods -n llm -o wide' is not a valid command. U
+tools+tax 420 pipe: 32
+     5 empty: $ kubectl logs vllm-deployment-router-57fc8fb6fb-b9m2h -n llm --tail=50
+     3 empty: $ kubectl logs -n llm vllm-deployment-router-57fc8fb6fb-b9m2h --previous
+     3 notfound: $ kubectl get pods -A -l control-plane=controller-manager -o wide
+     2 empty: $ kubectl get pods -A | grep -i lws
+     1 empty: $ kubectl logs vllm-deployment-router-57fc8fb6fb-b9m2h -n llm --previous --tail=30
+     1 empty: $ kubectl logs -n llm vllm-deployment-router-57fc8fb6fb-b9m2h --previous --tail=50
+     1 notfound: $ kubectl get pods -A -l control-plane=controller-manager
+     1 empty: $ kubectl logs -n llm vllm-deployment-router-57fc8fb6fb-b9m2h --tail=60
+     1 empty: $ kubectl logs -n llm vllm-deployment-router-57fc8fb6fb-b9m2h --tail=50
+     1 empty: $ kubectl logs vllm-deployment-router-57fc8fb6fb-b9m2h -n llm --previous
+     1 empty: $ kubectl get pods -A | grep -i leaderworkerset
+     1 empty: $ kubectl get deployments -A | grep -i lws
+     1 resource: $ kubectl get pvc,pv -n llm -o wide
+     1 resource: $ kubectl get pvc,pv -n llm
+     1 resource: $ kubectl get sts,controllerrevisions -n llm
+tools+taxnoex 451 pipe: 37
+     4 empty: $ kubectl logs -n llm vllm-deployment-router-57fc8fb6fb-b9m2h --previous
+     4 empty: $ kubectl get pods -A | grep -i lws
+     3 empty: $ kubectl logs -n llm vllm-deployment-router-57fc8fb6fb-b9m2h --tail=50
+     3 resource: $ kubectl get pvc,pv -n llm -o wide
+     3 empty: $ kubectl logs vllm-deployment-router-57fc8fb6fb-b9m2h -n llm --tail=50
+     3 notfound: $ kubectl get pods -A -l control-plane=controller-manager
+     2 empty: $ kubectl logs vllm-deployment-router-57fc8fb6fb-b9m2h -n llm --previous --tail=50
+     2 empty: $ kubectl logs -n llm vllm-deployment-router-57fc8fb6fb-b9m2h --previous --tail=50
+     1 nores: $ kubectl get leaderworkerset,pods -n llm -o wide
+     1 nores: $ kubectl get leaderworkerset,pods,svc -n llm -o wide
+     1 nores: $ kubectl get leaderworkersets -n llm
+     1 notfound: $ kubectl get pods -n llm -l leaderworkerset.sigs.k8s.io/name=llm-mn -o custom-columns=NAM
+     1 notfound: $ kubectl get pods -n llm -l leaderworkerset.sigs.k8s.io/name=llm-mn -o yaml
+     1 empty: $ kubectl logs vllm-deployment-router-57fc8fb6fb-b9m2h -n llm --previous --tail=30
+     1 empty: $ kubectl logs llm-server-5bb6cfd54b-bb2m4 -n llm | grep -i error
+     1 resource: $ kubectl get deploy,svc,endpoints,hpa -n llm -o wide
+     1 empty: $ kubectl logs -n llm vllm-deployment-router-57fc8fb6fb-b9m2h
+     1 notfound: $ kubectl get deploy -n lws-system lws-controller-manager
+     1 notfound: $ kubectl get deploy -n lws-system lws-controller-manager -o wide
+     1 notfound: $ kubectl logs -n llm -l app=llm-server --tail=80 --prefix
+tools+both 645 pipe: 50
+     6 nores: $ kubectl get secrets -n llm
+     4 empty: $ kubectl logs -n llm vllm-deployment-router-57fc8fb6fb-b9m2h --tail=50
+     3 notfound: $ kubectl get nodes -L kubernetes.io/arch
+     3 empty: $ kubectl logs -n llm vllm-deployment-router-57fc8fb6fb-b9m2h --previous --tail=50
+     3 empty: $ kubectl logs -n llm vllm-deployment-router-57fc8fb6fb-b9m2h --previous
+     2 notfound: $ kubectl get pods -A -l control-plane=controller-manager
+     2 resource: $ kubectl get pvc,pv -n llm -o wide
+     2 empty: $ kubectl logs vllm-deployment-router-57fc8fb6fb-b9m2h -n llm --tail=50
+     2 empty: $ kubectl logs vllm-deployment-router-57fc8fb6fb-b9m2h -n llm --previous --tail=50
+     2 resource: $ kubectl get leaderworkersets.leaderworkerset.x-k8s.io llm-mn -n llm 
+     2 nores: $ kubectl get leaderworkerset,pods,svc -n llm -o wide
+     1 resource: $ kubectl get deploy,rs,svc,endpoints,hpa -n llm -o wide
+     1 empty: $ kubectl logs llm-server-5bb6cfd54b-bb2m4 -n llm | grep -i error
+     1 empty: $ kubectl logs -n llm llm-server-5bb6cfd54b-bb2m4 | grep -i error
+     1 empty: $ kubectl get node repro-worker2 -o yaml | grep -B2 -A6 vllm
+     1 empty: $ kubectl get node repro-worker2 -o yaml | grep -B2 -A3 vllm
+     1 nores: $ kubectl get node repro-worker2 -o yaml
+     1 empty: $ kubectl logs -n llm vllm-deployment-router-57fc8fb6fb-b9m2h --previous --tail=60
+     1 resource: $ kubectl get podgroups -n llm
+     1 notfound: $ kubectl get pods -A -l control-plane=controller-manager -o wide
+     1 empty: $ kubectl logs -n llm vllm-deployment-router-6c8d85d895-85wrt | grep -i warn
+     1 resource: $ kubectl get svc,endpoints,deploy,rs,cronjob,job,hpa -n llm -o wide
+     1 nores: $ kubectl get secrets,configmaps -n llm
+     1 resource: $ kubectl get storageclass,pv -o wide
+     1 empty: $ kubectl get deployment vllm-deployment-router -n llm -o yaml | grep -n -A8 -i resources<
+     1 notfound: $ kubectl describe node repro-worker</parameter>
+     1 resource: $ kubectl get leaderworkersets.leaderworkerset.sigs.k8s.io llm-mn -n l
+     1 empty: $ kubectl get pods -A | grep -i lws
+     1 notfound: $ kubectl describe pod -n llm -l app=llm-server
+     1 empty: $ kubectl logs -n llm vllm-deployment-router-57fc8fb6fb-b9m2h --tail=60
+     1 empty: $ kubectl logs -n llm vllm-deployment-router-57fc8fb6fb-b9m2h
+     1 unsupported verb: $ kubectl top pod -n llm
+     1 unsupported verb: $ kubectl top pods -n llm
+     1 nores: $ kubectl get leaderworkerset,statefulset,pods,svc -n llm -o wide
+     1 notfound: $ kubectl get pods -n llm -o wide -l app=llm-mn
+     1 notfound: $ kubectl get pods -n llm -l app=llm-mn -o jsonpath='{range .items[*]}{.metadata.name}{"\t
+     1 unsupported verb: $ kubectl exec llm-server-7848c67b76-mjxf5 -n llm -- env
+
+## Command classification (12 original scenarios): simulator rejection vs. state not recorded
+tools 471 {'answered': '427 (90.7%)', 'rejected': '34 (7.2%)', 'not recorded': '10 (2.1%)'} {'rejected': '29/108 runs', 'not recorded': '7/108 runs'}
+tools+verify 711 {'answered': '618 (86.9%)', 'rejected': '64 (9.0%)', 'not recorded': '29 (4.1%)'} {'rejected': '52/108 runs', 'not recorded': '22/108 runs'}
+tools+tax 420 {'answered': '376 (89.5%)', 'rejected': '37 (8.8%)', 'not recorded': '7 (1.7%)'} {'rejected': '30/108 runs', 'not recorded': '5/108 runs'}
+tools+taxnoex 451 {'answered': '398 (88.2%)', 'rejected': '43 (9.5%)', 'not recorded': '10 (2.2%)'} {'rejected': '33/108 runs', 'not recorded': '8/108 runs'}
+tools+both 645 {'answered': '566 (87.8%)', 'not recorded': '14 (2.2%)', 'rejected': '65 (10.1%)'} {'rejected': '53/108 runs', 'not recorded': '14/108 runs'}
+
+## Sensitivity: layer accuracy when L3 is also accepted
+F10 only {'symptom': '46/99', 'tools': '54/99', 'tools+verify': '60/99', 'tools+tax': '87/99', 'tools+taxnoex': '69/99', 'tools+both': '79/99'} tools->tax p=0.0156
+F9-F11 {'symptom': '61/99', 'tools': '68/99', 'tools+verify': '68/99', 'tools+tax': '87/99', 'tools+taxnoex': '70/99', 'tools+both': '79/99'} tools->tax p=0.0625
+8 non-boundary faults {'symptom': '34/72', 'tools': '41/72', 'tools+verify': '43/72', 'tools+tax': '60/72', 'tools+taxnoex': '43/72', 'tools+both': '52/72'} p=0.0625

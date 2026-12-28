@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.omc/
+.claude/
+.env*
+*.log
+figures/
+issue-study/data/raw/
+issue-study/data/comments/
+issue-study/data/candidates.jsonl
+issue-study/data/sample.jsonl

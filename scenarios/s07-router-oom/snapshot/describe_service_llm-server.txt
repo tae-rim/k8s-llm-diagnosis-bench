@@ -1,0 +1,17 @@
+$ kubectl describe service/llm-server
+Name:                     llm-server
+Namespace:                llm
+Labels:                   <none>
+Annotations:              <none>
+Selector:                 app=llm-server
+Type:                     ClusterIP
+IP Family Policy:         SingleStack
+IP Families:              IPv4
+IP:                       10.96.65.22
+IPs:                      10.96.65.22
+Port:                     <unset>  8000/TCP
+TargetPort:               8000/TCP
+Endpoints:                10.244.2.25:8000
+Session Affinity:         None
+Internal Traffic Policy:  Cluster
+Events:                   <none>

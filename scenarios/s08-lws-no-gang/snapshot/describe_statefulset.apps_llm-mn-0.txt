@@ -1,0 +1,46 @@
+$ kubectl describe statefulset.apps/llm-mn-0
+Name:               llm-mn-0
+Namespace:          llm
+CreationTimestamp:  Sun, 06 Dec 2026 15:06:26 +0900
+Selector:           leaderworkerset.sigs.k8s.io/group-index=0,leaderworkerset.sigs.k8s.io/group-key=24905400658cd454bf11434cea67ce49809811f5,leaderworkerset.sigs.k8s.io/name=llm-mn
+Labels:             leaderworkerset.sigs.k8s.io/group-index=0
+                    leaderworkerset.sigs.k8s.io/group-key=24905400658cd454bf11434cea67ce49809811f5
+                    leaderworkerset.sigs.k8s.io/name=llm-mn
+                    leaderworkerset.sigs.k8s.io/role=worker
+                    leaderworkerset.sigs.k8s.io/template-revision-hash=79455f9696
+Annotations:        <none>
+Replicas:           1 desired | 1 total
+Update Strategy:    RollingUpdate
+  Partition:        0
+  MaxUnavailable:   1
+Pods Status:        0 Running / 1 Waiting / 0 Succeeded / 0 Failed
+Pod Template:
+  Labels:       leaderworkerset.sigs.k8s.io/group-index=0
+                leaderworkerset.sigs.k8s.io/group-key=24905400658cd454bf11434cea67ce49809811f5
+                leaderworkerset.sigs.k8s.io/name=llm-mn
+                leaderworkerset.sigs.k8s.io/template-revision-hash=79455f9696
+  Annotations:  leaderworkerset.sigs.k8s.io/leader-address: llm-mn-0.llm-mn.llm
+                leaderworkerset.sigs.k8s.io/leader-name: llm-mn-0
+                leaderworkerset.sigs.k8s.io/size: 2
+  Containers:
+   vllm-worker:
+    Image:      vllm/vllm-openai-cpu:v0.34.0-arm64
+    Port:       <none>
+    Host Port:  <none>
+    Command:
+      sh
+      -c
+      echo joining ray head at $LWS_LEADER_ADDRESS; sleep infinity
+    Requests:
+      cpu:         6
+      memory:      1Gi
+    Environment:   <none>
+    Mounts:        <none>
+  Volumes:         <none>
+  Node-Selectors:  <none>
+  Tolerations:     <none>
+Volume Claims:     <none>
+Events:
+  Type    Reason            Age   From                    Message
+  ----    ------            ----  ----                    -------
+  Normal  SuccessfulCreate  92s   statefulset-controller  Create Pod llm-mn-0-1 in StatefulSet llm-mn-0 successful

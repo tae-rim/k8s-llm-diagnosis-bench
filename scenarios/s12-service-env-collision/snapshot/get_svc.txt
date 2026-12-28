@@ -1,0 +1,4 @@
+$ kubectl get svc
+NAME         TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)    AGE
+llm-server   ClusterIP   10.96.147.3    <none>        8000/TCP   82s
+vllm         ClusterIP   10.96.205.69   <none>        8000/TCP   61s

@@ -1,0 +1,6 @@
+$ kubectl logs pod/llm-mn-0 -c vllm-leader
+Starting Ray head node for tensor-parallel group (expecting 1 worker)
+Waiting for workers to join Ray cluster: 0/1 joined (0s)
+Waiting for workers to join Ray cluster: 0/1 joined (30s)
+Waiting for workers to join Ray cluster: 0/1 joined (60s)
+Waiting for workers to join Ray cluster: 0/1 joined (90s)

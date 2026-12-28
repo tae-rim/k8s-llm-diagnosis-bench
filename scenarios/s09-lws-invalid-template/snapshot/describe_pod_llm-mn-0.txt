@@ -1,0 +1,89 @@
+$ kubectl describe pod/llm-mn-0
+Name:             llm-mn-0
+Namespace:        llm
+Priority:         0
+Service Account:  default
+Node:             repro-worker2/172.18.0.4
+Start Time:       Sun, 06 Dec 2026 15:11:50 +0900
+Labels:           app=llm-mn
+                  apps.kubernetes.io/pod-index=0
+                  controller-revision-hash=llm-mn-8fcb55df5
+                  leaderworkerset.sigs.k8s.io/group-index=0
+                  leaderworkerset.sigs.k8s.io/group-key=24905400658cd454bf11434cea67ce49809811f5
+                  leaderworkerset.sigs.k8s.io/name=llm-mn
+                  leaderworkerset.sigs.k8s.io/template-revision-hash=d88bd9684
+                  leaderworkerset.sigs.k8s.io/worker-index=0
+                  statefulset.kubernetes.io/pod-name=llm-mn-0
+Annotations:      leaderworkerset.sigs.k8s.io/size: 1
+Status:           Running
+IP:               10.244.1.12
+IPs:
+  IP:           10.244.1.12
+Controlled By:  StatefulSet/llm-mn
+Containers:
+  vllm:
+    Container ID:  containerd://9512f35f8f632aebfbd737cbbfa9151aba7e477e19b4c6b15dc141e76efb8d4c
+    Image:         vllm/vllm-openai-cpu:v0.34.0-arm64
+    Image ID:      docker.io/library/import-2026-12-06@sha256:0335e84ffe05a9d4f87ead2007b8b4167739047bd7b7e7adf74570293be0f298
+    Port:          <none>
+    Host Port:     <none>
+    Args:
+      Qwen/Qwen2.5-0.5B-Instruct
+      --max-model-len
+      2048
+      --port
+      8000
+      --enforce-eager
+    State:          Running
+      Started:      Sun, 06 Dec 2026 15:11:51 +0900
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      memory:  6Gi
+    Requests:
+      cpu:      2
+      memory:   4Gi
+    Readiness:  http-get http://:8000/health delay=0s timeout=1s period=5s #success=1 #failure=3
+    Environment:
+      LWS_LEADER_ADDRESS:      llm-mn-0.llm-mn.llm
+      LWS_GROUP_SIZE:          1
+      LWS_WORKER_INDEX:        0
+      VLLM_CPU_KVCACHE_SPACE:  1
+    Mounts:
+      /dev/shm from shm (rw)
+      /root/.cache/huggingface from hf-cache (rw)
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-j9flk (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:
+  hf-cache:
+    Type:          HostPath (bare host directory volume)
+    Path:          /var/hf-cache
+    HostPathType:  DirectoryOrCreate
+  shm:
+    Type:       EmptyDir (a temporary directory that shares a pod's lifetime)
+    Medium:     Memory
+    SizeLimit:  1Gi
+  kube-api-access-j9flk:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age                  From               Message
+  ----     ------     ----                 ----               -------
+  Normal   Scheduled  2m8s                 default-scheduler  Successfully assigned llm/llm-mn-0 to repro-worker2
+  Normal   Pulled     2m7s                 kubelet            spec.containers{vllm}: Container image "vllm/vllm-openai-cpu:v0.34.0-arm64" already present on machine and can be accessed by the pod
+  Normal   Created    2m7s                 kubelet            spec.containers{vllm}: Container created
+  Normal   Started    2m7s                 kubelet            spec.containers{vllm}: Container started
+  Warning  Unhealthy  107s (x6 over 2m7s)  kubelet            spec.containers{vllm}: Readiness probe failed: Get "http://10.244.1.12:8000/health": dial tcp 10.244.1.12:8000: connect: connection refused

@@ -1,0 +1,2 @@
+$ kubectl logs pod/llm-mn-1 -c vllm-leader --previous
+Error from server (BadRequest): previous terminated container "vllm-leader" in pod "llm-mn-1" not found

@@ -1,0 +1,4 @@
+$ kubectl get pods -o wide -n lws-system
+NAME                                     READY   STATUS    RESTARTS   AGE     IP           NODE            NOMINATED NODE   READINESS GATES
+lws-controller-manager-c85c88bf7-55ksn   1/1     Running   0          7m57s   10.244.2.6   repro-worker    <none>           <none>
+lws-controller-manager-c85c88bf7-rh485   1/1     Running   0          7m57s   10.244.1.5   repro-worker2   <none>           <none>

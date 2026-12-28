@@ -1,0 +1,27 @@
+$ kubectl get persistentvolumeclaim/model-store -o yaml
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","kind":"PersistentVolumeClaim","metadata":{"annotations":{},"name":"model-store","namespace":"llm"},"spec":{"accessModes":["ReadWriteMany"],"resources":{"requests":{"storage":"5Gi"}}}}
+    volume.beta.kubernetes.io/storage-provisioner: rancher.io/local-path
+    volume.kubernetes.io/selected-node: repro-worker2
+    volume.kubernetes.io/storage-provisioner: rancher.io/local-path
+  creationTimestamp: "2026-12-06T06:04:31Z"
+  finalizers:
+  - kubernetes.io/pvc-protection
+  name: model-store
+  namespace: llm
+  resourceVersion: "11083"
+  uid: 53bf3b8f-04d1-42af-859d-d50d550aa0d6
+spec:
+  accessModes:
+  - ReadWriteMany
+  resources:
+    requests:
+      storage: 5Gi
+  storageClassName: standard
+  volumeMode: Filesystem
+status:
+  phase: Pending

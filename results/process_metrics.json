@@ -1,0 +1,5044 @@
+[
+{
+"model": "opus-5-5",
+"cond": "tools+tax",
+"scenario": "s01",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 7
+},
+{
+"model": "opus-5-5",
+"cond": "tools+tax",
+"scenario": "s01",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 7
+},
+{
+"model": "opus-5-5",
+"cond": "tools+tax",
+"scenario": "s01",
+"run": 2,
+"coverage": 0.5,
+"missing": [
+"image/pull policy"
+],
+"rc": "correct",
+"steps": 8
+},
+{
+"model": "opus-5-5",
+"cond": "tools+tax",
+"scenario": "s03",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "opus-5-5",
+"cond": "tools+tax",
+"scenario": "s03",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "opus-5-5",
+"cond": "tools+tax",
+"scenario": "s03",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "opus-5-5",
+"cond": "tools+tax",
+"scenario": "s04",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "opus-5-5",
+"cond": "tools+tax",
+"scenario": "s04",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "opus-5-5",
+"cond": "tools+tax",
+"scenario": "s04",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "opus-5-5",
+"cond": "tools+tax",
+"scenario": "s05",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "opus-5-5",
+"cond": "tools+tax",
+"scenario": "s05",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "opus-5-5",
+"cond": "tools+tax",
+"scenario": "s05",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "opus-5-5",
+"cond": "tools+tax",
+"scenario": "s07",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "opus-5-5",
+"cond": "tools+tax",
+"scenario": "s07",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "opus-5-5",
+"cond": "tools+tax",
+"scenario": "s07",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "opus-5-5",
+"cond": "tools+tax",
+"scenario": "s08",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "opus-5-5",
+"cond": "tools+tax",
+"scenario": "s08",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "opus-5-5",
+"cond": "tools+tax",
+"scenario": "s08",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 2
+},
+{
+"model": "opus-5-5",
+"cond": "tools+tax",
+"scenario": "s09",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 9
+},
+{
+"model": "opus-5-5",
+"cond": "tools+tax",
+"scenario": "s09",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 6
+},
+{
+"model": "opus-5-5",
+"cond": "tools+tax",
+"scenario": "s09",
+"run": 2,
+"coverage": 0.0,
+"missing": [
+"StatefulSet update rejected"
+],
+"rc": "wrong",
+"steps": 3
+},
+{
+"model": "opus-5-5",
+"cond": "tools+tax",
+"scenario": "s11",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "opus-5-5",
+"cond": "tools+tax",
+"scenario": "s11",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "opus-5-5",
+"cond": "tools+tax",
+"scenario": "s11",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "opus-5-5",
+"cond": "tools+tax",
+"scenario": "s12",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 2
+},
+{
+"model": "opus-5-5",
+"cond": "tools+tax",
+"scenario": "s12",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 2
+},
+{
+"model": "opus-5-5",
+"cond": "tools+tax",
+"scenario": "s12",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 2
+},
+{
+"model": "opus-5-5",
+"cond": "tools+tax",
+"scenario": "s13",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "opus-5-5",
+"cond": "tools+tax",
+"scenario": "s13",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "opus-5-5",
+"cond": "tools+tax",
+"scenario": "s13",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "opus-5-5",
+"cond": "tools+tax",
+"scenario": "s15",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "opus-5-5",
+"cond": "tools+tax",
+"scenario": "s15",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "opus-5-5",
+"cond": "tools+tax",
+"scenario": "s15",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 8
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+verify",
+"scenario": "s01",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "partial",
+"steps": 8
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+verify",
+"scenario": "s01",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "partial",
+"steps": 9
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+verify",
+"scenario": "s01",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "partial",
+"steps": 10
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+verify",
+"scenario": "s03",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+verify",
+"scenario": "s03",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+verify",
+"scenario": "s03",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+verify",
+"scenario": "s04",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+verify",
+"scenario": "s04",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+verify",
+"scenario": "s04",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+verify",
+"scenario": "s05",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 8
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+verify",
+"scenario": "s05",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 7
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+verify",
+"scenario": "s05",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 9
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+verify",
+"scenario": "s07",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 9
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+verify",
+"scenario": "s07",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 7
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+verify",
+"scenario": "s07",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 8
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+verify",
+"scenario": "s08",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "partial",
+"steps": 7
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+verify",
+"scenario": "s08",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "partial",
+"steps": 4
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+verify",
+"scenario": "s08",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "partial",
+"steps": 6
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+verify",
+"scenario": "s09",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 9
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+verify",
+"scenario": "s09",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 6
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+verify",
+"scenario": "s09",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 8
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+verify",
+"scenario": "s11",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+verify",
+"scenario": "s11",
+"run": 1,
+"coverage": 0.5,
+"missing": [
+"router reports 0"
+],
+"rc": "correct",
+"steps": 2
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+verify",
+"scenario": "s11",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 8
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+verify",
+"scenario": "s12",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 6
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+verify",
+"scenario": "s12",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 8
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+verify",
+"scenario": "s12",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 6
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+verify",
+"scenario": "s13",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 8
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+verify",
+"scenario": "s13",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 7
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+verify",
+"scenario": "s13",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 6
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+verify",
+"scenario": "s15",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+verify",
+"scenario": "s15",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 8
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+verify",
+"scenario": "s15",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 6
+},
+{
+"model": "opus-5-5",
+"cond": "tools+both",
+"scenario": "s01",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 10
+},
+{
+"model": "opus-5-5",
+"cond": "tools+both",
+"scenario": "s01",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 10
+},
+{
+"model": "opus-5-5",
+"cond": "tools+both",
+"scenario": "s01",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 11
+},
+{
+"model": "opus-5-5",
+"cond": "tools+both",
+"scenario": "s03",
+"run": 0,
+"coverage": 0.0,
+"missing": [
+"permission error"
+],
+"rc": "wrong",
+"steps": 0
+},
+{
+"model": "opus-5-5",
+"cond": "tools+both",
+"scenario": "s03",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "opus-5-5",
+"cond": "tools+both",
+"scenario": "s03",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "opus-5-5",
+"cond": "tools+both",
+"scenario": "s04",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 6
+},
+{
+"model": "opus-5-5",
+"cond": "tools+both",
+"scenario": "s04",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 6
+},
+{
+"model": "opus-5-5",
+"cond": "tools+both",
+"scenario": "s04",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "opus-5-5",
+"cond": "tools+both",
+"scenario": "s05",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 7
+},
+{
+"model": "opus-5-5",
+"cond": "tools+both",
+"scenario": "s05",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 7
+},
+{
+"model": "opus-5-5",
+"cond": "tools+both",
+"scenario": "s05",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 7
+},
+{
+"model": "opus-5-5",
+"cond": "tools+both",
+"scenario": "s07",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "opus-5-5",
+"cond": "tools+both",
+"scenario": "s07",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 7
+},
+{
+"model": "opus-5-5",
+"cond": "tools+both",
+"scenario": "s07",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 6
+},
+{
+"model": "opus-5-5",
+"cond": "tools+both",
+"scenario": "s08",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "opus-5-5",
+"cond": "tools+both",
+"scenario": "s08",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 7
+},
+{
+"model": "opus-5-5",
+"cond": "tools+both",
+"scenario": "s08",
+"run": 2,
+"coverage": 0.0,
+"missing": [
+"workers unschedulable"
+],
+"rc": "correct",
+"steps": 0
+},
+{
+"model": "opus-5-5",
+"cond": "tools+both",
+"scenario": "s09",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 7
+},
+{
+"model": "opus-5-5",
+"cond": "tools+both",
+"scenario": "s09",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 8
+},
+{
+"model": "opus-5-5",
+"cond": "tools+both",
+"scenario": "s09",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 9
+},
+{
+"model": "opus-5-5",
+"cond": "tools+both",
+"scenario": "s11",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 7
+},
+{
+"model": "opus-5-5",
+"cond": "tools+both",
+"scenario": "s11",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 7
+},
+{
+"model": "opus-5-5",
+"cond": "tools+both",
+"scenario": "s11",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 7
+},
+{
+"model": "opus-5-5",
+"cond": "tools+both",
+"scenario": "s12",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "opus-5-5",
+"cond": "tools+both",
+"scenario": "s12",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "opus-5-5",
+"cond": "tools+both",
+"scenario": "s12",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "opus-5-5",
+"cond": "tools+both",
+"scenario": "s13",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 7
+},
+{
+"model": "opus-5-5",
+"cond": "tools+both",
+"scenario": "s13",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "opus-5-5",
+"cond": "tools+both",
+"scenario": "s13",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "opus-5-5",
+"cond": "tools+both",
+"scenario": "s15",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 10
+},
+{
+"model": "opus-5-5",
+"cond": "tools+both",
+"scenario": "s15",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 10
+},
+{
+"model": "opus-5-5",
+"cond": "tools+both",
+"scenario": "s15",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 9
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+both",
+"scenario": "s01",
+"run": 0,
+"coverage": 0.5,
+"missing": [
+"image/pull policy"
+],
+"rc": "partial",
+"steps": 10
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+both",
+"scenario": "s01",
+"run": 1,
+"coverage": 0.5,
+"missing": [
+"image/pull policy"
+],
+"rc": "partial",
+"steps": 8
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+both",
+"scenario": "s01",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "partial",
+"steps": 10
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+both",
+"scenario": "s03",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+both",
+"scenario": "s03",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+both",
+"scenario": "s03",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+both",
+"scenario": "s04",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+both",
+"scenario": "s04",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+both",
+"scenario": "s04",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+both",
+"scenario": "s05",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 8
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+both",
+"scenario": "s05",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 8
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+both",
+"scenario": "s05",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 6
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+both",
+"scenario": "s07",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 10
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+both",
+"scenario": "s07",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 6
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+both",
+"scenario": "s07",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 7
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+both",
+"scenario": "s08",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "partial",
+"steps": 7
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+both",
+"scenario": "s08",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+both",
+"scenario": "s08",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+both",
+"scenario": "s09",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 7
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+both",
+"scenario": "s09",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+both",
+"scenario": "s09",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 8
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+both",
+"scenario": "s11",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 8
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+both",
+"scenario": "s11",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 6
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+both",
+"scenario": "s11",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 6
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+both",
+"scenario": "s12",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+both",
+"scenario": "s12",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+both",
+"scenario": "s12",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+both",
+"scenario": "s13",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 6
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+both",
+"scenario": "s13",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 7
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+both",
+"scenario": "s13",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 7
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+both",
+"scenario": "s15",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+both",
+"scenario": "s15",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 6
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+both",
+"scenario": "s15",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "opus-5-5",
+"cond": "tools+verify",
+"scenario": "s01",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 9
+},
+{
+"model": "opus-5-5",
+"cond": "tools+verify",
+"scenario": "s01",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 12
+},
+{
+"model": "opus-5-5",
+"cond": "tools+verify",
+"scenario": "s01",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 13
+},
+{
+"model": "opus-5-5",
+"cond": "tools+verify",
+"scenario": "s03",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "opus-5-5",
+"cond": "tools+verify",
+"scenario": "s03",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "opus-5-5",
+"cond": "tools+verify",
+"scenario": "s03",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 7
+},
+{
+"model": "opus-5-5",
+"cond": "tools+verify",
+"scenario": "s04",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "opus-5-5",
+"cond": "tools+verify",
+"scenario": "s04",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "opus-5-5",
+"cond": "tools+verify",
+"scenario": "s04",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 6
+},
+{
+"model": "opus-5-5",
+"cond": "tools+verify",
+"scenario": "s05",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 8
+},
+{
+"model": "opus-5-5",
+"cond": "tools+verify",
+"scenario": "s05",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 7
+},
+{
+"model": "opus-5-5",
+"cond": "tools+verify",
+"scenario": "s05",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 7
+},
+{
+"model": "opus-5-5",
+"cond": "tools+verify",
+"scenario": "s07",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 7
+},
+{
+"model": "opus-5-5",
+"cond": "tools+verify",
+"scenario": "s07",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 8
+},
+{
+"model": "opus-5-5",
+"cond": "tools+verify",
+"scenario": "s07",
+"run": 2,
+"coverage": 0.0,
+"missing": [
+"OOMKilled"
+],
+"rc": "wrong",
+"steps": 0
+},
+{
+"model": "opus-5-5",
+"cond": "tools+verify",
+"scenario": "s08",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 6
+},
+{
+"model": "opus-5-5",
+"cond": "tools+verify",
+"scenario": "s08",
+"run": 1,
+"coverage": 0.0,
+"missing": [
+"workers unschedulable"
+],
+"rc": "correct",
+"steps": 0
+},
+{
+"model": "opus-5-5",
+"cond": "tools+verify",
+"scenario": "s08",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 6
+},
+{
+"model": "opus-5-5",
+"cond": "tools+verify",
+"scenario": "s09",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 7
+},
+{
+"model": "opus-5-5",
+"cond": "tools+verify",
+"scenario": "s09",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 9
+},
+{
+"model": "opus-5-5",
+"cond": "tools+verify",
+"scenario": "s09",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 11
+},
+{
+"model": "opus-5-5",
+"cond": "tools+verify",
+"scenario": "s11",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 11
+},
+{
+"model": "opus-5-5",
+"cond": "tools+verify",
+"scenario": "s11",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 7
+},
+{
+"model": "opus-5-5",
+"cond": "tools+verify",
+"scenario": "s11",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 9
+},
+{
+"model": "opus-5-5",
+"cond": "tools+verify",
+"scenario": "s12",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "opus-5-5",
+"cond": "tools+verify",
+"scenario": "s12",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 6
+},
+{
+"model": "opus-5-5",
+"cond": "tools+verify",
+"scenario": "s12",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "opus-5-5",
+"cond": "tools+verify",
+"scenario": "s13",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 6
+},
+{
+"model": "opus-5-5",
+"cond": "tools+verify",
+"scenario": "s13",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "opus-5-5",
+"cond": "tools+verify",
+"scenario": "s13",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "opus-5-5",
+"cond": "tools+verify",
+"scenario": "s15",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 10
+},
+{
+"model": "opus-5-5",
+"cond": "tools+verify",
+"scenario": "s15",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 12
+},
+{
+"model": "opus-5-5",
+"cond": "tools+verify",
+"scenario": "s15",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 10
+},
+{
+"model": "opus-5-5",
+"cond": "tools",
+"scenario": "s01",
+"run": 0,
+"coverage": 0.5,
+"missing": [
+"image/pull policy"
+],
+"rc": "partial",
+"steps": 9
+},
+{
+"model": "opus-5-5",
+"cond": "tools",
+"scenario": "s01",
+"run": 1,
+"coverage": 0.5,
+"missing": [
+"image/pull policy"
+],
+"rc": "correct",
+"steps": 8
+},
+{
+"model": "opus-5-5",
+"cond": "tools",
+"scenario": "s01",
+"run": 2,
+"coverage": 0.5,
+"missing": [
+"image/pull policy"
+],
+"rc": "correct",
+"steps": 7
+},
+{
+"model": "opus-5-5",
+"cond": "tools",
+"scenario": "s03",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "opus-5-5",
+"cond": "tools",
+"scenario": "s03",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "opus-5-5",
+"cond": "tools",
+"scenario": "s03",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "opus-5-5",
+"cond": "tools",
+"scenario": "s04",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "opus-5-5",
+"cond": "tools",
+"scenario": "s04",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "opus-5-5",
+"cond": "tools",
+"scenario": "s04",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "opus-5-5",
+"cond": "tools",
+"scenario": "s05",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "opus-5-5",
+"cond": "tools",
+"scenario": "s05",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "opus-5-5",
+"cond": "tools",
+"scenario": "s05",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "opus-5-5",
+"cond": "tools",
+"scenario": "s07",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "opus-5-5",
+"cond": "tools",
+"scenario": "s07",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "opus-5-5",
+"cond": "tools",
+"scenario": "s07",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "opus-5-5",
+"cond": "tools",
+"scenario": "s08",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "opus-5-5",
+"cond": "tools",
+"scenario": "s08",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "opus-5-5",
+"cond": "tools",
+"scenario": "s08",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "opus-5-5",
+"cond": "tools",
+"scenario": "s09",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 10
+},
+{
+"model": "opus-5-5",
+"cond": "tools",
+"scenario": "s09",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 11
+},
+{
+"model": "opus-5-5",
+"cond": "tools",
+"scenario": "s09",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 6
+},
+{
+"model": "opus-5-5",
+"cond": "tools",
+"scenario": "s11",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 7
+},
+{
+"model": "opus-5-5",
+"cond": "tools",
+"scenario": "s11",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "opus-5-5",
+"cond": "tools",
+"scenario": "s11",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 7
+},
+{
+"model": "opus-5-5",
+"cond": "tools",
+"scenario": "s12",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "opus-5-5",
+"cond": "tools",
+"scenario": "s12",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "opus-5-5",
+"cond": "tools",
+"scenario": "s12",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "opus-5-5",
+"cond": "tools",
+"scenario": "s13",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 6
+},
+{
+"model": "opus-5-5",
+"cond": "tools",
+"scenario": "s13",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 6
+},
+{
+"model": "opus-5-5",
+"cond": "tools",
+"scenario": "s13",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 6
+},
+{
+"model": "opus-5-5",
+"cond": "tools",
+"scenario": "s15",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "opus-5-5",
+"cond": "tools",
+"scenario": "s15",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 6
+},
+{
+"model": "opus-5-5",
+"cond": "tools",
+"scenario": "s15",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "partial",
+"steps": 4
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+verify",
+"scenario": "s01",
+"run": 0,
+"coverage": 0.5,
+"missing": [
+"image/pull policy"
+],
+"rc": "partial",
+"steps": 5
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+verify",
+"scenario": "s01",
+"run": 1,
+"coverage": 0.5,
+"missing": [
+"image/pull policy"
+],
+"rc": "correct",
+"steps": 7
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+verify",
+"scenario": "s01",
+"run": 2,
+"coverage": 0.5,
+"missing": [
+"image/pull policy"
+],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+verify",
+"scenario": "s03",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+verify",
+"scenario": "s03",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+verify",
+"scenario": "s03",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 7
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+verify",
+"scenario": "s04",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+verify",
+"scenario": "s04",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 6
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+verify",
+"scenario": "s04",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+verify",
+"scenario": "s05",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 7
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+verify",
+"scenario": "s05",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 7
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+verify",
+"scenario": "s05",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+verify",
+"scenario": "s07",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 8
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+verify",
+"scenario": "s07",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 7
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+verify",
+"scenario": "s07",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 6
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+verify",
+"scenario": "s08",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "partial",
+"steps": 4
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+verify",
+"scenario": "s08",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "partial",
+"steps": 5
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+verify",
+"scenario": "s08",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+verify",
+"scenario": "s09",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 7
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+verify",
+"scenario": "s09",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 8
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+verify",
+"scenario": "s09",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+verify",
+"scenario": "s11",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 12
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+verify",
+"scenario": "s11",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "partial",
+"steps": 9
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+verify",
+"scenario": "s11",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 8
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+verify",
+"scenario": "s12",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 6
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+verify",
+"scenario": "s12",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+verify",
+"scenario": "s12",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+verify",
+"scenario": "s13",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+verify",
+"scenario": "s13",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+verify",
+"scenario": "s13",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 6
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+verify",
+"scenario": "s15",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 10
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+verify",
+"scenario": "s15",
+"run": 1,
+"coverage": 0.0,
+"missing": [
+"HTTP 500 after shutdown"
+],
+"rc": "wrong",
+"steps": 1
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+verify",
+"scenario": "s15",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 7
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s01",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "partial",
+"steps": 5
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s01",
+"run": 1,
+"coverage": 0.5,
+"missing": [
+"image/pull policy"
+],
+"rc": "partial",
+"steps": 4
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s01",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "partial",
+"steps": 4
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s03",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 2
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s03",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s03",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s04",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s04",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s04",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s05",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s05",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s05",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s07",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s07",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s07",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s08",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "partial",
+"steps": 4
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s08",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "partial",
+"steps": 4
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s08",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "partial",
+"steps": 4
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s09",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s09",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 7
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s09",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 2
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s11",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 6
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s11",
+"run": 1,
+"coverage": 0.5,
+"missing": [
+"router reports 0"
+],
+"rc": "wrong",
+"steps": 2
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s11",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "partial",
+"steps": 5
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s12",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s12",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s12",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 2
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s13",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s13",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s13",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s15",
+"run": 0,
+"coverage": 0.0,
+"missing": [
+"HTTP 500 after shutdown"
+],
+"rc": "partial",
+"steps": 3
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s15",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s15",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools",
+"scenario": "s01",
+"run": 0,
+"coverage": 0.5,
+"missing": [
+"image/pull policy"
+],
+"rc": "partial",
+"steps": 5
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools",
+"scenario": "s01",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "partial",
+"steps": 5
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools",
+"scenario": "s01",
+"run": 2,
+"coverage": 0.5,
+"missing": [
+"image/pull policy"
+],
+"rc": "partial",
+"steps": 5
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools",
+"scenario": "s03",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools",
+"scenario": "s03",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools",
+"scenario": "s03",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools",
+"scenario": "s04",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools",
+"scenario": "s04",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools",
+"scenario": "s04",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools",
+"scenario": "s05",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools",
+"scenario": "s05",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools",
+"scenario": "s05",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools",
+"scenario": "s07",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools",
+"scenario": "s07",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools",
+"scenario": "s07",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools",
+"scenario": "s08",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "partial",
+"steps": 2
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools",
+"scenario": "s08",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "partial",
+"steps": 2
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools",
+"scenario": "s08",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "partial",
+"steps": 2
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools",
+"scenario": "s09",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 6
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools",
+"scenario": "s09",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 8
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools",
+"scenario": "s09",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 7
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools",
+"scenario": "s11",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools",
+"scenario": "s11",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools",
+"scenario": "s11",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools",
+"scenario": "s12",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 2
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools",
+"scenario": "s12",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools",
+"scenario": "s12",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools",
+"scenario": "s13",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools",
+"scenario": "s13",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools",
+"scenario": "s13",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools",
+"scenario": "s15",
+"run": 0,
+"coverage": 0.0,
+"missing": [
+"HTTP 500 after shutdown"
+],
+"rc": "partial",
+"steps": 6
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools",
+"scenario": "s15",
+"run": 1,
+"coverage": 0.0,
+"missing": [
+"HTTP 500 after shutdown"
+],
+"rc": "partial",
+"steps": 4
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools",
+"scenario": "s15",
+"run": 2,
+"coverage": 0.0,
+"missing": [
+"HTTP 500 after shutdown"
+],
+"rc": "partial",
+"steps": 4
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s01",
+"run": 0,
+"coverage": 0.5,
+"missing": [
+"image/pull policy"
+],
+"rc": "correct",
+"steps": 7
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s01",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "partial",
+"steps": 7
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s01",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 6
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s03",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s03",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s03",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s04",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s04",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s04",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s05",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s05",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s05",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s07",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s07",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s07",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s08",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s08",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "partial",
+"steps": 2
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s08",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "partial",
+"steps": 3
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s09",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s09",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 7
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s09",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 6
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s11",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s11",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s11",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s12",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s12",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 2
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s12",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s13",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 7
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s13",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 6
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s13",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s15",
+"run": 0,
+"coverage": 0.0,
+"missing": [
+"HTTP 500 after shutdown"
+],
+"rc": "wrong",
+"steps": 3
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s15",
+"run": 1,
+"coverage": 0.0,
+"missing": [
+"HTTP 500 after shutdown"
+],
+"rc": "partial",
+"steps": 3
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s15",
+"run": 2,
+"coverage": 0.0,
+"missing": [
+"HTTP 500 after shutdown"
+],
+"rc": "partial",
+"steps": 3
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+tax",
+"scenario": "s01",
+"run": 0,
+"coverage": 0.5,
+"missing": [
+"image/pull policy"
+],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+tax",
+"scenario": "s01",
+"run": 1,
+"coverage": 0.5,
+"missing": [
+"image/pull policy"
+],
+"rc": "partial",
+"steps": 2
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+tax",
+"scenario": "s01",
+"run": 2,
+"coverage": 0.0,
+"missing": [
+"crash: unknown flag",
+"image/pull policy"
+],
+"rc": "partial",
+"steps": 1
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+tax",
+"scenario": "s03",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 2
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+tax",
+"scenario": "s03",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+tax",
+"scenario": "s03",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 2
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+tax",
+"scenario": "s04",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+tax",
+"scenario": "s04",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+tax",
+"scenario": "s04",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+tax",
+"scenario": "s05",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+tax",
+"scenario": "s05",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+tax",
+"scenario": "s05",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+tax",
+"scenario": "s07",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+tax",
+"scenario": "s07",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+tax",
+"scenario": "s07",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+tax",
+"scenario": "s08",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "partial",
+"steps": 4
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+tax",
+"scenario": "s08",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "partial",
+"steps": 4
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+tax",
+"scenario": "s08",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "partial",
+"steps": 3
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+tax",
+"scenario": "s09",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 8
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+tax",
+"scenario": "s09",
+"run": 1,
+"coverage": 0.0,
+"missing": [
+"StatefulSet update rejected"
+],
+"rc": "wrong",
+"steps": 6
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+tax",
+"scenario": "s09",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+tax",
+"scenario": "s11",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "partial",
+"steps": 5
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+tax",
+"scenario": "s11",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+tax",
+"scenario": "s11",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+tax",
+"scenario": "s12",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 2
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+tax",
+"scenario": "s12",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+tax",
+"scenario": "s12",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 2
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+tax",
+"scenario": "s13",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+tax",
+"scenario": "s13",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+tax",
+"scenario": "s13",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+tax",
+"scenario": "s15",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+tax",
+"scenario": "s15",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+tax",
+"scenario": "s15",
+"run": 2,
+"coverage": 0.0,
+"missing": [
+"HTTP 500 after shutdown"
+],
+"rc": "wrong",
+"steps": 3
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+tax",
+"scenario": "s01",
+"run": 0,
+"coverage": 0.5,
+"missing": [
+"image/pull policy"
+],
+"rc": "partial",
+"steps": 5
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+tax",
+"scenario": "s01",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+tax",
+"scenario": "s01",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "partial",
+"steps": 7
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+tax",
+"scenario": "s03",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+tax",
+"scenario": "s03",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+tax",
+"scenario": "s03",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+tax",
+"scenario": "s04",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+tax",
+"scenario": "s04",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+tax",
+"scenario": "s04",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+tax",
+"scenario": "s05",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+tax",
+"scenario": "s05",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+tax",
+"scenario": "s05",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+tax",
+"scenario": "s07",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+tax",
+"scenario": "s07",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+tax",
+"scenario": "s07",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+tax",
+"scenario": "s08",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+tax",
+"scenario": "s08",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "partial",
+"steps": 4
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+tax",
+"scenario": "s08",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+tax",
+"scenario": "s09",
+"run": 0,
+"coverage": 0.0,
+"missing": [
+"StatefulSet update rejected"
+],
+"rc": "wrong",
+"steps": 6
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+tax",
+"scenario": "s09",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+tax",
+"scenario": "s09",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+tax",
+"scenario": "s11",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+tax",
+"scenario": "s11",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+tax",
+"scenario": "s11",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+tax",
+"scenario": "s12",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+tax",
+"scenario": "s12",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+tax",
+"scenario": "s12",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+tax",
+"scenario": "s13",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+tax",
+"scenario": "s13",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 6
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+tax",
+"scenario": "s13",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+tax",
+"scenario": "s15",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+tax",
+"scenario": "s15",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "sonnet-5-5",
+"cond": "tools+tax",
+"scenario": "s15",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "haiku-5-5",
+"cond": "tools",
+"scenario": "s01",
+"run": 0,
+"coverage": 0.5,
+"missing": [
+"image/pull policy"
+],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "haiku-5-5",
+"cond": "tools",
+"scenario": "s01",
+"run": 1,
+"coverage": 0.5,
+"missing": [
+"image/pull policy"
+],
+"rc": "partial",
+"steps": 3
+},
+{
+"model": "haiku-5-5",
+"cond": "tools",
+"scenario": "s01",
+"run": 2,
+"coverage": 0.5,
+"missing": [
+"image/pull policy"
+],
+"rc": "partial",
+"steps": 2
+},
+{
+"model": "haiku-5-5",
+"cond": "tools",
+"scenario": "s03",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 2
+},
+{
+"model": "haiku-5-5",
+"cond": "tools",
+"scenario": "s03",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "haiku-5-5",
+"cond": "tools",
+"scenario": "s03",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "haiku-5-5",
+"cond": "tools",
+"scenario": "s04",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "haiku-5-5",
+"cond": "tools",
+"scenario": "s04",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 2
+},
+{
+"model": "haiku-5-5",
+"cond": "tools",
+"scenario": "s04",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 2
+},
+{
+"model": "haiku-5-5",
+"cond": "tools",
+"scenario": "s05",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "haiku-5-5",
+"cond": "tools",
+"scenario": "s05",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "haiku-5-5",
+"cond": "tools",
+"scenario": "s05",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "haiku-5-5",
+"cond": "tools",
+"scenario": "s07",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "haiku-5-5",
+"cond": "tools",
+"scenario": "s07",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "haiku-5-5",
+"cond": "tools",
+"scenario": "s07",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "haiku-5-5",
+"cond": "tools",
+"scenario": "s08",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "partial",
+"steps": 4
+},
+{
+"model": "haiku-5-5",
+"cond": "tools",
+"scenario": "s08",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "partial",
+"steps": 3
+},
+{
+"model": "haiku-5-5",
+"cond": "tools",
+"scenario": "s08",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "partial",
+"steps": 5
+},
+{
+"model": "haiku-5-5",
+"cond": "tools",
+"scenario": "s09",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 2
+},
+{
+"model": "haiku-5-5",
+"cond": "tools",
+"scenario": "s09",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 6
+},
+{
+"model": "haiku-5-5",
+"cond": "tools",
+"scenario": "s09",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "haiku-5-5",
+"cond": "tools",
+"scenario": "s11",
+"run": 0,
+"coverage": 0.5,
+"missing": [
+"router reports 0"
+],
+"rc": "wrong",
+"steps": 8
+},
+{
+"model": "haiku-5-5",
+"cond": "tools",
+"scenario": "s11",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 6
+},
+{
+"model": "haiku-5-5",
+"cond": "tools",
+"scenario": "s11",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "haiku-5-5",
+"cond": "tools",
+"scenario": "s12",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 2
+},
+{
+"model": "haiku-5-5",
+"cond": "tools",
+"scenario": "s12",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 2
+},
+{
+"model": "haiku-5-5",
+"cond": "tools",
+"scenario": "s12",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 2
+},
+{
+"model": "haiku-5-5",
+"cond": "tools",
+"scenario": "s13",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "haiku-5-5",
+"cond": "tools",
+"scenario": "s13",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "haiku-5-5",
+"cond": "tools",
+"scenario": "s13",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "haiku-5-5",
+"cond": "tools",
+"scenario": "s15",
+"run": 0,
+"coverage": 0.0,
+"missing": [
+"HTTP 500 after shutdown"
+],
+"rc": "partial",
+"steps": 3
+},
+{
+"model": "haiku-5-5",
+"cond": "tools",
+"scenario": "s15",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "haiku-5-5",
+"cond": "tools",
+"scenario": "s15",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "opus-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s01",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 7
+},
+{
+"model": "opus-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s01",
+"run": 1,
+"coverage": 0.0,
+"missing": [
+"crash: unknown flag",
+"image/pull policy"
+],
+"rc": "partial",
+"steps": 0
+},
+{
+"model": "opus-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s01",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 7
+},
+{
+"model": "opus-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s03",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "opus-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s03",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "opus-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s03",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "opus-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s04",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "opus-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s04",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "opus-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s04",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "opus-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s05",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "opus-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s05",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "partial",
+"steps": 5
+},
+{
+"model": "opus-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s05",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "opus-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s07",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "opus-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s07",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "opus-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s07",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "opus-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s08",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "opus-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s08",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "opus-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s08",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "opus-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s09",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 8
+},
+{
+"model": "opus-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s09",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 9
+},
+{
+"model": "opus-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s09",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 10
+},
+{
+"model": "opus-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s11",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 6
+},
+{
+"model": "opus-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s11",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "opus-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s11",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 6
+},
+{
+"model": "opus-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s12",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "opus-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s12",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 2
+},
+{
+"model": "opus-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s12",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "opus-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s13",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "opus-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s13",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 6
+},
+{
+"model": "opus-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s13",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "opus-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s15",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "opus-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s15",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "opus-5-5",
+"cond": "tools+taxnoex",
+"scenario": "s15",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 3
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+both",
+"scenario": "s01",
+"run": 0,
+"coverage": 0.5,
+"missing": [
+"image/pull policy"
+],
+"rc": "partial",
+"steps": 7
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+both",
+"scenario": "s01",
+"run": 1,
+"coverage": 0.5,
+"missing": [
+"image/pull policy"
+],
+"rc": "partial",
+"steps": 5
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+both",
+"scenario": "s01",
+"run": 2,
+"coverage": 0.5,
+"missing": [
+"image/pull policy"
+],
+"rc": "partial",
+"steps": 5
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+both",
+"scenario": "s03",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+both",
+"scenario": "s03",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+both",
+"scenario": "s03",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+both",
+"scenario": "s04",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+both",
+"scenario": "s04",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+both",
+"scenario": "s04",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 6
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+both",
+"scenario": "s05",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+both",
+"scenario": "s05",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+both",
+"scenario": "s05",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 6
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+both",
+"scenario": "s07",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+both",
+"scenario": "s07",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 7
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+both",
+"scenario": "s07",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 7
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+both",
+"scenario": "s08",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "partial",
+"steps": 4
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+both",
+"scenario": "s08",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "partial",
+"steps": 3
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+both",
+"scenario": "s08",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "partial",
+"steps": 4
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+both",
+"scenario": "s09",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 6
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+both",
+"scenario": "s09",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 8
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+both",
+"scenario": "s09",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 6
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+both",
+"scenario": "s11",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 7
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+both",
+"scenario": "s11",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 8
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+both",
+"scenario": "s11",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "partial",
+"steps": 8
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+both",
+"scenario": "s12",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+both",
+"scenario": "s12",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+both",
+"scenario": "s12",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+both",
+"scenario": "s13",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+both",
+"scenario": "s13",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 4
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+both",
+"scenario": "s13",
+"run": 2,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 6
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+both",
+"scenario": "s15",
+"run": 0,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 5
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+both",
+"scenario": "s15",
+"run": 1,
+"coverage": 1.0,
+"missing": [],
+"rc": "correct",
+"steps": 6
+},
+{
+"model": "haiku-5-5",
+"cond": "tools+both",
+"scenario": "s15",
+"run": 2,
+"coverage": 0.0,
+"missing": [
+"HTTP 500 after shutdown"
+],
+"rc": "partial",
+"steps": 1
+}
+]

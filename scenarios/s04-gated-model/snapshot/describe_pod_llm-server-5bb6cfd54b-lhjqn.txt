@@ -1,0 +1,84 @@
+$ kubectl describe pod/llm-server-5bb6cfd54b-lhjqn
+Name:             llm-server-5bb6cfd54b-lhjqn
+Namespace:        llm
+Priority:         0
+Service Account:  default
+Node:             repro-worker2/172.18.0.4
+Start Time:       Sun, 06 Dec 2026 15:00:05 +0900
+Labels:           app=llm-server
+                  pod-template-hash=5bb6cfd54b
+Annotations:      <none>
+Status:           Running
+IP:               10.244.1.6
+IPs:
+  IP:           10.244.1.6
+Controlled By:  ReplicaSet/llm-server-5bb6cfd54b
+Containers:
+  vllm:
+    Container ID:  containerd://10800273a951b187a3dd17d7ef51e29bfab5087d8f41f07232154dfcc8f6b5d5
+    Image:         vllm/vllm-openai-cpu:v0.34.0-arm64
+    Image ID:      docker.io/library/import-2026-12-06@sha256:0335e84ffe05a9d4f87ead2007b8b4167739047bd7b7e7adf74570293be0f298
+    Port:          8000/TCP
+    Host Port:     0/TCP
+    Args:
+      Qwen/Qwen2.5-0.5B-Instruct
+      --max-model-len
+      2048
+      --port
+      8000
+      --enforce-eager
+    State:          Running
+      Started:      Sun, 06 Dec 2026 15:00:05 +0900
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      memory:  6Gi
+    Requests:
+      cpu:      2
+      memory:   4Gi
+    Readiness:  http-get http://:8000/health delay=0s timeout=1s period=5s #success=1 #failure=3
+    Environment:
+      VLLM_CPU_KVCACHE_SPACE:  1
+    Mounts:
+      /dev/shm from shm (rw)
+      /root/.cache/huggingface from hf-cache (rw)
+      /root/.cache/vllm from vllm-cache (rw)
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-bzgvk (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:
+  hf-cache:
+    Type:          HostPath (bare host directory volume)
+    Path:          /var/hf-cache
+    HostPathType:  DirectoryOrCreate
+  vllm-cache:
+    Type:          HostPath (bare host directory volume)
+    Path:          /var/vllm-cache
+    HostPathType:  DirectoryOrCreate
+  shm:
+    Type:       EmptyDir (a temporary directory that shares a pod's lifetime)
+    Medium:     Memory
+    SizeLimit:  1Gi
+  kube-api-access-bzgvk:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age                From               Message
+  ----     ------     ----               ----               -------
+  Normal   Scheduled  48s                default-scheduler  Successfully assigned llm/llm-server-5bb6cfd54b-lhjqn to repro-worker2
+  Normal   Pulled     48s                kubelet            spec.containers{vllm}: Container image "vllm/vllm-openai-cpu:v0.34.0-arm64" already present on machine and can be accessed by the pod
+  Normal   Created    48s                kubelet            spec.containers{vllm}: Container created
+  Normal   Started    48s                kubelet            spec.containers{vllm}: Container started
+  Warning  Unhealthy  32s (x5 over 48s)  kubelet            spec.containers{vllm}: Readiness probe failed: Get "http://10.244.1.6:8000/health": dial tcp 10.244.1.6:8000: connect: connection refused

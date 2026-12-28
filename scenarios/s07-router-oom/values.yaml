@@ -1,0 +1,10 @@
+# chart 0.1.9 defaults, except: local relabeled router image (amd64 under Rosetta) pinned to the node that has it
+routerSpec:
+  repository: local/lmstack-router
+  tag: 0.1.9.dev11-relabel
+  imagePullPolicy: IfNotPresent
+  nodeSelectorTerms:
+    - matchExpressions:
+        - {key: kubernetes.io/hostname, operator: In, values: [repro-worker]}
+servingEngineSpec:
+  enableEngine: false

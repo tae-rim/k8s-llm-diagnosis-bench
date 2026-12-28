@@ -1,0 +1,301 @@
+$ kubectl logs pod/lws-controller-manager-c85c88bf7-rh485 -c manager
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:481
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:12:16Z	ERROR	Reconciler error	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "ff959bcc-cafa-451d-b370-557507e18afc", "error": "StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:497
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:12:16Z	DEBUG	events	Event occurred	{"object": {"name":"llm-mn","namespace":"llm"}, "kind": "LeaderWorkerSet", "apiVersion": "leaderworkerset.x-k8s.io/v1", "type": "Warning", "reason": "FailedUpdate", "action": "Update", "note": "Failed to update leader statefulset llm-mn: StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+2026-12-06T06:12:16Z	DEBUG	events	Event occurred	{"object": {"name":"llm-mn","namespace":"llm"}, "kind": "LeaderWorkerSet", "apiVersion": "leaderworkerset.x-k8s.io/v1", "type": "Normal", "reason": "CreatingRevision", "action": "Create", "note": "Creating revision with key 78ccfcdddf for updated LWS"}
+2026-12-06T06:12:16Z	ERROR	Using server side apply to update leader statefulset	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "e6180475-4308-4882-8056-0710f0da1294", "leaderworkerset": {"name":"llm-mn","namespace":"llm"}, "error": "StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+sigs.k8s.io/lws/pkg/controllers.(*LeaderWorkerSetReconciler).SSAWithStatefulset
+	/workspace/pkg/controllers/leaderworkerset_controller.go:702
+sigs.k8s.io/lws/pkg/controllers.(*LeaderWorkerSetReconciler).Reconcile
+	/workspace/pkg/controllers/leaderworkerset_controller.go:233
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Reconcile
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:223
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:481
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:12:16Z	ERROR	Reconciler error	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "e6180475-4308-4882-8056-0710f0da1294", "error": "StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:497
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:12:16Z	DEBUG	events	Event occurred	{"object": {"name":"llm-mn","namespace":"llm"}, "kind": "LeaderWorkerSet", "apiVersion": "leaderworkerset.x-k8s.io/v1", "type": "Warning", "reason": "FailedUpdate", "action": "Update", "note": "Failed to update leader statefulset llm-mn: StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+2026-12-06T06:12:16Z	DEBUG	events	Event occurred	{"object": {"name":"llm-mn","namespace":"llm"}, "kind": "LeaderWorkerSet", "apiVersion": "leaderworkerset.x-k8s.io/v1", "type": "Normal", "reason": "CreatingRevision", "action": "Create", "note": "Creating revision with key 78ccfcdddf for updated LWS"}
+2026-12-06T06:12:16Z	ERROR	Using server side apply to update leader statefulset	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "dbfae868-db02-4225-b0bd-fc7e6ba93c41", "leaderworkerset": {"name":"llm-mn","namespace":"llm"}, "error": "StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+sigs.k8s.io/lws/pkg/controllers.(*LeaderWorkerSetReconciler).SSAWithStatefulset
+	/workspace/pkg/controllers/leaderworkerset_controller.go:702
+sigs.k8s.io/lws/pkg/controllers.(*LeaderWorkerSetReconciler).Reconcile
+	/workspace/pkg/controllers/leaderworkerset_controller.go:233
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Reconcile
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:223
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:481
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:12:16Z	ERROR	Reconciler error	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "dbfae868-db02-4225-b0bd-fc7e6ba93c41", "error": "StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:497
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:12:16Z	DEBUG	events	Event occurred	{"object": {"name":"llm-mn","namespace":"llm"}, "kind": "LeaderWorkerSet", "apiVersion": "leaderworkerset.x-k8s.io/v1", "type": "Warning", "reason": "FailedUpdate", "action": "Update", "note": "Failed to update leader statefulset llm-mn: StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+2026-12-06T06:12:17Z	DEBUG	events	Event occurred	{"object": {"name":"llm-mn","namespace":"llm"}, "kind": "LeaderWorkerSet", "apiVersion": "leaderworkerset.x-k8s.io/v1", "type": "Normal", "reason": "CreatingRevision", "action": "Create", "note": "Creating revision with key 78ccfcdddf for updated LWS"}
+2026-12-06T06:12:17Z	ERROR	Using server side apply to update leader statefulset	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "ae9b1518-8ac9-493e-a8ee-97bc73293cfb", "leaderworkerset": {"name":"llm-mn","namespace":"llm"}, "error": "StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+sigs.k8s.io/lws/pkg/controllers.(*LeaderWorkerSetReconciler).SSAWithStatefulset
+	/workspace/pkg/controllers/leaderworkerset_controller.go:702
+sigs.k8s.io/lws/pkg/controllers.(*LeaderWorkerSetReconciler).Reconcile
+	/workspace/pkg/controllers/leaderworkerset_controller.go:233
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Reconcile
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:223
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:481
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:12:17Z	ERROR	Reconciler error	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "ae9b1518-8ac9-493e-a8ee-97bc73293cfb", "error": "StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:497
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:12:17Z	DEBUG	events	Event occurred	{"object": {"name":"llm-mn","namespace":"llm"}, "kind": "LeaderWorkerSet", "apiVersion": "leaderworkerset.x-k8s.io/v1", "type": "Warning", "reason": "FailedUpdate", "action": "Update", "note": "Failed to update leader statefulset llm-mn: StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+2026-12-06T06:12:17Z	DEBUG	events	Event occurred	{"object": {"name":"llm-mn","namespace":"llm"}, "kind": "LeaderWorkerSet", "apiVersion": "leaderworkerset.x-k8s.io/v1", "type": "Normal", "reason": "CreatingRevision", "action": "Create", "note": "Creating revision with key 78ccfcdddf for updated LWS"}
+2026-12-06T06:12:17Z	ERROR	Using server side apply to update leader statefulset	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "a9ab3a19-ffb0-485d-b5d1-30dfb8377d5b", "leaderworkerset": {"name":"llm-mn","namespace":"llm"}, "error": "StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+sigs.k8s.io/lws/pkg/controllers.(*LeaderWorkerSetReconciler).SSAWithStatefulset
+	/workspace/pkg/controllers/leaderworkerset_controller.go:702
+sigs.k8s.io/lws/pkg/controllers.(*LeaderWorkerSetReconciler).Reconcile
+	/workspace/pkg/controllers/leaderworkerset_controller.go:233
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Reconcile
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:223
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:481
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:12:17Z	ERROR	Reconciler error	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "a9ab3a19-ffb0-485d-b5d1-30dfb8377d5b", "error": "StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:497
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:12:17Z	DEBUG	events	Event occurred	{"object": {"name":"llm-mn","namespace":"llm"}, "kind": "LeaderWorkerSet", "apiVersion": "leaderworkerset.x-k8s.io/v1", "type": "Warning", "reason": "FailedUpdate", "action": "Update", "note": "Failed to update leader statefulset llm-mn: StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+2026-12-06T06:12:17Z	DEBUG	events	Event occurred	{"object": {"name":"llm-mn","namespace":"llm"}, "kind": "LeaderWorkerSet", "apiVersion": "leaderworkerset.x-k8s.io/v1", "type": "Normal", "reason": "CreatingRevision", "action": "Create", "note": "Creating revision with key 78ccfcdddf for updated LWS"}
+2026-12-06T06:12:17Z	ERROR	Using server side apply to update leader statefulset	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "c011bca7-7772-4fee-99f2-39be40c4b194", "leaderworkerset": {"name":"llm-mn","namespace":"llm"}, "error": "StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+sigs.k8s.io/lws/pkg/controllers.(*LeaderWorkerSetReconciler).SSAWithStatefulset
+	/workspace/pkg/controllers/leaderworkerset_controller.go:702
+sigs.k8s.io/lws/pkg/controllers.(*LeaderWorkerSetReconciler).Reconcile
+	/workspace/pkg/controllers/leaderworkerset_controller.go:233
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Reconcile
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:223
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:481
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:12:17Z	ERROR	Reconciler error	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "c011bca7-7772-4fee-99f2-39be40c4b194", "error": "StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:497
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:12:17Z	DEBUG	events	Event occurred	{"object": {"name":"llm-mn","namespace":"llm"}, "kind": "LeaderWorkerSet", "apiVersion": "leaderworkerset.x-k8s.io/v1", "type": "Warning", "reason": "FailedUpdate", "action": "Update", "note": "Failed to update leader statefulset llm-mn: StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+2026-12-06T06:12:17Z	DEBUG	events	Event occurred	{"object": {"name":"llm-mn","namespace":"llm"}, "kind": "LeaderWorkerSet", "apiVersion": "leaderworkerset.x-k8s.io/v1", "type": "Normal", "reason": "CreatingRevision", "action": "Create", "note": "Creating revision with key 78ccfcdddf for updated LWS"}
+2026-12-06T06:12:17Z	ERROR	Using server side apply to update leader statefulset	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "99a17748-1aca-4491-a39e-e20ccdb18950", "leaderworkerset": {"name":"llm-mn","namespace":"llm"}, "error": "StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+sigs.k8s.io/lws/pkg/controllers.(*LeaderWorkerSetReconciler).SSAWithStatefulset
+	/workspace/pkg/controllers/leaderworkerset_controller.go:702
+sigs.k8s.io/lws/pkg/controllers.(*LeaderWorkerSetReconciler).Reconcile
+	/workspace/pkg/controllers/leaderworkerset_controller.go:233
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Reconcile
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:223
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:481
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:12:17Z	ERROR	Reconciler error	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "99a17748-1aca-4491-a39e-e20ccdb18950", "error": "StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:497
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:12:17Z	DEBUG	events	Event occurred	{"object": {"name":"llm-mn","namespace":"llm"}, "kind": "LeaderWorkerSet", "apiVersion": "leaderworkerset.x-k8s.io/v1", "type": "Warning", "reason": "FailedUpdate", "action": "Update", "note": "Failed to update leader statefulset llm-mn: StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+2026-12-06T06:12:18Z	DEBUG	events	Event occurred	{"object": {"name":"llm-mn","namespace":"llm"}, "kind": "LeaderWorkerSet", "apiVersion": "leaderworkerset.x-k8s.io/v1", "type": "Normal", "reason": "CreatingRevision", "action": "Create", "note": "Creating revision with key 78ccfcdddf for updated LWS"}
+2026-12-06T06:12:18Z	ERROR	Using server side apply to update leader statefulset	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "0e21dbce-a5bf-4601-99ba-5032aa8e5f5b", "leaderworkerset": {"name":"llm-mn","namespace":"llm"}, "error": "StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+sigs.k8s.io/lws/pkg/controllers.(*LeaderWorkerSetReconciler).SSAWithStatefulset
+	/workspace/pkg/controllers/leaderworkerset_controller.go:702
+sigs.k8s.io/lws/pkg/controllers.(*LeaderWorkerSetReconciler).Reconcile
+	/workspace/pkg/controllers/leaderworkerset_controller.go:233
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Reconcile
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:223
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:481
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:12:18Z	ERROR	Reconciler error	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "0e21dbce-a5bf-4601-99ba-5032aa8e5f5b", "error": "StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:497
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:12:18Z	DEBUG	events	Event occurred	{"object": {"name":"llm-mn","namespace":"llm"}, "kind": "LeaderWorkerSet", "apiVersion": "leaderworkerset.x-k8s.io/v1", "type": "Warning", "reason": "FailedUpdate", "action": "Update", "note": "Failed to update leader statefulset llm-mn: StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+2026-12-06T06:12:19Z	DEBUG	events	Event occurred	{"object": {"name":"llm-mn","namespace":"llm"}, "kind": "LeaderWorkerSet", "apiVersion": "leaderworkerset.x-k8s.io/v1", "type": "Normal", "reason": "CreatingRevision", "action": "Create", "note": "Creating revision with key 78ccfcdddf for updated LWS"}
+2026-12-06T06:12:19Z	ERROR	Using server side apply to update leader statefulset	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "75f0e657-e6b2-42a6-988b-bc7dc729ef19", "leaderworkerset": {"name":"llm-mn","namespace":"llm"}, "error": "StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+sigs.k8s.io/lws/pkg/controllers.(*LeaderWorkerSetReconciler).SSAWithStatefulset
+	/workspace/pkg/controllers/leaderworkerset_controller.go:702
+sigs.k8s.io/lws/pkg/controllers.(*LeaderWorkerSetReconciler).Reconcile
+	/workspace/pkg/controllers/leaderworkerset_controller.go:233
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Reconcile
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:223
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:481
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:12:19Z	ERROR	Reconciler error	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "75f0e657-e6b2-42a6-988b-bc7dc729ef19", "error": "StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:497
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:12:19Z	DEBUG	events	Event occurred	{"object": {"name":"llm-mn","namespace":"llm"}, "kind": "LeaderWorkerSet", "apiVersion": "leaderworkerset.x-k8s.io/v1", "type": "Warning", "reason": "FailedUpdate", "action": "Update", "note": "Failed to update leader statefulset llm-mn: StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+2026-12-06T06:12:22Z	DEBUG	events	Event occurred	{"object": {"name":"llm-mn","namespace":"llm"}, "kind": "LeaderWorkerSet", "apiVersion": "leaderworkerset.x-k8s.io/v1", "type": "Normal", "reason": "CreatingRevision", "action": "Create", "note": "Creating revision with key 78ccfcdddf for updated LWS"}
+2026-12-06T06:12:22Z	ERROR	Using server side apply to update leader statefulset	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "3432b77d-189a-452d-a406-8624de81f74c", "leaderworkerset": {"name":"llm-mn","namespace":"llm"}, "error": "StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+sigs.k8s.io/lws/pkg/controllers.(*LeaderWorkerSetReconciler).SSAWithStatefulset
+	/workspace/pkg/controllers/leaderworkerset_controller.go:702
+sigs.k8s.io/lws/pkg/controllers.(*LeaderWorkerSetReconciler).Reconcile
+	/workspace/pkg/controllers/leaderworkerset_controller.go:233
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Reconcile
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:223
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:481
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:12:22Z	ERROR	Reconciler error	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "3432b77d-189a-452d-a406-8624de81f74c", "error": "StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:497
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:12:22Z	DEBUG	events	Event occurred	{"object": {"name":"llm-mn","namespace":"llm"}, "kind": "LeaderWorkerSet", "apiVersion": "leaderworkerset.x-k8s.io/v1", "type": "Warning", "reason": "FailedUpdate", "action": "Update", "note": "Failed to update leader statefulset llm-mn: StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+2026-12-06T06:12:27Z	DEBUG	events	Event occurred	{"object": {"name":"llm-mn","namespace":"llm"}, "kind": "LeaderWorkerSet", "apiVersion": "leaderworkerset.x-k8s.io/v1", "type": "Normal", "reason": "CreatingRevision", "action": "Create", "note": "Creating revision with key 78ccfcdddf for updated LWS"}
+2026-12-06T06:12:27Z	ERROR	Using server side apply to update leader statefulset	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "5876568f-af5c-484b-ac90-9ffc9105a8dd", "leaderworkerset": {"name":"llm-mn","namespace":"llm"}, "error": "StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+sigs.k8s.io/lws/pkg/controllers.(*LeaderWorkerSetReconciler).SSAWithStatefulset
+	/workspace/pkg/controllers/leaderworkerset_controller.go:702
+sigs.k8s.io/lws/pkg/controllers.(*LeaderWorkerSetReconciler).Reconcile
+	/workspace/pkg/controllers/leaderworkerset_controller.go:233
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Reconcile
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:223
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:481
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:12:27Z	ERROR	Reconciler error	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "5876568f-af5c-484b-ac90-9ffc9105a8dd", "error": "StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:497
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:12:27Z	DEBUG	events	Event occurred	{"object": {"name":"llm-mn","namespace":"llm"}, "kind": "LeaderWorkerSet", "apiVersion": "leaderworkerset.x-k8s.io/v1", "type": "Warning", "reason": "FailedUpdate", "action": "Update", "note": "Failed to update leader statefulset llm-mn: StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+2026-12-06T06:12:37Z	DEBUG	events	Event occurred	{"object": {"name":"llm-mn","namespace":"llm"}, "kind": "LeaderWorkerSet", "apiVersion": "leaderworkerset.x-k8s.io/v1", "type": "Normal", "reason": "CreatingRevision", "action": "Create", "note": "Creating revision with key 78ccfcdddf for updated LWS"}
+2026-12-06T06:12:37Z	ERROR	Using server side apply to update leader statefulset	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "52b0f440-054c-456b-8a42-2f4e003d608d", "leaderworkerset": {"name":"llm-mn","namespace":"llm"}, "error": "StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+sigs.k8s.io/lws/pkg/controllers.(*LeaderWorkerSetReconciler).SSAWithStatefulset
+	/workspace/pkg/controllers/leaderworkerset_controller.go:702
+sigs.k8s.io/lws/pkg/controllers.(*LeaderWorkerSetReconciler).Reconcile
+	/workspace/pkg/controllers/leaderworkerset_controller.go:233
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Reconcile
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:223
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:481
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:12:37Z	ERROR	Reconciler error	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "52b0f440-054c-456b-8a42-2f4e003d608d", "error": "StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:497
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:12:37Z	DEBUG	events	Event occurred	{"object": {"name":"llm-mn","namespace":"llm"}, "kind": "LeaderWorkerSet", "apiVersion": "leaderworkerset.x-k8s.io/v1", "type": "Warning", "reason": "FailedUpdate", "action": "Update", "note": "Failed to update leader statefulset llm-mn: StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+2026-12-06T06:12:58Z	DEBUG	events	Event occurred	{"object": {"name":"llm-mn","namespace":"llm"}, "kind": "LeaderWorkerSet", "apiVersion": "leaderworkerset.x-k8s.io/v1", "type": "Normal", "reason": "CreatingRevision", "action": "Create", "note": "Creating revision with key 78ccfcdddf for updated LWS"}
+2026-12-06T06:12:58Z	ERROR	Using server side apply to update leader statefulset	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "2a4e9650-2e36-4a14-8787-fbf15ddd7e3a", "leaderworkerset": {"name":"llm-mn","namespace":"llm"}, "error": "StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+sigs.k8s.io/lws/pkg/controllers.(*LeaderWorkerSetReconciler).SSAWithStatefulset
+	/workspace/pkg/controllers/leaderworkerset_controller.go:702
+sigs.k8s.io/lws/pkg/controllers.(*LeaderWorkerSetReconciler).Reconcile
+	/workspace/pkg/controllers/leaderworkerset_controller.go:233
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Reconcile
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:223
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:481
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:12:58Z	ERROR	Reconciler error	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "2a4e9650-2e36-4a14-8787-fbf15ddd7e3a", "error": "StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:497
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:12:58Z	DEBUG	events	Event occurred	{"object": {"name":"llm-mn","namespace":"llm"}, "kind": "LeaderWorkerSet", "apiVersion": "leaderworkerset.x-k8s.io/v1", "type": "Warning", "reason": "FailedUpdate", "action": "Update", "note": "Failed to update leader statefulset llm-mn: StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+2026-12-06T06:13:39Z	DEBUG	events	Event occurred	{"object": {"name":"llm-mn","namespace":"llm"}, "kind": "LeaderWorkerSet", "apiVersion": "leaderworkerset.x-k8s.io/v1", "type": "Normal", "reason": "CreatingRevision", "action": "Create", "note": "Creating revision with key 78ccfcdddf for updated LWS"}
+2026-12-06T06:13:39Z	ERROR	Using server side apply to update leader statefulset	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "104f9148-c3e4-4094-99d9-892eacad57f7", "leaderworkerset": {"name":"llm-mn","namespace":"llm"}, "error": "StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+sigs.k8s.io/lws/pkg/controllers.(*LeaderWorkerSetReconciler).SSAWithStatefulset
+	/workspace/pkg/controllers/leaderworkerset_controller.go:702
+sigs.k8s.io/lws/pkg/controllers.(*LeaderWorkerSetReconciler).Reconcile
+	/workspace/pkg/controllers/leaderworkerset_controller.go:233
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Reconcile
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:223
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:481
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:13:39Z	ERROR	Reconciler error	{"controller": "leaderworkerset", "controllerGroup": "leaderworkerset.x-k8s.io", "controllerKind": "LeaderWorkerSet", "LeaderWorkerSet": {"name":"llm-mn","namespace":"llm"}, "namespace": "llm", "name": "llm-mn", "reconcileID": "104f9148-c3e4-4094-99d9-892eacad57f7", "error": "StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).reconcileHandler
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:497
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).processNextWorkItem
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:440
+sigs.k8s.io/controller-runtime/pkg/internal/controller.(*Controller[...]).Start.func1.1
+	/go/pkg/mod/sigs.k8s.io/controller-runtime@v0.25.2/pkg/internal/controller/controller.go:315
+2026-12-06T06:13:39Z	DEBUG	events	Event occurred	{"object": {"name":"llm-mn","namespace":"llm"}, "kind": "LeaderWorkerSet", "apiVersion": "leaderworkerset.x-k8s.io/v1", "type": "Warning", "reason": "FailedUpdate", "action": "Update", "note": "Failed to update leader statefulset llm-mn: StatefulSet.apps \"llm-mn\" is invalid: spec.template.spec.containers[0].securityContext: Invalid value: {\"Capabilities\":null,\"Privileged\":true,\"SELinuxOptions\":null,\"WindowsOptions\":null,\"RunAsUser\":null,\"RunAsGroup\":null,\"RunAsNonRoot\":null,\"ReadOnlyRootFilesystem\":null,\"AllowPrivilegeEscalation\":false,\"ProcMount\":null,\"SeccompProfile\":null,\"AppArmorProfile\":null}: cannot set `allowPrivilegeEscalation` to false and `privileged` to true"}

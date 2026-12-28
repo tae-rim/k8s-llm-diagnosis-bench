@@ -1,0 +1,80 @@
+$ kubectl describe node/repro-worker2
+Name:               repro-worker2
+Roles:              <none>
+Labels:             beta.kubernetes.io/arch=arm64
+                    beta.kubernetes.io/os=linux
+                    kubernetes.io/arch=arm64
+                    kubernetes.io/hostname=repro-worker2
+                    kubernetes.io/os=linux
+Annotations:        node.alpha.kubernetes.io/ttl: 0
+                    volumes.kubernetes.io/controller-managed-attach-detach: true
+CreationTimestamp:  Sun, 06 Dec 2026 12:12:50 +0900
+Taints:             <none>
+Unschedulable:      false
+Lease:
+  HolderIdentity:  repro-worker2
+  AcquireTime:     <unset>
+  RenewTime:       Sun, 06 Dec 2026 15:05:33 +0900
+Conditions:
+  Type             Status  LastHeartbeatTime                 LastTransitionTime                Reason                       Message
+  ----             ------  -----------------                 ------------------                ------                       -------
+  MemoryPressure   False   Sun, 06 Dec 2026 15:01:05 +0900   Sun, 06 Dec 2026 12:12:50 +0900   KubeletHasSufficientMemory   kubelet has sufficient memory available
+  DiskPressure     False   Sun, 06 Dec 2026 15:01:05 +0900   Sun, 06 Dec 2026 12:12:50 +0900   KubeletHasNoDiskPressure     kubelet has no disk pressure
+  PIDPressure      False   Sun, 06 Dec 2026 15:01:05 +0900   Sun, 06 Dec 2026 12:12:50 +0900   KubeletHasSufficientPID      kubelet has sufficient PID available
+  Ready            True    Sun, 06 Dec 2026 15:01:05 +0900   Sun, 06 Dec 2026 12:13:02 +0900   KubeletReady                 kubelet is posting ready status
+Addresses:
+  InternalIP:  172.18.0.4
+  Hostname:    repro-worker2
+Capacity:
+  cpu:                10
+  ephemeral-storage:  485421555712
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  hugepages-32Mi:     0
+  hugepages-64Ki:     0
+  memory:             12234940Ki
+  pods:               110
+Allocatable:
+  cpu:                10
+  ephemeral-storage:  485421555712
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  hugepages-32Mi:     0
+  hugepages-64Ki:     0
+  memory:             12234940Ki
+  pods:               110
+System Info:
+  Machine ID:                 5ab13affce6940368073fab900452959
+  System UUID:                5ab13affce6940368073fab900452959
+  Boot ID:                    9c95619a-41fc-487a-ab2b-0f4f753273d2
+  Kernel Version:             6.12.76-linuxkit
+  OS Image:                   Debian GNU/Linux 13 (trixie)
+  Operating System:           linux
+  Architecture:               arm64
+  Container Runtime Version:  containerd://2.3.4
+  Kubelet Version:            v1.37.0
+PodCIDR:                      10.244.1.0/24
+PodCIDRs:                     10.244.1.0/24
+ProviderID:                   kind://docker/repro/repro-worker2
+Non-terminated Pods:          (3 in total)
+  Namespace                   Name                                      CPU Requests  CPU Limits  Memory Requests  Memory Limits  Age
+  ---------                   ----                                      ------------  ----------  ---------------  -------------  ---
+  kube-system                 kindnet-fz7m7                             100m (1%)     0 (0%)      50Mi (0%)        0 (0%)         172m
+  kube-system                 kube-proxy-8fm7l                          0 (0%)        0 (0%)      0 (0%)           0 (0%)         172m
+  lws-system                  lws-controller-manager-c85c88bf7-rh485    1 (10%)       0 (0%)      1Gi (8%)         0 (0%)         5m31s
+Allocated resources:
+  (Total limits may be over 100 percent, i.e., overcommitted.)
+  Resource           Requests     Limits
+  --------           --------     ------
+  cpu                1100m (11%)  0 (0%)
+  memory             1074Mi (8%)  0 (0%)
+  ephemeral-storage  0 (0%)       0 (0%)
+  hugepages-1Gi      0 (0%)       0 (0%)
+  hugepages-2Mi      0 (0%)       0 (0%)
+  hugepages-32Mi     0 (0%)       0 (0%)
+  hugepages-64Ki     0 (0%)       0 (0%)
+Events:
+  Type    Reason          Age   From             Message
+  ----    ------          ----  ----             -------
+  Normal  NodeNotReady    109m  kubelet          Node repro-worker2 status is now: NodeNotReady
+  Normal  RegisteredNode  96m   node-controller  Node repro-worker2 event: Registered Node repro-worker2 in Controller

@@ -1,0 +1,20 @@
+$ kubectl get events
+LAST SEEN   TYPE      REASON              OBJECT                                         MESSAGE
+3m58s       Normal    Pulled              pod/llm-server-5bb6cfd54b-mzmjc                Container image "vllm/vllm-openai-cpu:v0.34.0-arm64" already present on machine and can be accessed by the pod
+3m58s       Normal    Created             pod/llm-server-5bb6cfd54b-mzmjc                Container created
+3m58s       Normal    Started             pod/llm-server-5bb6cfd54b-mzmjc                Container started
+3m58s       Normal    SuccessfulCreate    replicaset/llm-server-5bb6cfd54b               Created pod: llm-server-5bb6cfd54b-mzmjc
+3m58s       Normal    ScalingReplicaSet   deployment/llm-server                          Scaled up replica set llm-server-5bb6cfd54b from 0 to 1
+3m58s       Normal    Scheduled           pod/llm-server-5bb6cfd54b-mzmjc                Successfully assigned llm/llm-server-5bb6cfd54b-mzmjc to repro-worker
+3m22s       Warning   Unhealthy           pod/llm-server-5bb6cfd54b-mzmjc                Readiness probe failed: Get "http://10.244.2.30:8000/health": dial tcp 10.244.2.30:8000: connect: connection refused
+3m17s       Normal    Scheduled           pod/vllm-deployment-router-6c8d85d895-85wrt    Successfully assigned llm/vllm-deployment-router-6c8d85d895-85wrt to repro-worker
+3m17s       Normal    ScalingReplicaSet   deployment/vllm-deployment-router              Scaled up replica set vllm-deployment-router-6c8d85d895 from 0 to 1
+3m17s       Normal    SuccessfulCreate    replicaset/vllm-deployment-router-6c8d85d895   Created pod: vllm-deployment-router-6c8d85d895-85wrt
+3m16s       Normal    Pulled              pod/vllm-deployment-router-6c8d85d895-85wrt    Container image "local/lmstack-router:0.1.9.dev11-relabel" already present on machine and can be accessed by the pod
+3m16s       Normal    Created             pod/vllm-deployment-router-6c8d85d895-85wrt    Container created
+3m16s       Normal    Started             pod/vllm-deployment-router-6c8d85d895-85wrt    Container started
+2m57s       Warning   Unhealthy           pod/vllm-deployment-router-6c8d85d895-85wrt    Startup probe failed: Get "http://10.244.2.31:8000/health": dial tcp 10.244.2.31:8000: connect: connection refused
+2m41s       Normal    Started             pod/loadgen                                    Container started
+2m41s       Normal    Created             pod/loadgen                                    Container created
+2m41s       Normal    Pulled              pod/loadgen                                    Container image "python:3.12-slim" already present on machine and can be accessed by the pod
+2m41s       Normal    Scheduled           pod/loadgen                                    Successfully assigned llm/loadgen to repro-worker2

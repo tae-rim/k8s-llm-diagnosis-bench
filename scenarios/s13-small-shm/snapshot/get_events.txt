@@ -1,0 +1,17 @@
+$ kubectl get events
+LAST SEEN   TYPE      REASON              OBJECT                             MESSAGE
+72s         Normal    Scheduled           pod/llm-server-5bb6cfd54b-zh497    Successfully assigned llm/llm-server-5bb6cfd54b-zh497 to repro-worker
+72s         Normal    ScalingReplicaSet   deployment/llm-server              Scaled up replica set llm-server-5bb6cfd54b from 0 to 1
+72s         Normal    SuccessfulCreate    replicaset/llm-server-5bb6cfd54b   Created pod: llm-server-5bb6cfd54b-zh497
+71s         Normal    Started             pod/llm-server-5bb6cfd54b-zh497    Container started
+71s         Normal    Created             pod/llm-server-5bb6cfd54b-zh497    Container created
+71s         Normal    Pulled              pod/llm-server-5bb6cfd54b-zh497    Container image "vllm/vllm-openai-cpu:v0.34.0-arm64" already present on machine and can be accessed by the pod
+51s         Warning   Unhealthy           pod/llm-server-5bb6cfd54b-zh497    Readiness probe failed: Get "http://10.244.2.8:8000/health": dial tcp 10.244.2.8:8000: connect: connection refused
+46s         Normal    SuccessfulCreate    replicaset/llm-server-58db485b96   Created pod: llm-server-58db485b96-jmd78
+46s         Normal    Scheduled           pod/llm-server-58db485b96-jmd78    Successfully assigned llm/llm-server-58db485b96-jmd78 to repro-worker2
+46s         Normal    ScalingReplicaSet   deployment/llm-server              Scaled up replica set llm-server-58db485b96 from 0 to 1
+14s         Warning   BackOff             pod/llm-server-58db485b96-jmd78    Back-off restarting failed container vllm in pod llm-server-58db485b96-jmd78_llm(339a1551-5f68-4661-8848-47f1c20ecfe0)
+3s          Warning   Unhealthy           pod/llm-server-58db485b96-jmd78    Readiness probe failed: Get "http://10.244.1.7:8000/health": dial tcp 10.244.1.7:8000: connect: connection refused
+3s          Normal    Started             pod/llm-server-58db485b96-jmd78    Container started
+3s          Normal    Created             pod/llm-server-58db485b96-jmd78    Container created
+3s          Normal    Pulled              pod/llm-server-58db485b96-jmd78    Container image "vllm/vllm-openai-cpu:v0.34.0-arm64" already present on machine and can be accessed by the pod

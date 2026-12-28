@@ -1,0 +1,100 @@
+$ kubectl get replicaset.apps/llm-server-c5d5b869f -o yaml
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  annotations:
+    deployment.kubernetes.io/desired-replicas: "1"
+    deployment.kubernetes.io/max-replicas: "2"
+    deployment.kubernetes.io/revision: "2"
+  creationTimestamp: "2026-12-06T06:00:26Z"
+  generation: 1
+  labels:
+    app: llm-server
+    pod-template-hash: c5d5b869f
+  name: llm-server-c5d5b869f
+  namespace: llm
+  ownerReferences:
+  - apiVersion: apps/v1
+    blockOwnerDeletion: true
+    controller: true
+    kind: Deployment
+    name: llm-server
+    uid: 5ba4d441-aba5-42d1-94c7-45776723f49c
+  resourceVersion: "10143"
+  uid: 07b1f66e-4986-40c6-8f2c-c03ddb13538b
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: llm-server
+      pod-template-hash: c5d5b869f
+  template:
+    metadata:
+      labels:
+        app: llm-server
+        pod-template-hash: c5d5b869f
+    spec:
+      containers:
+      - args:
+        - meta-llama/Llama-3.2-1B-Instruct
+        - --max-model-len
+        - "2048"
+        - --port
+        - "8000"
+        - --enforce-eager
+        env:
+        - name: VLLM_CPU_KVCACHE_SPACE
+          value: "1"
+        image: vllm/vllm-openai-cpu:v0.34.0-arm64
+        imagePullPolicy: IfNotPresent
+        name: vllm
+        ports:
+        - containerPort: 8000
+          protocol: TCP
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /health
+            port: 8000
+            scheme: HTTP
+          periodSeconds: 5
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          limits:
+            memory: 6Gi
+          requests:
+            cpu: "2"
+            memory: 4Gi
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: /root/.cache/huggingface
+          name: hf-cache
+        - mountPath: /dev/shm
+          name: shm
+        - mountPath: /root/.cache/vllm
+          name: vllm-cache
+      dnsPolicy: ClusterFirst
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      terminationGracePeriodSeconds: 30
+      volumes:
+      - hostPath:
+          path: /var/hf-cache
+          type: DirectoryOrCreate
+        name: hf-cache
+      - hostPath:
+          path: /var/vllm-cache
+          type: DirectoryOrCreate
+        name: vllm-cache
+      - emptyDir:
+          medium: Memory
+          sizeLimit: 1Gi
+        name: shm
+status:
+  fullyLabeledReplicas: 1
+  observedGeneration: 1
+  replicas: 1
+  terminatingReplicas: 0

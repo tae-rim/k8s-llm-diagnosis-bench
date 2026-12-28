@@ -1,0 +1,40 @@
+$ kubectl get service/vllm-router-service -o yaml
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    meta.helm.sh/release-name: vllm
+    meta.helm.sh/release-namespace: llm
+  creationTimestamp: "2026-12-06T08:06:45Z"
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    environment: router
+    release: router
+  name: vllm-router-service
+  namespace: llm
+  resourceVersion: "28718"
+  uid: ab65b2e0-e81f-4744-9d88-04eb9684d5c8
+spec:
+  clusterIP: 10.96.155.163
+  clusterIPs:
+  - 10.96.155.163
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+  - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+  - name: router-sport
+    port: 80
+    protocol: TCP
+    targetPort: 8000
+  - name: lmcache-port
+    port: 9000
+    protocol: TCP
+    targetPort: lmcache-port
+  selector:
+    environment: router
+    release: router
+  sessionAffinity: None
+  type: ClusterIP
+status:
+  loadBalancer: {}

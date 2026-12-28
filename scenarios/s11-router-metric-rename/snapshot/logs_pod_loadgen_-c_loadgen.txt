@@ -1,0 +1,17 @@
+$ kubectl logs pod/loadgen -c loadgen
+   10.0s SUMMARY {'200': 8}
+   20.0s SUMMARY {'200': 20}
+   30.0s SUMMARY {'200': 32}
+   40.0s SUMMARY {'200': 44}
+   50.0s SUMMARY {'200': 60}
+   60.0s SUMMARY {'200': 72}
+   70.0s SUMMARY {'200': 84}
+   80.0s SUMMARY {'200': 96}
+   90.0s SUMMARY {'200': 108}
+  100.0s SUMMARY {'200': 120}
+  110.0s SUMMARY {'200': 132}
+  120.0s SUMMARY {'200': 144}
+  130.0s SUMMARY {'200': 152}
+  140.0s SUMMARY {'200': 164}
+  150.0s SUMMARY {'200': 176}
+  160.0s SUMMARY {'200': 188}

@@ -1,0 +1,116 @@
+$ kubectl get deployment.apps/llm-server -o yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    deployment.kubernetes.io/revision: "2"
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"labels":{"app":"llm-server"},"name":"llm-server","namespace":"llm"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"llm-server"}},"template":{"metadata":{"labels":{"app":"llm-server"}},"spec":{"containers":[{"args":["Qwen/Qwen2.5-0.5B-Instruct","--max-model-len","2048","--port","8000","--enforce-eager"],"env":[{"name":"VLLM_CPU_KVCACHE_SPACE","value":"1"}],"image":"vllm/vllm-openai-cpu:v0.34.0-arm64","imagePullPolicy":"IfNotPresent","name":"vllm","ports":[{"containerPort":8000}],"readinessProbe":{"httpGet":{"path":"/health","port":8000},"periodSeconds":5},"resources":{"limits":{"memory":"6Gi"},"requests":{"cpu":"2","memory":"4Gi"}},"volumeMounts":[{"mountPath":"/root/.cache/huggingface","name":"hf-cache"},{"mountPath":"/dev/shm","name":"shm"},{"mountPath":"/root/.cache/vllm","name":"vllm-cache"}]}],"volumes":[{"hostPath":{"path":"/var/hf-cache","type":"DirectoryOrCreate"},"name":"hf-cache"},{"hostPath":{"path":"/var/vllm-cache","type":"DirectoryOrCreate"},"name":"vllm-cache"},{"emptyDir":{"medium":"Memory","sizeLimit":"1Gi"},"name":"shm"}]}}}}
+  creationTimestamp: "2026-12-06T06:02:55Z"
+  generation: 2
+  labels:
+    app: llm-server
+  name: llm-server
+  namespace: llm
+  resourceVersion: "10811"
+  uid: bd89db09-7545-45f5-bd18-18485b3de5ee
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: llm-server
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        app: llm-server
+    spec:
+      containers:
+      - args:
+        - Qwen/Qwen2.5-0.5B-Instruct
+        - --max-model-len
+        - "2048"
+        - --port
+        - "8000"
+        - --enforce-eager
+        env:
+        - name: VLLM_CPU_KVCACHE_SPACE
+          value: "1"
+        image: vllm/vllm-openai-cpu:v0.34.0-arm64
+        imagePullPolicy: IfNotPresent
+        name: vllm
+        ports:
+        - containerPort: 8000
+          protocol: TCP
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /health
+            port: 8000
+            scheme: HTTP
+          periodSeconds: 5
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          limits:
+            memory: 6Gi
+          requests:
+            cpu: "2"
+            memory: 4Gi
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: /root/.cache/huggingface
+          name: hf-cache
+        - mountPath: /dev/shm
+          name: shm
+        - mountPath: /root/.cache/vllm
+          name: vllm-cache
+      dnsPolicy: ClusterFirst
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext:
+        runAsGroup: 1000
+        runAsNonRoot: true
+        runAsUser: 1000
+      terminationGracePeriodSeconds: 30
+      volumes:
+      - hostPath:
+          path: /var/hf-cache
+          type: DirectoryOrCreate
+        name: hf-cache
+      - hostPath:
+          path: /var/vllm-cache
+          type: DirectoryOrCreate
+        name: vllm-cache
+      - emptyDir:
+          medium: Memory
+          sizeLimit: 1Gi
+        name: shm
+status:
+  availableReplicas: 1
+  conditions:
+  - lastTransitionTime: "2026-12-06T06:03:21Z"
+    lastUpdateTime: "2026-12-06T06:03:21Z"
+    message: Deployment has minimum availability.
+    reason: MinimumReplicasAvailable
+    status: "True"
+    type: Available
+  - lastTransitionTime: "2026-12-06T06:02:55Z"
+    lastUpdateTime: "2026-12-06T06:03:22Z"
+    message: ReplicaSet "llm-server-56bfbc4b5f" is progressing.
+    reason: ReplicaSetUpdated
+    status: "True"
+    type: Progressing
+  observedGeneration: 2
+  readyReplicas: 1
+  replicas: 2
+  terminatingReplicas: 0
+  unavailableReplicas: 1
+  updatedReplicas: 1

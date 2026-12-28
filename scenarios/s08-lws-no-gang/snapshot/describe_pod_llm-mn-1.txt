@@ -1,0 +1,74 @@
+$ kubectl describe pod/llm-mn-1
+Name:             llm-mn-1
+Namespace:        llm
+Priority:         0
+Service Account:  default
+Node:             repro-worker/172.18.0.2
+Start Time:       Sun, 06 Dec 2026 15:06:26 +0900
+Labels:           apps.kubernetes.io/pod-index=1
+                  controller-revision-hash=llm-mn-86c8f86fc6
+                  leaderworkerset.sigs.k8s.io/group-index=1
+                  leaderworkerset.sigs.k8s.io/group-key=5baa43d78c238fe7cd93e27d403fc6484e78ac8e
+                  leaderworkerset.sigs.k8s.io/name=llm-mn
+                  leaderworkerset.sigs.k8s.io/template-revision-hash=79455f9696
+                  leaderworkerset.sigs.k8s.io/worker-index=0
+                  role=leader
+                  statefulset.kubernetes.io/pod-name=llm-mn-1
+Annotations:      leaderworkerset.sigs.k8s.io/size: 2
+Status:           Running
+IP:               10.244.2.12
+IPs:
+  IP:           10.244.2.12
+Controlled By:  StatefulSet/llm-mn
+Containers:
+  vllm-leader:
+    Container ID:  containerd://2bfc6b45bedc445bc32c779dd72edf743b24523a9dde0753c2fea5cea8705e38
+    Image:         vllm/vllm-openai-cpu:v0.34.0-arm64
+    Image ID:      docker.io/library/import-2026-12-06@sha256:0335e84ffe05a9d4f87ead2007b8b4167739047bd7b7e7adf74570293be0f298
+    Port:          <none>
+    Host Port:     <none>
+    Command:
+      sh
+      -c
+    Args:
+      echo "Starting Ray head node for tensor-parallel group (expecting $((LWS_GROUP_SIZE-1)) worker)";
+      i=0; while true; do echo "Waiting for workers to join Ray cluster: 0/$((LWS_GROUP_SIZE-1)) joined (${i}s)"; sleep 30; i=$((i+30)); done
+      
+    State:          Running
+      Started:      Sun, 06 Dec 2026 15:06:27 +0900
+    Ready:          True
+    Restart Count:  0
+    Requests:
+      cpu:     6
+      memory:  1Gi
+    Environment:
+      LWS_LEADER_ADDRESS:  llm-mn-1.llm-mn.llm
+      LWS_GROUP_SIZE:      2
+      LWS_WORKER_INDEX:    0
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-8cdxc (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-8cdxc:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type    Reason     Age   From               Message
+  ----    ------     ----  ----               -------
+  Normal  Scheduled  92s   default-scheduler  Successfully assigned llm/llm-mn-1 to repro-worker
+  Normal  Pulled     91s   kubelet            spec.containers{vllm-leader}: Container image "vllm/vllm-openai-cpu:v0.34.0-arm64" already present on machine and can be accessed by the pod
+  Normal  Created    91s   kubelet            spec.containers{vllm-leader}: Container created
+  Normal  Started    91s   kubelet            spec.containers{vllm-leader}: Container started

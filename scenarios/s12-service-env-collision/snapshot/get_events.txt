@@ -1,0 +1,17 @@
+$ kubectl get events
+LAST SEEN   TYPE      REASON              OBJECT                             MESSAGE
+82s         Normal    ScalingReplicaSet   deployment/llm-server              Scaled up replica set llm-server-5bb6cfd54b from 0 to 1
+82s         Normal    Pulled              pod/llm-server-5bb6cfd54b-xnprc    Container image "vllm/vllm-openai-cpu:v0.34.0-arm64" already present on machine and can be accessed by the pod
+82s         Normal    Created             pod/llm-server-5bb6cfd54b-xnprc    Container created
+82s         Normal    Started             pod/llm-server-5bb6cfd54b-xnprc    Container started
+82s         Normal    SuccessfulCreate    replicaset/llm-server-5bb6cfd54b   Created pod: llm-server-5bb6cfd54b-xnprc
+82s         Normal    Scheduled           pod/llm-server-5bb6cfd54b-xnprc    Successfully assigned llm/llm-server-5bb6cfd54b-xnprc to repro-worker
+66s         Warning   Unhealthy           pod/llm-server-5bb6cfd54b-xnprc    Readiness probe failed: Get "http://10.244.2.5:8000/health": dial tcp 10.244.2.5:8000: connect: connection refused
+61s         Normal    Scheduled           pod/llm-server-7848c67b76-mjxf5    Successfully assigned llm/llm-server-7848c67b76-mjxf5 to repro-worker2
+61s         Normal    SuccessfulCreate    replicaset/llm-server-7848c67b76   Created pod: llm-server-7848c67b76-mjxf5
+61s         Normal    ScalingReplicaSet   deployment/llm-server              Scaled up replica set llm-server-7848c67b76 from 0 to 1
+15s         Warning   BackOff             pod/llm-server-7848c67b76-mjxf5    Back-off restarting failed container vllm in pod llm-server-7848c67b76-mjxf5_llm(ac48980f-9d8b-4408-81f7-5176c3b3a3ac)
+4s          Normal    Created             pod/llm-server-7848c67b76-mjxf5    Container created
+4s          Normal    Started             pod/llm-server-7848c67b76-mjxf5    Container started
+4s          Normal    Pulled              pod/llm-server-7848c67b76-mjxf5    Container image "vllm/vllm-openai-cpu:v0.34.0-arm64" already present on machine and can be accessed by the pod
+3s          Warning   Unhealthy           pod/llm-server-7848c67b76-mjxf5    Readiness probe failed: Get "http://10.244.1.4:8000/health": dial tcp 10.244.1.4:8000: connect: connection refused

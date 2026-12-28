@@ -1,0 +1,55 @@
+$ kubectl describe job.batch/bench-launcher
+Name:             bench-launcher
+Namespace:        llm
+Selector:         batch.kubernetes.io/controller-uid=3e0a512e-8263-4627-88d9-dfdc93c7a3b6
+Labels:           batch.kubernetes.io/controller-uid=3e0a512e-8263-4627-88d9-dfdc93c7a3b6
+                  batch.kubernetes.io/job-name=bench-launcher
+                  controller-uid=3e0a512e-8263-4627-88d9-dfdc93c7a3b6
+                  job-name=bench-launcher
+Annotations:      <none>
+Parallelism:      1
+Completions:      1
+Completion Mode:  NonIndexed
+Suspend:          false
+Backoff Limit:    0
+Start Time:       Sun, 06 Dec 2026 15:04:31 +0900
+Pods Statuses:    1 Active (0 Ready) / 0 Succeeded / 0 Failed
+Pod Template:
+  Labels:  batch.kubernetes.io/controller-uid=3e0a512e-8263-4627-88d9-dfdc93c7a3b6
+           batch.kubernetes.io/job-name=bench-launcher
+           controller-uid=3e0a512e-8263-4627-88d9-dfdc93c7a3b6
+           job-name=bench-launcher
+  Containers:
+   bench:
+    Image:      vllm/vllm-openai-cpu:v0.34.0-arm64
+    Port:       <none>
+    Host Port:  <none>
+    Command:
+      vllm
+      bench
+      serve
+      --base-url
+      http://llm-server:8000
+      --model
+      Qwen/Qwen2.5-0.5B-Instruct
+      --num-prompts
+      20
+      --dataset-name
+      random
+      --result-dir
+      /results
+      --save-result
+    Environment:  <none>
+    Mounts:
+      /results from store (rw)
+  Volumes:
+   store:
+    Type:          PersistentVolumeClaim (a reference to a PersistentVolumeClaim in the same namespace)
+    ClaimName:     model-store
+    ReadOnly:      false
+  Node-Selectors:  <none>
+  Tolerations:     <none>
+Events:
+  Type    Reason            Age   From            Message
+  ----    ------            ----  ----            -------
+  Normal  SuccessfulCreate  63s   job-controller  Created pod: bench-launcher-jh7jg

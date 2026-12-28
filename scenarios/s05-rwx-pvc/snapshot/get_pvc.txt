@@ -1,0 +1,3 @@
+$ kubectl get pvc
+NAME          STATUS    VOLUME   CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+model-store   Pending                                      standard       <unset>                 62s

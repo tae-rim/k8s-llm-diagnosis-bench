@@ -1,0 +1,6 @@
+# vllm#7466 / #18577: no memory-backed /dev/shm volume -> container default 64MB /dev/shm,
+# too small for vLLM's shared-memory buffers.
+- op: remove
+  path: /spec/template/spec/volumes/2
+- op: remove
+  path: /spec/template/spec/containers/0/volumeMounts/1

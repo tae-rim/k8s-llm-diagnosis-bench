@@ -1,0 +1,1 @@
+$ kubectl logs pod/vllm-deployment-router-57fc8fb6fb-b9m2h -c router-container --previous

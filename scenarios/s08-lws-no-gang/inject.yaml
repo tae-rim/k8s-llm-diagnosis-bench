@@ -1,0 +1,31 @@
+# lws#167: no gang scheduling. 2 groups x (leader+worker) but capacity for only 2 pods:
+# leaders are created first and take both slots; workers stay Pending forever.
+# (mechanism reproduction: leader/worker run a Ray-style join wait instead of real multi-node vLLM)
+apiVersion: leaderworkerset.x-k8s.io/v1
+kind: LeaderWorkerSet
+metadata: {name: llm-mn, namespace: llm}
+spec:
+  replicas: 2
+  leaderWorkerTemplate:
+    size: 2
+    leaderTemplate:
+      metadata: {labels: {role: leader}}
+      spec:
+        containers:
+          - name: vllm-leader
+            image: vllm/vllm-openai-cpu:v0.34.0-arm64
+            imagePullPolicy: IfNotPresent
+            command: ["sh", "-c"]
+            args:
+              - |
+                echo "Starting Ray head node for tensor-parallel group (expecting $((LWS_GROUP_SIZE-1)) worker)";
+                i=0; while true; do echo "Waiting for workers to join Ray cluster: 0/$((LWS_GROUP_SIZE-1)) joined (${i}s)"; sleep 30; i=$((i+30)); done
+            resources: {requests: {cpu: "6", memory: 1Gi}}
+    workerTemplate:
+      spec:
+        containers:
+          - name: vllm-worker
+            image: vllm/vllm-openai-cpu:v0.34.0-arm64
+            imagePullPolicy: IfNotPresent
+            command: ["sh", "-c", "echo joining ray head at $LWS_LEADER_ADDRESS; sleep infinity"]
+            resources: {requests: {cpu: "6", memory: 1Gi}}

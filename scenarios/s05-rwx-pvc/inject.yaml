@@ -1,0 +1,28 @@
+# llm-d#969: benchmark/launcher manifest requests a ReadWriteMany PVC; the cluster's
+# default storage class (local-path) supports only ReadWriteOnce -> pod Pending forever.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: model-store, namespace: llm}
+spec:
+  accessModes: [ReadWriteMany]
+  resources: {requests: {storage: 5Gi}}
+---
+apiVersion: batch/v1
+kind: Job
+metadata: {name: bench-launcher, namespace: llm}
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: bench
+          image: vllm/vllm-openai-cpu:v0.34.0-arm64
+          imagePullPolicy: IfNotPresent
+          command: ["vllm", "bench", "serve", "--base-url", "http://llm-server:8000",
+                    "--model", "Qwen/Qwen2.5-0.5B-Instruct", "--num-prompts", "20",
+                    "--dataset-name", "random", "--result-dir", "/results", "--save-result"]
+          volumeMounts: [{name: store, mountPath: /results}]
+      volumes:
+        - name: store
+          persistentVolumeClaim: {claimName: model-store}

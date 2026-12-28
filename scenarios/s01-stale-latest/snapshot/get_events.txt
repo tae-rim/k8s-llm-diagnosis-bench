@@ -1,0 +1,17 @@
+$ kubectl get events
+LAST SEEN   TYPE      REASON              OBJECT                             MESSAGE
+83s         Normal    Scheduled           pod/llm-server-5bb6cfd54b-r8smz    Successfully assigned llm/llm-server-5bb6cfd54b-r8smz to repro-worker
+83s         Normal    ScalingReplicaSet   deployment/llm-server              Scaled up replica set llm-server-5bb6cfd54b from 0 to 1
+83s         Normal    SuccessfulCreate    replicaset/llm-server-5bb6cfd54b   Created pod: llm-server-5bb6cfd54b-r8smz
+82s         Normal    Started             pod/llm-server-5bb6cfd54b-r8smz    Container started
+82s         Normal    Created             pod/llm-server-5bb6cfd54b-r8smz    Container created
+82s         Normal    Pulled              pod/llm-server-5bb6cfd54b-r8smz    Container image "vllm/vllm-openai-cpu:v0.34.0-arm64" already present on machine and can be accessed by the pod
+46s         Warning   Unhealthy           pod/llm-server-5bb6cfd54b-r8smz    Readiness probe failed: Get "http://10.244.2.27:8000/health": dial tcp 10.244.2.27:8000: connect: connection refused
+41s         Normal    SuccessfulCreate    replicaset/llm-server-54cbbcdd44   Created pod: llm-server-54cbbcdd44-v276d
+41s         Normal    Scheduled           pod/llm-server-54cbbcdd44-v276d    Successfully assigned llm/llm-server-54cbbcdd44-v276d to repro-worker2
+41s         Normal    ScalingReplicaSet   deployment/llm-server              Scaled up replica set llm-server-54cbbcdd44 from 0 to 1
+14s         Warning   BackOff             pod/llm-server-54cbbcdd44-v276d    Back-off restarting failed container vllm in pod llm-server-54cbbcdd44-v276d_llm(54c1a0e7-0efa-41c0-8264-4a0059ef8495)
+3s          Warning   Unhealthy           pod/llm-server-54cbbcdd44-v276d    Readiness probe failed: Get "http://10.244.1.18:8000/health": dial tcp 10.244.1.18:8000: connect: connection refused
+3s          Normal    Started             pod/llm-server-54cbbcdd44-v276d    Container started
+3s          Normal    Created             pod/llm-server-54cbbcdd44-v276d    Container created
+3s          Normal    Pulled              pod/llm-server-54cbbcdd44-v276d    Container image "vllm/vllm-openai-cpu:latest" already present on machine and can be accessed by the pod
