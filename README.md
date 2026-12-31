@@ -113,3 +113,7 @@ python3 issue-study/analyze.py
   year      = {2027}
 }
 ```
+
+## License
+
+Released under the [MIT License](LICENSE).
